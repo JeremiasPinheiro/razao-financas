@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Tributos — Reforma Tributária (IBS e CBS) · Razão</title>
+<meta name="description" content="Simule o cálculo de IBS, CBS e Imposto Seletivo na Reforma Tributária. Veja fórmulas matemáticas, modo por fora e por dentro, instruções de uso e guia educativo completo.">
+
+<!-- Tag Canonical -->
+<link rel="canonical" href="https://razaofinancas.com.br/reforma-tributaria.html">
+
+<!-- Importação das Fontes Oficiais do Google -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Favicon SVG inline transparente -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>R</text></svg>">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+nav.sitenav a.active {
+  color: #A6503A !important;
+  font-weight: 600 !important;
+  border: none !important;
+  border-bottom: 2px solid #A6503A !important;
+  border-radius: 0 !important;
+  padding-bottom: 2px !important;
+}
+
+.formula-box {
+  background: var(--paper);
+  border: 1px solid var(--paper-line);
+  border-left: 3px solid var(--brass);
+  border-radius: 4px;
+  padding: 12px 14px;
+  margin: 12px 0 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.84rem;
+  color: var(--ink);
+  overflow-x: auto;
+}
+
+article.copy h3 {
+  font-size: 1.05rem;
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
+
+article.copy ul,
+article.copy ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  color: var(--ink);
+}
+
+article.copy li {
+  margin-bottom: 6px;
+}
+</style>
+
+<!-- Código do Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="site-header">
+    <div class="top">
+      <a href="index.html" class="brand"><span class="mark">R</span><span class="tag">Razão · ferramentas financeiras</span></a>
+      <nav class="sitenav">
+        <a href="index.html">Início</a>
+        <a href="juros-compostos.html">Juros compostos</a>
+        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+        <a href="financiamento-trator.html">Financiamento Trator</a>
+        <a href="cet-credito-rural.html">CET Crédito Rural</a>
+        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+        <a href="amortizacao-extra.html">Amortização Extra</a>
+        <a href="emprestimo-pessoal.html">Empréstimo</a>
+        <a href="independencia-financeira.html">Independência Financeira</a>
+        <a href="preco-medio.html">Preço Médio</a>
+        <a href="salario-liquido.html">Salário Líquido</a>
+        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+        <a href="conversor-moedas.html">Conversor de Moedas</a>
+        <a href="cripto-imposto.html">Cripto Imposto</a>
+        <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html" class="active">Reforma Tributária</a>
+        <a href="artigos.html">Artigos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Calculadora · Reforma Tributária</div>
+    <h1>Calculadora de tributos: IBS, CBS e Imposto Seletivo</h1>
+    <p class="lede">Simule valores de CBS, IBS e Imposto Seletivo em cenários de referência ou alíquotas personalizadas, entendendo como o tributo impacta o preço final e a margem.</p>
+  </section>
+
+  <main class="calc">
+    <div class="grid">
+      <div class="card">
+        <h2>Parâmetros da operação</h2>
+        <div class="sub">Simulação educativa para fins de planejamento e estudo.</div>
+
+        <label for="rt-valor">Valor da operação (R$)</label>
+        <input type="number" id="rt-valor" value="1000" min="0" step="10">
+
+        <label>Modo de cálculo do valor informado</label>
+        <div class="modo-toggle" role="group" aria-label="Modo de cálculo">
+          <button type="button" class="modo-btn active" data-modo="por-fora">Por fora (valor líquido/base)</button>
+          <button type="button" class="modo-btn" data-modo="por-dentro">Por dentro (valor total bruto)</button>
+        </div>
+
+        <label for="rt-cenario">Cenário de referência (opcional)</label>
+        <select id="rt-cenario">
+          <option value="personalizado" selected>Personalizado (usar alíquotas abaixo)</option>
+          <option value="teste-2026">Fase de teste inicial (0,9% CBS + 0,1% IBS)</option>
+          <option value="referencia-cheio">Cenário de referência cheio (8,8% CBS + 17,7% IBS)</option>
+          <option value="cesta-reduzida">Redução de alíquota — 60% de desconto</option>
+        </select>
+
+        <div class="row-inline">
+          <div>
+            <label for="rt-cbs">Alíquota CBS (%)</label>
+            <input type="number" id="rt-cbs" value="8.8" min="0" max="100" step="0.01">
+          </div>
+          <div>
+            <label for="rt-ibs">Alíquota IBS (%)</label>
+            <input type="number" id="rt-ibs" value="17.7" min="0" max="100" step="0.01">
+          </div>
+        </div>
+
+        <label for="rt-is">Imposto Seletivo - IS (% opcional)</label>
+        <input type="number" id="rt-is" value="0" min="0" max="100" step="0.01">
+
+        <label for="rt-credito">Crédito tributário aproveitado (R$ opcional)</label>
+        <input type="number" id="rt-credito" value="0" min="0" step="10">
+
+        <button class="btn-primary" id="rt-calc">Calcular tributos</button>
+      </div>
+
+      <div class="ledger">
+        <h2>Demonstrativo simulado</h2>
+        <div class="ledger-row"><span class="label">Base de cálculo</span><span class="fill"></span><span class="val" id="rt-base">—</span></div>
+        <div class="ledger-row cost"><span class="label">CBS (federal)</span><span class="fill"></span><span class="val" id="rt-out-cbs">—</span></div>
+        <div class="ledger-row cost"><span class="label">IBS (estadual/municipal)</span><span class="fill"></span><span class="val" id="rt-out-ibs">—</span></div>
+        <div class="ledger-row cost"><span class="label">Imposto Seletivo (IS)</span><span class="fill"></span><span class="val" id="rt-out-is">—</span></div>
+        <div class="ledger-row"><span class="label">Total de tributos brutos</span><span class="fill"></span><span class="val" id="rt-total-trib">—</span></div>
+        <div class="ledger-row"><span class="label">Crédito abatido</span><span class="fill"></span><span class="val" id="rt-out-cred">—</span></div>
+        <div class="ledger-row"><span class="label">Tributo líquido estimado</span><span class="fill"></span><span class="val" id="rt-trib-liq">—</span></div>
+        <div class="ledger-row total"><span class="label">Valor final da operação</span><span class="fill"></span><span class="val" id="rt-valor-final">—</span></div>
+        <div class="ledger-row"><span class="label">Carga efetiva sobre o total</span><span class="fill"></span><span class="val" id="rt-carga-efetiva">—</span></div>
+
+        <div class="hint"><strong>Atenção:</strong> As alíquotas padrão de referência (8,8% de CBS e 17,7% de IBS, totalizando 26,5%) são parâmetros ilustrativos usados para simulação. Regimes diferenciados, alíquotas reduzidas, isenções e regras de transição alteram o resultado final.</div>
+      </div>
+    </div>
+
+    <article class="copy">
+      <h2>Como usar a calculadora da Reforma Tributária</h2>
+      <p>Esta ferramenta foi desenvolvida para ajudar empreendedores, gestores, estudantes e contribuintes a enxergar de forma direta como a Contribuição sobre Bens e Serviços (CBS), o Imposto sobre Bens e Serviços (IBS) e o Imposto Seletivo (IS) se comportam sobre o valor de uma operação comercial ou financeira.</p>
+      <ol>
+        <li><strong>Informe o valor da operação:</strong> Digite em reais (R$) o valor do produto, serviço ou contrato que você deseja analisar.</li>
+        <li><strong>Escolha o modo de cálculo:</strong> Selecione <em>Por fora</em> quando o valor digitado for a base líquida antes da soma dos tributos, ou <em>Por dentro</em> quando o valor digitado já corresponder ao preço final cobrado na operação.</li>
+        <li><strong>Selecione um cenário ou ajuste as alíquotas:</strong> Você pode usar um dos cenários pré-configurados no seletor ou preencher manualmente as alíquotas percentuais de CBS, IBS e Imposto Seletivo conforme a hipótese que deseja testar.</li>
+        <li><strong>Informe eventual crédito tributário:</strong> Se houver crédito a abater na operação simulada, preencha o valor em reais para visualizar o tributo líquido estimado.</li>
+        <li><strong>Clique em "Calcular tributos":</strong> O demonstrativo ao lado atualiza base de cálculo, valores de CBS, IBS e IS, tributo líquido, valor final e carga efetiva percentual.</li>
+      </ol>
+
+      <h2>Fórmulas matemáticas usadas na calculadora</h2>
+      <p>Para que você possa auditar cada número exibido no demonstrativo, todas as contas seguem álgebra financeira direta com percentuais convertidos para forma decimal (dividindo a taxa percentual por 100).</p>
+
+      <h3>1. Conversão das alíquotas para forma decimal</h3>
+      <p>Sendo $p_{\text{cbs}}$, $p_{\text{ibs}}$ e $p_{\text{is}}$ as alíquotas informadas em percentual:</p>
+      <div class="formula-box">
+        t<sub>cbs</sub> = p<sub>cbs</sub> / 100   |   t<sub>ibs</sub> = p<sub>ibs</sub> / 100   |   t<sub>is</sub> = p<sub>is</sub> / 100<br>
+        t<sub>total</sub> = t<sub>cbs</sub> + t<sub>ibs</sub> + t<sub>is</sub>
+      </div>
+
+      <h3>2. Cálculo no modo "Por fora" (valor base conhecido)</h3>
+      <p>Quando o valor informado $V_{\text{informado}}$ representa a base inicial da operação, cada tributo incide diretamente sobre essa base:</p>
+      <div class="formula-box">
+        Base = V<sub>informado</sub><br>
+        Valor<sub>CBS</sub> = Base × t<sub>cbs</sub><br>
+        Valor<sub>IBS</sub> = Base × t<sub>ibs</sub><br>
+        Valor<sub>IS</sub> = Base × t<sub>is</sub><br>
+        Tributos<sub>brutos</sub> = Valor<sub>CBS</sub> + Valor<sub>IBS</sub> + Valor<sub>IS</sub><br>
+        Valor<sub>final</sub> = Base + Tributos<sub>brutos</sub>
+      </div>
+
+      <h3>3. Cálculo no modo "Por dentro" (valor bruto total conhecido)</h3>
+      <p>Quando o valor informado $V_{\text{total}}$ já contém a soma da base mais os tributos incidentes na operação, a calculadora encontra primeiro a base implícita dividindo o total por $(1 + t_{\text{total}})$:</p>
+      <div class="formula-box">
+        Base = V<sub>total</sub> / (1 + t<sub>total</sub>)<br>
+        Valor<sub>CBS</sub> = Base × t<sub>cbs</sub>   |   Valor<sub>IBS</sub> = Base × t<sub>ibs</sub>   |   Valor<sub>IS</sub> = Base × t<sub>is</sub><br>
+        Tributos<sub>brutos</sub> = V<sub>total</sub> − Base
+      </div>
+
+      <h3>4. Crédito tributário, tributo líquido e carga efetiva</h3>
+      <p>Se houver crédito tributário $C$ informado (limitado ao total de tributos brutos da operação simulada):</p>
+      <div class="formula-box">
+        Crédito<sub>efetivo</sub> = min(C, Tributos<sub>brutos</sub>)<br>
+        Tributo<sub>líquido</sub> = Tributos<sub>brutos</sub> − Crédito<sub>efetivo</sub><br>
+        Carga<sub>efetiva</sub> (%) = (Tributos<sub>brutos</sub> / Valor<sub>final</sub>) × 100
+      </div>
+      <p>Observe a diferença entre a soma nominal das alíquotas ("por fora") e a carga efetiva sobre o preço final: por exemplo, uma soma de 26,5% sobre a base corresponde a $26,5 / 126,5 \approx 20,95\%$ do valor final pago.</p>
+
+      <h2>O que muda com a Reforma Tributária sobre o consumo</h2>
+      <p>A Reforma Tributária brasileira sobre o consumo reorganiza a tributação de bens e serviços ao substituir um conjunto fragmentado de tributos indiretos por um modelo dual baseado no Imposto sobre Valor Adicionado (IVA). Na prática, a proposta busca simplificar a apuração, reduzir disputas sobre classificação de bens e serviços e eliminar o efeito cascata que distorce preços ao longo das cadeias produtivas.</p>
+
+      <p>No sistema antigo, o contribuinte convive com regras distintas entre União, estados e municípios — como PIS, Cofins, IPI, ICMS e ISS — cada qual com bases, critérios de crédito e dinâmicas próprias de incidência. Na nova arquitetura, o foco passa a ser a tributação no destino (onde o bem ou serviço é consumido) e a não cumulatividade ampla, permitindo que o imposto pago nas etapas anteriores gere crédito ao longo da cadeia, ressalvadas as vedações e regras específicas previstas em lei.</p>
+
+      <h2>Entendendo CBS, IBS e Imposto Seletivo</h2>
+      <p>A estrutura central do novo modelo assenta-se sobre três pilares principais que aparecem nos debates fiscais, contábeis e econômicos:</p>
+      <ul>
+        <li><strong>CBS (Contribuição sobre Bens e Serviços):</strong> Tributo de competência federal que substitui tributos federais sobre o consumo, como PIS e Cofins.</li>
+        <li><strong>IBS (Imposto sobre Bens e Serviços):</strong> Tributo de competência compartilhada entre estados e municípios, voltado a substituir gradualmente tributos estaduais e municipais sobre o consumo, como ICMS e ISS, com gestão integrada e distribuição da arrecadação segundo o destino do consumo.</li>
+        <li><strong>Imposto Seletivo (IS):</strong> Tributo de caráter extrafiscal, incidente sobre a produção, comercialização ou importação de bens e serviços prejudiciais à saúde ou ao meio ambiente, nos termos da legislação aplicável.</li>
+      </ul>
+
+      <h2>Tributação "por fora" e transparência no preço</h2>
+      <p>Um dos pontos mais discutidos na transição tributária é a forma de destacar e compreender o imposto na operação. No modelo clássico de cálculo "por dentro", o tributo integra a própria base sobre a qual incide, o que muitas vezes dificulta a leitura imediata do percentual real embutido no preço final. Já no cálculo "por fora", parte-se de uma base líquida e somam-se os percentuais incidentes, tornando mais explícita a separação entre o valor do bem/serviço e o valor do tributo.</p>
+
+      <p>Para empresas e profissionais que precificam produtos ou serviços, dominar ambos os raciocínios evita erros graves de margem. Se você define um preço de venda final ao consumidor sem considerar o peso dos tributos sobre o valor cobrado, a margem líquida real pode ficar bem abaixo do esperado. Testar cenários de preço antes de fechar contratos ou tabelas comerciais é uma prática básica de saúde financeira.</p>
+
+      <h2>Não cumulatividade, créditos e impacto no caixa</h2>
+      <p>A lógica do crédito tributário é decisiva para entender quem ganha ou perde eficiência operacional em cada setor. Em cadeias longas — como indústria, atacado, varejo e agronegócio — a possibilidade de aproveitar créditos nas aquisições reduz o acúmulo de imposto ao longo do caminho. Por outro lado, atividades intensivas em mão de obra ou com poucos insumos tributados costumam ter menor volume de créditos a compensar, o que exige atenção especial na formação de preços e no fluxo de caixa.</p>
+
+      <p>Além da matemática do imposto em si, o planejamento financeiro precisa considerar o cronograma de transição, o impacto sobre o capital de giro, eventuais regimes diferenciados ou favorecidos e a necessidade de adequação dos sistemas de faturamento e contabilidade. Ferramentas de simulação como esta servem como ponto de partida rápido para testar hipóteses, mas a validação contábil e fiscal de operações reais deve sempre considerar a legislação vigente e a orientação de um contador.</p>
+
+      <p class="muted">Esta calculadora tem finalidade exclusivamente educativa e de simulação. Não constitui consultoria contábil, jurídica ou fiscal, nem substitui a apuração oficial de tributos conforme a legislação aplicável.</p>
+
+      <dl class="faq">
+        <dt>Por que a calculadora pede alíquotas de CBS e IBS?</dt>
+        <dd>Porque diferentes setores, operações e momentos da transição podem ter alíquotas de referência, reduções ou parâmetros distintos. Informar as alíquotas permite simular exatamente o cenário que você quer estudar.</dd>
+        <dt>Qual a diferença entre "Por fora" e "Por dentro" na calculadora?</dt>
+        <dd>No modo "Por fora", o valor digitado é a base e os tributos são somados a ela. No modo "Por dentro", o valor digitado já é o total final e a calculadora extrai quanto desse total corresponde à base e aos tributos.</dd>
+        <dt>O Imposto Seletivo (IS) incide sobre qualquer venda?</dt>
+        <dd>Não. O Imposto Seletivo tem foco específico em bens e serviços sujeitos a essa tributação extrafiscal. Aqui ele aparece como campo opcional para que você possa testar cenários com ou sem ele.</dd>
+        <dt>Posso usar esta página para emitir nota ou apurar imposto oficial?</dt>
+        <dd>Não. Esta é uma ferramenta de simulação educativa em JavaScript puro. Para apuração fiscal oficial, emissão de documentos fiscais ou enquadramento legal, consulte a legislação vigente e um profissional de contabilidade.</dd>
+      </dl>
+    </article>
+  </main>
+
+  <footer class="sitefoot">
+    <div class="footer-links">
+      <a href="sobre.html">Quem Somos</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Razão — feito com HTML, CSS e JS puro.</span>
+      <span id="footYear"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const footYearEl = document.getElementById('footYear');
+  if (footYearEl) {
+    footYearEl.textContent = new Date().getFullYear();
+  }
+
+  let modoAtual = 'por-fora';
+
+  function formatarBRL(valor) {
+    return (Number.isFinite(valor) ? valor : 0).toLocaleString('pt-BR', {
+      style: 'currency',
+      currency: 'BRL'
+    });
+  }
+
+  function formatarPct(valor) {
+    return (Number.isFinite(valor) ? valor : 0).toLocaleString('pt-BR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + '%';
+  }
+
+  const modoButtons = document.querySelectorAll('.modo-btn');
+  modoButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modoButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      modoAtual = btn.getAttribute('data-modo') || 'por-fora';
+      calcularTributos();
+    });
+  });
+
+  const cenarioSelect = document.getElementById('rt-cenario');
+  const cbsInput = document.getElementById('rt-cbs');
+  const ibsInput = document.getElementById('rt-ibs');
+  const isInput = document.getElementById('rt-is');
+
+  if (cenarioSelect) {
+    cenarioSelect.addEventListener('change', () => {
+      const val = cenarioSelect.value;
+      if (val === 'teste-2026') {
+        cbsInput.value = '0.9';
+        ibsInput.value = '0.1';
+        isInput.value = '0';
+      } else if (val === 'referencia-cheio') {
+        cbsInput.value = '8.8';
+        ibsInput.value = '17.7';
+        isInput.value = '0';
+      } else if (val === 'cesta-reduzida') {
+        cbsInput.value = '3.52';
+        ibsInput.value = '7.08';
+        isInput.value = '0';
+      }
+      calcularTributos();
+    });
+  }
+
+  [cbsInput, ibsInput, isInput].forEach((input) => {
+    if (input) {
+      input.addEventListener('input', () => {
+        if (cenarioSelect && cenarioSelect.value !== 'personalizado') {
+          cenarioSelect.value = 'personalizado';
+        }
+      });
+    }
+  });
+
+  function calcularTributos() {
+    const valorInformado = Math.max(0, parseFloat(document.getElementById('rt-valor').value) || 0);
+    const pCbs = Math.max(0, parseFloat(cbsInput.value) || 0);
+    const pIbs = Math.max(0, parseFloat(ibsInput.value) || 0);
+    const pIs = Math.max(0, parseFloat(isInput.value) || 0);
+    const creditoInformado = Math.max(0, parseFloat(document.getElementById('rt-credito').value) || 0);
+
+    const tCbs = pCbs / 100;
+    const tIbs = pIbs / 100;
+    const tIs = pIs / 100;
+    const tTotal = tCbs + tIbs + tIs;
+
+    let base = 0;
+    let valorCbs = 0;
+    let valorIbs = 0;
+    let valorIs = 0;
+    let tributosBrutos = 0;
+    let valorFinal = 0;
+
+    if (modoAtual === 'por-dentro') {
+      valorFinal = valorInformado;
+      base = (1 + tTotal) > 0 ? valorFinal / (1 + tTotal) : valorFinal;
+      valorCbs = base * tCbs;
+      valorIbs = base * tIbs;
+      valorIs = base * tIs;
+      tributosBrutos = Math.max(0, valorFinal - base);
+    } else {
+      base = valorInformado;
+      valorCbs = base * tCbs;
+      valorIbs = base * tIbs;
+      valorIs = base * tIs;
+      tributosBrutos = valorCbs + valorIbs + valorIs;
+      valorFinal = base + tributosBrutos;
+    }
+
+    const creditoEfetivo = Math.min(creditoInformado, tributosBrutos);
+    const tributoLiquido = Math.max(0, tributosBrutos - creditoEfetivo);
+    const cargaEfetivaPct = valorFinal > 0 ? (tributosBrutos / valorFinal) * 100 : 0;
+
+    document.getElementById('rt-base').textContent = formatarBRL(base);
+    document.getElementById('rt-out-cbs').textContent = formatarBRL(valorCbs);
+    document.getElementById('rt-out-ibs').textContent = formatarBRL(valorIbs);
+    document.getElementById('rt-out-is').textContent = formatarBRL(valorIs);
+    document.getElementById('rt-total-trib').textContent = formatarBRL(tributosBrutos);
+    document.getElementById('rt-out-cred').textContent = formatarBRL(creditoEfetivo);
+    document.getElementById('rt-trib-liq').textContent = formatarBRL(tributoLiquido);
+    document.getElementById('rt-valor-final').textContent = formatarBRL(valorFinal);
+    document.getElementById('rt-carga-efetiva').textContent = formatarPct(cargaEfetivaPct);
+  }
+
+  const btnCalc = document.getElementById('rt-calc');
+  if (btnCalc) {
+    btnCalc.addEventListener('click', (e) => {
+      e.preventDefault();
+      calcularTributos();
+    });
+  }
+
+  calcularTributos();
+});
+</script>
+</body>
+</html>

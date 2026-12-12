@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portabilidade de financiamento: quando vale trocar de banco? — Razão</title>
+  <meta name="description" content="Entenda a portabilidade de crédito, compare CET, seguros e custos da troca e veja uma simulação de economia ao migrar o financiamento.">
+  <link rel="canonical" href="https://razaofinancas.com.br/artigo-portabilidade-financiamento.html">
+
+  <!-- Favicon em SVG Data URI (Resolve o erro 404 no console) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #EDF1E6;
+      --paper-line: #C7D3BC;
+      --card: #FBFAF6;
+      --ink: #1E2A18;
+      --ink-soft: #5B6B51;
+      --brass: #A8792E;
+      --brass-dark: #8A5F1F;
+      --alert: #A6503A;
+      --good: #3E6B4F;
+      --shadow: 0 1px 0 rgba(30, 42, 24, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--paper-line) 32px),
+        var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--brass);
+      color: var(--card);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    a {
+      color: var(--brass-dark);
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Header / Navegação ---------- */
+    .site-header {
+      padding: 26px 0 22px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .site-header .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand .mark {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      padding: 1px 8px;
+    }
+
+    .brand .tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    nav.sitenav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    nav.sitenav a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      text-decoration: none;
+      color: var(--ink-soft);
+      padding: 8px 12px;
+      border: 1.5px solid transparent;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+
+    nav.sitenav a:hover {
+      color: var(--ink);
+    }
+
+    nav.sitenav a.active {
+      color: var(--alert) !important;
+      font-weight: 600 !important;
+      border-bottom: 2px solid var(--alert) !important;
+      border-radius: 4px 4px 0 0 !important;
+      background: transparent !important;
+    }
+
+    /* ---------- Hero & Artigo ---------- */
+    .page-hero {
+      padding: 40px 0 8px;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--brass-dark);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.15;
+      max-width: 720px;
+    }
+
+    .page-hero .lede {
+      color: var(--ink-soft);
+      max-width: 680px;
+      margin-top: 14px;
+      font-size: 1rem;
+    }
+
+    article.copy {
+      max-width: 680px;
+      padding: 8px 0 30px;
+    }
+
+    article.copy h2 {
+      font-size: 1.25rem;
+      margin-top: 36px;
+      margin-bottom: 10px;
+    }
+
+    article.copy h3 {
+      font-size: 1.05rem;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      color: var(--brass-dark);
+    }
+
+    article.copy p {
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    article.copy p.muted {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    article.copy ul {
+      margin: 0 0 16px 20px;
+      padding: 0;
+      color: var(--ink);
+    }
+
+    article.copy li {
+      margin-bottom: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--paper-line);
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+      margin-top: 0 !important;
+    }
+
+    .card .sub {
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      margin-bottom: 0;
+    }
+
+    .formula-box {
+      font-family: 'IBM Plex Mono', monospace;
+      background: var(--card);
+      border-left: 3px solid var(--brass);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* ---------- Rodapé ---------- */
+    footer.sitefoot {
+      border-top: 2px solid var(--ink);
+      padding: 22px 0 40px;
+      margin-top: 20px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    footer.sitefoot .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer.sitefoot .footer-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    footer.sitefoot .footer-links a:hover {
+      color: var(--brass-dark);
+      text-decoration: underline;
+    }
+
+    footer.sitefoot .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+  
+    .byline { color: var(--ink-soft); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; margin-top: 14px; }
+    article.copy table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.92rem; background: var(--card); }
+    article.copy th, article.copy td { border: 1px solid var(--paper-line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    article.copy th { background: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+    @media (max-width: 640px) { article.copy table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="site-header">
+      <div class="top">
+        <a href="index.html" class="brand">
+          <span class="mark">R</span>
+          <span class="tag">Razão · Ferramentas Financeiras</span>
+        </a>
+        <nav class="sitenav">
+          <a href="index.html">Início</a>
+          <a href="juros-compostos.html">Juros compostos</a>
+          <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+          <a href="financiamento-trator.html">Financiamento Trator</a>
+          <a href="amortizacao-extra.html">Amortização Extra</a>
+          <a href="emprestimo-pessoal.html">Empréstimo</a>
+          <a href="independencia-financeira.html">Independência Financeira</a>
+          <a href="preco-medio.html">Preço Médio</a>
+          <a href="salario-liquido.html">Salário Líquido</a>
+          <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+          <a href="conversor-moedas.html">Conversor de Moedas</a>
+          <a href="cripto-imposto.html">Cripto Imposto</a>
+          <a href="faturamento-mei.html">Faturamento MEI</a>
+          <a href="reforma-tributaria.html">Reforma Tributária</a>
+          <a href="artigos.html" class="active">Artigos</a>
+        </nav>
+      </div>
+    </header>
+    <section class="page-hero">
+      <div class="eyebrow">Crédito &amp; Financiamento</div>
+      <h1>Portabilidade de financiamento: quando vale trocar de banco?</h1>
+      <p class="lede">Trocar de banco pode economizar dezenas de milhares de reais — ou quase nada, se prazo e custos forem ignorados. Veja como comparar.</p>
+      <p class="byline">Por Equipe Razão Finanças · Publicado em 12 de dezembro de 2026 · Atualizado em 12 de dezembro de 2026</p>
+    </section>
+
+    <article class="copy">
+<p>Você assinou um financiamento há alguns anos, quando as taxas estavam mais altas ou quando sua renda e seu histórico de crédito eram diferentes. Hoje, outro banco oferece uma parcela menor para a mesma dívida. Vale a pena trocar? A <strong>portabilidade de financiamento</strong> — chamada oficialmente de portabilidade de crédito — existe justamente para essa situação: transferir uma operação de crédito de uma instituição para outra, em condições mais vantajosas, sem que você precise quitar a dívida com recursos próprios. Mas parcela menor, sozinha, não é prova de economia. É preciso comparar o custo total, os seguros, as tarifas, o prazo restante e os gastos da troca. Neste artigo, você entende como funciona o processo, o que comparar antes de assinar, quando a troca tende a não compensar e como fazer as contas com um exemplo numérico completo.</p>
+
+<h2>O que é portabilidade de crédito</h2>
+<p>Portabilidade de crédito é a transferência de uma operação de crédito — empréstimo, financiamento ou arrendamento mercantil — da instituição credora original para outra instituição, chamada de instituição proponente, a pedido do devedor. Na prática, o novo banco quita o saldo devedor no banco antigo e você passa a pagar o novo contrato, com a taxa, o prazo e as condições combinados com a nova instituição. O dinheiro não passa pela sua conta: a transferência ocorre diretamente entre as instituições, por meio de sistema de registro autorizado pelo Banco Central do Brasil.</p>
+<p>Esse direito é regulado pelo Conselho Monetário Nacional e pelo Banco Central. As instituições financeiras devem garantir a portabilidade das operações realizadas com pessoas físicas, observados os procedimentos da regulamentação vigente. Em regra, o valor e o prazo da nova operação não podem ser superiores ao saldo devedor e ao prazo remanescente do contrato original na data da transferência. Ou seja: a portabilidade não é um empréstimo novo para pegar dinheiro extra nem uma forma de alongar a dívida indefinidamente; ela serve para trocar as condições de uma dívida que já existe. Se a proposta incluir valor maior ou prazo mais longo do que o restante, desconfie e peça explicações por escrito, porque isso pode descaracterizar a operação ou esconder um custo total maior.</p>
+<p>A portabilidade pode abranger diferentes modalidades, como crédito pessoal, crédito consignado, financiamento de veículo e crédito imobiliário, cada uma com detalhes próprios. No financiamento imobiliário, por exemplo, entram avaliação do imóvel, seguros obrigatórios e registro da nova garantia, o que torna a análise mais cuidadosa. Para entender os componentes desse tipo de contrato, veja também nosso guia de <a href="financiamento-imobiliario.html">financiamento imobiliário</a>. Já para dívidas sem garantia, o raciocínio é semelhante ao de um <a href="emprestimo-pessoal.html">empréstimo pessoal</a>: o que importa é o custo efetivo total ao longo do tempo que falta.</p>
+
+<h2>Passo a passo geral da portabilidade</h2>
+<p>O pedido começa no banco para onde você quer levar a dívida, e não no banco atual. De forma geral, o processo segue estas etapas:</p>
+<ul>
+<li><strong>Levante os dados do contrato atual.</strong> Peça ao banco original o saldo devedor atualizado, o número de parcelas restantes, a taxa de juros, o Custo Efetivo Total (CET), os seguros embutidos e o sistema de amortização (Price, SAC ou outro). Você tem direito a essas informações.</li>
+<li><strong>Pesquise propostas em outras instituições.</strong> Solicite simulações por escrito, com taxa nominal e efetiva, CET, prazo, valor da parcela e todos os custos envolvidos. Compare propostas com o mesmo prazo restante, para não misturar efeito de taxa com efeito de alongamento.</li>
+<li><strong>Faça o pedido formal à instituição escolhida.</strong> A solicitação deve ser formal e específica. A nova instituição encaminha a requisição ao banco original com os dados da proposta, como taxa anual nominal e efetiva, CET, prazo, sistema de amortização e valor das prestações.</li>
+<li><strong>Aguarde a troca de informações entre os bancos.</strong> O banco original informa o saldo devedor e os dados para a transferência dentro dos prazos previstos na regulamentação. Nesse período, ele também pode apresentar uma contraproposta para tentar manter você como cliente — compare essa contraproposta com o mesmo rigor.</li>
+<li><strong>Confira a quitação e o novo contrato.</strong> Recebidos os recursos, o banco original confirma a quitação da operação antiga e emite o documento que atesta a portabilidade. Guarde esse comprovante e confira se o novo contrato corresponde exatamente ao que foi simulado: taxa, CET, parcela, seguros e prazo.</li>
+</ul>
+<p>Os prazos de cada etapa são definidos pela regulamentação do Banco Central e podem mudar, inclusive com a evolução de canais digitais como o Open Finance. Por isso, confirme os prazos vigentes na fonte oficial indicada ao final deste artigo e com a instituição proponente antes de iniciar o pedido. Também evite fazer pedidos simultâneos para o mesmo contrato em várias instituições, pois isso pode travar o processo.</p>
+
+<h2>O que comparar antes de trocar de banco</h2>
+<p>A comparação correta não é entre parcelas, e sim entre custos totais para o mesmo saldo e o mesmo prazo restante. Os itens abaixo são os que mais pesam nessa conta.</p>
+
+<h3>CET — Custo Efetivo Total</h3>
+<p>O <strong>CET</strong> reúne, em uma única taxa anual, os juros e os demais custos da operação, como tarifas, tributos e seguros cobrados no contrato. É o indicador mais completo para comparar propostas, porque uma taxa de juros menor pode ser anulada por seguros e tarifas mais caros. Peça o CET da operação atual e o CET da proposta nova, calculados de forma comparável, e desconfie de propostas que destacam só a taxa de juros e escondem o CET.</p>
+
+<h3>Taxa efetiva de juros</h3>
+<p>Além do CET, observe a <strong>taxa efetiva</strong> de juros, que considera a capitalização ao longo do ano. Uma taxa de 0,90% ao mês, por exemplo, não equivale a 10,80% ao ano, e sim a aproximadamente 11,35% ao ano, porque os juros incidem sobre juros. Comparar uma taxa mensal com uma taxa anual sem converter é um erro comum. Sempre converta para a mesma base antes de concluir qual proposta é mais barata.</p>
+
+<h3>Seguros</h3>
+<p>No crédito imobiliário, seguros como o de morte e invalidez permanente (MIP) e o de danos físicos ao imóvel (DFI) costumam ser obrigatórios e podem variar bastante entre instituições, conforme idade, valor do imóvel e seguradora. Uma proposta com juros menores, mas seguro bem mais caro, pode sair igual ou pior. Verifique o valor mensal dos seguros na parcela atual e na nova, e se há liberdade para contratar seguro com outra seguradora, quando a regulamentação permitir.</p>
+
+<h3>Tarifas e custos da troca</h3>
+<p>A portabilidade em si não deve ser cobrada como uma tarifa de transferência pelo banco original, mas a nova operação pode envolver custos legítimos, como avaliação do imóvel, registro em cartório da nova garantia, taxas administrativas previstas em contrato e tributos aplicáveis. Some todos esses gastos: eles são o investimento inicial da troca e precisam ser recuperados pela economia mensal. Se a economia mensal for pequena, o tempo para recuperar esses custos pode ser longo demais.</p>
+
+<h3>Prazo restante e saldo devedor</h3>
+<p>Quanto maior o <strong>saldo devedor</strong> e quanto mais longo o <strong>prazo restante</strong>, maior tende a ser o impacto de uma redução de taxa, porque os juros incidem sobre um valor alto por muitos meses. Com saldo pequeno ou poucos meses restantes, mesmo uma boa redução percentual gera economia absoluta modesta. Por isso, a mesma proposta pode ser excelente para quem ainda deve R$ 280 mil por 20 anos e irrelevante para quem deve R$ 20 mil por 12 meses.</p>
+
+<h2>Exemplo numérico: quando a conta fecha</h2>
+<p>Vamos a um exemplo original, com premissas hipotéticas declaradas, apenas para ilustrar o método de cálculo. Não se trata de oferta de nenhum banco nem de recomendação para o seu caso.</p>
+<ul>
+<li><strong>Saldo devedor atual:</strong> R$ 280.000,00.</li>
+<li><strong>Prazo restante:</strong> 240 meses (20 anos), mantido igual na proposta nova.</li>
+<li><strong>Sistema de amortização:</strong> Tabela Price, com parcelas mensais fixas.</li>
+<li><strong>Taxa atual:</strong> 0,90% ao mês, equivalente a cerca de 11,35% ao ano em taxa efetiva.</li>
+<li><strong>Taxa nova proposta:</strong> 0,75% ao mês, equivalente a cerca de 9,38% ao ano em taxa efetiva.</li>
+<li><strong>Custos hipotéticos da troca:</strong> R$ 4.200,00 no total, somando avaliação, registro e demais despesas estimadas.</li>
+<li><strong>Simplificações:</strong> seguros, tarifas mensais e correção monetária foram ignorados neste exemplo para isolar o efeito da taxa; numa análise real, eles devem entrar pelo CET.</li>
+</ul>
+<p>Na Tabela Price, a parcela é calculada pela fórmula abaixo, em que P é o saldo devedor, i é a taxa mensal e n é o número de meses restantes:</p>
+<div class="formula-box"><p><strong>Parcela = P × i ÷ [1 − (1 + i)<sup>−n</sup>]</strong></p></div>
+<p>Aplicando a fórmula às duas taxas, com o mesmo saldo e o mesmo prazo, obtemos:</p>
+<table>
+<thead>
+<tr><th>Item</th><th>Contrato atual</th><th>Proposta nova</th><th>Diferença</th></tr>
+</thead>
+<tbody>
+<tr><td>Saldo devedor</td><td>R$ 280.000,00</td><td>R$ 280.000,00</td><td>—</td></tr>
+<tr><td>Prazo restante</td><td>240 meses</td><td>240 meses</td><td>—</td></tr>
+<tr><td>Taxa mensal</td><td>0,90%</td><td>0,75%</td><td>−0,15 p.p.</td></tr>
+<tr><td>Taxa efetiva anual</td><td>11,35%</td><td>9,38%</td><td>−1,97 p.p.</td></tr>
+<tr><td>Parcela mensal (Price)</td><td>R$ 2.852,11</td><td>R$ 2.519,23</td><td>−R$ 332,88</td></tr>
+<tr><td>Total pago em 240 meses</td><td>R$ 684.507,32</td><td>R$ 604.615,84</td><td>−R$ 79.891,48</td></tr>
+<tr><td>Juros totais no período</td><td>R$ 404.507,32</td><td>R$ 324.615,84</td><td>−R$ 79.891,48</td></tr>
+</tbody>
+</table>
+<p>Neste cenário hipotético, a economia seria de <strong>R$ 332,88 por mês</strong> e de aproximadamente <strong>R$ 79.891,48</strong> ao longo dos 240 meses restantes, antes de descontar os custos da troca. Com custos estimados de R$ 4.200,00, o ponto de equilíbrio — o tempo para a economia mensal pagar os gastos da portabilidade — seria de cerca de 13 meses (R$ 4.200,00 ÷ R$ 332,88 ≈ 12,6 meses). Como o prazo restante é de 240 meses, bem maior que o ponto de equilíbrio, a troca tenderia a compensar neste exemplo, desde que seguros e tarifas da proposta nova não anulassem a vantagem e desde que você pretendesse manter o financiamento por vários anos.</p>
+<p>Repare como o prazo muda a conclusão. Se, com o mesmo saldo e as mesmas taxas, faltassem apenas 60 meses, a parcela cairia de R$ 6.059,99 para R$ 5.812,34, uma economia de R$ 247,65 por mês e de cerca de R$ 14.858,91 no total. Ainda poderia compensar frente a custos de R$ 4.200,00, mas com margem bem menor — e qualquer seguro mais caro ou tarifa extra pesaria muito mais na decisão. É por isso que não existe resposta única: a conta depende do seu saldo, do seu prazo e do CET completo das duas operações.</p>
+<p>Outra comparação útil é com a alternativa de simplesmente amortizar mais rápido no banco atual. Se você tem recursos sobrando todo mês, direcionar esse valor para <a href="amortizacao-extra.html">amortização extra do financiamento</a> também reduz juros, sem custos de troca. Portabilidade e amortização extra não se excluem: depois de trocar para uma taxa menor, continuar amortizando acelera ainda mais a quitação. O que não faz sentido é trocar de banco contando com uma economia que só aparece porque o prazo foi alongado — parcela menor com prazo maior pode significar pagar mais juros no total.</p>
+
+<h2>Custos e cuidados antes de assinar</h2>
+<ul>
+<li><strong>Peça tudo por escrito.</strong> Simulação, CET, seguros, tarifas e custos de avaliação e registro devem estar documentados antes do pedido formal. Guarde as propostas do banco atual e do novo.</li>
+<li><strong>Confira o saldo devedor na data da transferência.</strong> O valor transferido é o saldo na data da operação, que muda a cada parcela paga. Pequenas diferenças em relação à simulação inicial são normais; diferenças grandes merecem explicação.</li>
+<li><strong>Não pague nada a intermediários desconhecidos.</strong> Golpes usam o nome da portabilidade para cobrar taxas antecipadas via Pix ou boleto. O processo oficial ocorre entre instituições autorizadas, e os recursos são transferidos diretamente entre elas.</li>
+<li><strong>Verifique condições atreladas.</strong> Algumas propostas exigem conta corrente, cartão, seguros adicionais ou relacionamento mínimo. Some o custo dessas exigências à comparação.</li>
+<li><strong>Considere seu horizonte.</strong> Se você pretende vender o imóvel, quitar a dívida ou mudar de cidade em poucos meses, talvez não haja tempo de recuperar os custos da troca, mesmo com taxa menor.</li>
+<li><strong>Avalie a contraproposta do banco atual.</strong> Ao receber o pedido, o banco original pode oferecer condições melhores para manter o contrato. Se o CET da contraproposta igualar o da proposta nova, você pode economizar sem custos de registro e avaliação.</li>
+</ul>
+
+<h2>Quando a portabilidade tende a não compensar</h2>
+<p>A troca tende a não compensar quando a diferença de CET é muito pequena, quando o saldo devedor já está baixo, quando faltam poucos meses para o fim do contrato ou quando os custos de avaliação, registro e novos seguros consomem boa parte da economia. Também tende a não compensar quando a parcela só diminui porque o prazo foi estendido, quando a proposta exige produtos adicionais caros ou quando você planeja quitar a dívida em breve. Nesses casos, manter o contrato atual — e, se possível, amortizar parcelas extras — pode ser mais simples e igualmente eficaz. A regra prática é: calcule a economia mensal real, divida os custos da troca por essa economia e veja se o ponto de equilíbrio chega bem antes do fim do prazo restante e antes dos seus planos de quitação ou venda.</p>
+
+<h2>Perguntas frequentes sobre portabilidade de financiamento</h2>
+<h3>Posso fazer portabilidade de financiamento imobiliário?</h3>
+<p>Sim, o crédito imobiliário está entre as modalidades que podem ser portadas, inclusive com regras próprias quando há uso de FGTS. Como envolve garantia sobre o imóvel, o processo inclui avaliação e registro da nova garantia, e os seguros obrigatórios precisam entrar na comparação pelo CET.</p>
+<h3>O banco atual pode recusar a portabilidade?</h3>
+<p>As instituições devem garantir a portabilidade nos termos da regulamentação do Banco Central, fornecendo as informações do contrato dentro dos prazos previstos. O banco atual pode apresentar uma contraproposta, mas a decisão de trocar ou ficar é do devedor. Se houver demora ou recusa indevida, você pode registrar reclamação nos canais oficiais do Banco Central.</p>
+<h3>A portabilidade aumenta meu prazo ou meu saldo devedor?</h3>
+<p>Em regra, não: o valor e o prazo da nova operação não podem superar o saldo devedor e o prazo remanescente do contrato original. Se uma proposta oferecer prazo maior ou valor maior, ela provavelmente é outra operação de crédito, e o custo total precisa ser recalculado com ainda mais cuidado.</p>
+<h3>Vale a pena portar se a diferença de taxa for pequena?</h3>
+<p>Depende do saldo, do prazo restante e dos custos da troca. Uma diferença de 0,15 ponto percentual ao mês gerou economia relevante no exemplo deste artigo porque o saldo era de R$ 280 mil e faltavam 240 meses. Com saldo baixo ou prazo curto, a mesma diferença pode não pagar nem os custos de avaliação e registro. Faça a conta do ponto de equilíbrio antes de decidir.</p>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.bcb.gov.br">Banco Central do Brasil</a> — página oficial do BC, onde ficam as informações ao cidadão sobre portabilidade de crédito, direitos do devedor e canais de reclamação.</li>
+<li><a href="https://www.planalto.gov.br">Planalto</a> — portal da Presidência da República para consulta à legislação federal citada nas normas de crédito e financiamento imobiliário.</li>
+</ul>
+<p>As regras, prazos e procedimentos da portabilidade são definidos pela regulamentação do Conselho Monetário Nacional e do Banco Central e podem ser atualizados. Confirme sempre as condições vigentes nas fontes oficiais e com as instituições envolvidas antes de formalizar o pedido.</p>
+
+<h2>Aviso educativo</h2>
+<p>Este artigo tem finalidade exclusivamente educativa e informativa. Os valores, taxas e custos apresentados são hipotéticos, servem apenas para ilustrar o método de cálculo e não constituem oferta, promessa de economia nem recomendação financeira pessoal. A decisão de fazer portabilidade depende da sua situação, do seu contrato e das propostas reais que você receber. Antes de assinar qualquer contrato, compare o CET completo, leia todas as cláusulas e, se necessário, busque orientação de um profissional habilitado.</p>
+
+    </article>
+
+  <footer class="sitefoot">
+      <div class="footer-links">
+        <a href="sobre.html">Quem Somos</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="termos.html">Termos de Uso</a>
+      </div>
+      <div class="footer-bottom">
+        <span>Razão — feito com HTML, CSS e JS puro.</span>
+        <span id="footYear"></span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const footYearEl = document.getElementById('footYear');
+      if (footYearEl) {
+        footYearEl.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
+
+</body>
+</html>

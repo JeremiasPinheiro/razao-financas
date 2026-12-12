@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financiamento de veículo: como calcular entrada, prazo e custo total — Razão</title>
+  <meta name="description" content="Aprenda a calcular entrada, prazo, parcela e custo total do financiamento de veículo, com simulação e os custos de ter o carro.">
+  <link rel="canonical" href="https://razaofinancas.com.br/artigo-financiamento-veiculo.html">
+
+  <!-- Favicon em SVG Data URI (Resolve o erro 404 no console) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #EDF1E6;
+      --paper-line: #C7D3BC;
+      --card: #FBFAF6;
+      --ink: #1E2A18;
+      --ink-soft: #5B6B51;
+      --brass: #A8792E;
+      --brass-dark: #8A5F1F;
+      --alert: #A6503A;
+      --good: #3E6B4F;
+      --shadow: 0 1px 0 rgba(30, 42, 24, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--paper-line) 32px),
+        var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--brass);
+      color: var(--card);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    a {
+      color: var(--brass-dark);
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Header / Navegação ---------- */
+    .site-header {
+      padding: 26px 0 22px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .site-header .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand .mark {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      padding: 1px 8px;
+    }
+
+    .brand .tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    nav.sitenav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    nav.sitenav a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      text-decoration: none;
+      color: var(--ink-soft);
+      padding: 8px 12px;
+      border: 1.5px solid transparent;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+
+    nav.sitenav a:hover {
+      color: var(--ink);
+    }
+
+    nav.sitenav a.active {
+      color: var(--alert) !important;
+      font-weight: 600 !important;
+      border-bottom: 2px solid var(--alert) !important;
+      border-radius: 4px 4px 0 0 !important;
+      background: transparent !important;
+    }
+
+    /* ---------- Hero & Artigo ---------- */
+    .page-hero {
+      padding: 40px 0 8px;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--brass-dark);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.15;
+      max-width: 720px;
+    }
+
+    .page-hero .lede {
+      color: var(--ink-soft);
+      max-width: 680px;
+      margin-top: 14px;
+      font-size: 1rem;
+    }
+
+    article.copy {
+      max-width: 680px;
+      padding: 8px 0 30px;
+    }
+
+    article.copy h2 {
+      font-size: 1.25rem;
+      margin-top: 36px;
+      margin-bottom: 10px;
+    }
+
+    article.copy h3 {
+      font-size: 1.05rem;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      color: var(--brass-dark);
+    }
+
+    article.copy p {
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    article.copy p.muted {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    article.copy ul {
+      margin: 0 0 16px 20px;
+      padding: 0;
+      color: var(--ink);
+    }
+
+    article.copy li {
+      margin-bottom: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--paper-line);
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+      margin-top: 0 !important;
+    }
+
+    .card .sub {
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      margin-bottom: 0;
+    }
+
+    .formula-box {
+      font-family: 'IBM Plex Mono', monospace;
+      background: var(--card);
+      border-left: 3px solid var(--brass);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* ---------- Rodapé ---------- */
+    footer.sitefoot {
+      border-top: 2px solid var(--ink);
+      padding: 22px 0 40px;
+      margin-top: 20px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    footer.sitefoot .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer.sitefoot .footer-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    footer.sitefoot .footer-links a:hover {
+      color: var(--brass-dark);
+      text-decoration: underline;
+    }
+
+    footer.sitefoot .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+  
+    .byline { color: var(--ink-soft); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; margin-top: 14px; }
+    article.copy table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.92rem; background: var(--card); }
+    article.copy th, article.copy td { border: 1px solid var(--paper-line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    article.copy th { background: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+    @media (max-width: 640px) { article.copy table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="site-header">
+      <div class="top">
+        <a href="index.html" class="brand">
+          <span class="mark">R</span>
+          <span class="tag">Razão · Ferramentas Financeiras</span>
+        </a>
+        <nav class="sitenav">
+          <a href="index.html">Início</a>
+          <a href="juros-compostos.html">Juros compostos</a>
+          <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+          <a href="financiamento-trator.html">Financiamento Trator</a>
+          <a href="amortizacao-extra.html">Amortização Extra</a>
+          <a href="emprestimo-pessoal.html">Empréstimo</a>
+          <a href="independencia-financeira.html">Independência Financeira</a>
+          <a href="preco-medio.html">Preço Médio</a>
+          <a href="salario-liquido.html">Salário Líquido</a>
+          <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+          <a href="conversor-moedas.html">Conversor de Moedas</a>
+          <a href="cripto-imposto.html">Cripto Imposto</a>
+          <a href="faturamento-mei.html">Faturamento MEI</a>
+          <a href="reforma-tributaria.html">Reforma Tributária</a>
+          <a href="artigos.html" class="active">Artigos</a>
+        </nav>
+      </div>
+    </header>
+    <section class="page-hero">
+      <div class="eyebrow">Veículos &amp; Finanças</div>
+      <h1>Financiamento de veículo: como calcular entrada, prazo e custo total</h1>
+      <p class="lede">A parcela cabe no bolso não significa que o carro cabe no orçamento. Some juros, CET e custos de uso antes de assinar.</p>
+      <p class="byline">Por Equipe Razão Finanças · Publicado em 12 de dezembro de 2026 · Atualizado em 12 de dezembro de 2026</p>
+    </section>
+
+    <article class="copy">
+<h2>Financiamento de veículo: como calcular entrada, prazo e custo total</h2>
+<p>Comprar um carro financiado não é apenas escolher uma parcela que caiba no mês. A decisão envolve quatro números que precisam ser olhados juntos: o <strong>preço à vista</strong> do veículo, o valor da <strong>entrada</strong>, o <strong>prazo</strong> em meses e o <strong>custo total</strong> que será pago até a quitação. Uma parcela menor pode parecer mais confortável, mas, se ela vier de um prazo muito mais longo, o total de juros tende a aumentar. Da mesma forma, uma entrada maior reduz o valor financiado e os juros, mas consome uma reserva que poderia fazer falta em uma emergência.</p>
+<p>Neste artigo, você vai entender como montar essa conta passo a passo, como ler a taxa de juros mensal e anual, o que é o Custo Efetivo Total (CET) e por que impostos, tarifas e seguros também entram na comparação. Ao final, há um exemplo numérico original, com premissas hipotéticas declaradas, comparando prazos e entradas diferentes para o mesmo carro. Os valores são apenas ilustrativos: eles não representam taxas vigentes nem uma proposta real de nenhuma instituição financeira.</p>
+
+<h2>Preço à vista versus preço financiado</h2>
+<p>O ponto de partida é sempre o preço do veículo para pagamento à vista, em moeda corrente nacional. É sobre esse valor que a entrada é descontada para se chegar ao montante financiado. Se um carro custa R$ 80.000,00 à vista e a entrada é de R$ 16.000,00, o valor financiado inicial é de R$ 64.000,00, antes de considerar eventuais encargos incorporados ao contrato.</p>
+<p>O preço financiado, por sua vez, é a soma de tudo o que será desembolsado para adquirir o bem por meio do crédito: entrada mais todas as parcelas, além de valores pagos à parte, quando existirem. A diferença entre o preço financiado e o preço à vista mostra, de forma simples, quanto custou usar o crédito. Essa comparação é tão importante que o Código de Defesa do Consumidor prevê que, nas operações de crédito e financiamento, o consumidor seja informado previamente sobre o preço, a taxa efetiva anual de juros, os acréscimos legalmente previstos, o número e a periodicidade das prestações e a soma total a pagar, com e sem financiamento.</p>
+<p>Por isso, antes de olhar a parcela, peça sempre três informações por escrito: o preço à vista, o valor total a pagar no financiamento e o CET. Sem esses três números, qualquer comparação entre lojas, bancos ou financeiras fica incompleta, porque uma proposta pode anunciar parcela menor apenas por ter prazo maior, entrada diferente ou encargos embutidos que não aparecem no anúncio.</p>
+
+<h2>Entrada: quanto maior, menor o valor financiado</h2>
+<p>A entrada é a parte do preço paga no início, com recursos próprios ou com o valor de um veículo usado dado na troca. Ela reduz diretamente o saldo que será financiado. Com um saldo inicial menor, os juros incidem sobre uma base menor em todos os meses do contrato, o que diminui a parcela, o total de juros ou os dois, dependendo de como a proposta for montada.</p>
+<p>Isso não significa que a maior entrada possível seja sempre a melhor escolha para todas as pessoas. Usar toda a reserva para dar entrada pode deixar o orçamento sem margem para imprevistos, justamente no período em que surgem gastos novos com o carro, como seguro, IPVA, licenciamento, manutenção e combustível. A análise correta compara o benefício de pagar menos juros com a segurança de manter uma reserva. Também vale verificar se a entrada maior melhora as condições oferecidas, como a taxa de juros, ou se ela apenas reduz o valor financiado mantendo a mesma taxa.</p>
+<ul>
+<li><strong>Entrada pequena:</strong> preserva caixa no início, mas financia um valor maior, com parcela e juros totais mais altos.</li>
+<li><strong>Entrada maior:</strong> reduz o saldo devedor inicial, a parcela e o total de juros, mas exige mais recursos no ato da compra.</li>
+<li><strong>Veículo usado na troca:</strong> funciona como parte da entrada, e o valor atribuído a ele na negociação influencia tanto quanto um desconto no preço do carro novo.</li>
+</ul>
+
+<h2>Prazo: parcela menor não significa financiamento mais barato</h2>
+<p>O prazo é o número de meses em que o saldo será pago. Ao alongar o prazo, a parcela mensal cai, porque o valor financiado é dividido em mais prestações. Porém, o saldo devedor permanece existindo por mais tempo, e os juros são cobrados mês a mês sobre esse saldo. O resultado típico é pagar mais juros no total, ainda que cada parcela individual seja menor.</p>
+<p>Além do custo, o prazo tem um efeito prático sobre a vida útil e o valor do carro. Em financiamentos muito longos, é possível chegar a um ponto em que o saldo devedor ainda é elevado, mas o veículo já perdeu valor de mercado pela depreciação e pelo uso. Se houver necessidade de vender o carro antes do fim do contrato, o valor obtido na venda pode não cobrir o saldo restante. Por outro lado, um prazo curto demais pode gerar uma parcela alta, que compromete o orçamento mensal e aumenta o risco de atraso. O equilíbrio está em comparar, para o mesmo carro e a mesma entrada, a parcela e o custo total de cada prazo.</p>
+
+<h2>Taxa de juros mensal e anual</h2>
+<p>A taxa de juros é o preço cobrado pelo uso do dinheiro ao longo do tempo. Em financiamentos de veículos, ela costuma ser apresentada ao mês e ao ano. As duas formas devem ser equivalentes: uma taxa hipotética de 1,50% ao mês não corresponde a 18,00% ao ano pela simples multiplicação por doze, porque os juros são compostos. A conversão correta é elevar o fator mensal a doze e subtrair um, o que, nesse exemplo hipotético, resulta em aproximadamente 19,56% ao ano.</p>
+<div class="formula-box">
+<p><strong>Taxa anual equivalente = (1 + taxa mensal)^12 − 1</strong></p>
+<p>Exemplo hipotético: (1 + 0,015)^12 − 1 = 0,1956, ou seja, cerca de 19,56% ao ano.</p>
+</div>
+<p>Nos financiamentos com parcelas fixas, é comum o uso da Tabela Price. Nela, a parcela é constante durante o contrato, mas a sua composição muda com o tempo: no início, uma parte maior da parcela corresponde a juros e uma parte menor amortiza o saldo; perto do fim, acontece o contrário. A fórmula da parcela Price é a seguinte:</p>
+<div class="formula-box">
+<p><strong>Parcela = valor financiado × taxa mensal ÷ [1 − (1 + taxa mensal)^(−prazo)]</strong></p>
+<p>Nessa fórmula, o prazo é o número de parcelas mensais e a taxa deve estar na forma decimal. Por exemplo, 1,50% ao mês vira 0,015.</p>
+</div>
+<p>Conhecer a fórmula ajuda a conferir uma simulação, mas ela, sozinha, não mostra todos os custos do contrato. É aí que entra o CET.</p>
+
+<h2>CET, IOF, tarifas e seguros: o custo além dos juros</h2>
+<p>O <strong>Custo Efetivo Total (CET)</strong> é uma taxa percentual anual que reúne, de forma consolidada, os encargos e as despesas da operação de crédito. Além dos juros, o cálculo do CET considera, conforme as condições pactuadas, tarifas, tributos, seguros e outras despesas vinculadas à operação. Por isso, o CET é a medida mais adequada para comparar propostas de instituições diferentes, desde que a comparação seja feita para o mesmo valor financiado, a mesma entrada e o mesmo prazo.</p>
+<p>Em termos gerais, um financiamento de veículo pode envolver itens como o IOF, que é um imposto sobre operações financeiras; tarifas relacionadas à contratação ou à avaliação do bem, quando cobradas; e seguros vinculados ao crédito, como coberturas ligadas à quitação ou à proteção do bem, conforme o contrato. Alguns desses valores podem ser pagos à vista e outros podem ser incorporados ao valor financiado. Quando são financiados, eles aumentam o saldo devedor e também passam a gerar juros ao longo do prazo, elevando o custo final.</p>
+<p>Duas propostas com a mesma taxa de juros mensal podem ter CETs diferentes se uma delas cobrar tarifas ou seguros mais caros. Também é importante separar o que é obrigatório do que é opcional: antes de assinar, peça o demonstrativo do CET e a lista de cada componente em reais, e pergunte quais itens podem ser retirados ou contratados separadamente. Guarde a proposta completa, e não apenas o valor da parcela, porque é o conjunto de encargos que determina quanto o crédito realmente custa.</p>
+<p>Essa mesma lógica vale ao comparar o financiamento com outras formas de usar um carro ou de obter crédito. Se a dúvida é entre comprar financiado e usar um carro por assinatura, vale fazer a <a href="carro-assinatura-vs-financiamento.html">comparação entre carro por assinatura e financiamento</a> e ler também o <a href="artigo-carro-assinatura-vs-financiamento.html">artigo sobre carro por assinatura versus financiamento</a>, lembrando que, na assinatura, em geral não há aquisição do bem ao final. Já quem considera pegar um <a href="emprestimo-pessoal.html">empréstimo pessoal</a> para comprar o veículo deve comparar o CET das duas operações e lembrar que, em muitos financiamentos de veículo, o próprio bem fica vinculado como garantia até a quitação, o que muda o risco e as condições da operação.</p>
+
+<h2>Exemplo numérico: mesmo carro, prazos e entradas diferentes</h2>
+<p>Para deixar a conta concreta, considere um exemplo original e totalmente hipotético. As premissas são as seguintes: veículo com preço à vista de R$ 80.000,00; taxa de juros fixa hipotética de 1,50% ao mês, equivalente a cerca de 19,56% ao ano; parcelas mensais fixas calculadas pela Tabela Price; e, para isolar o efeito de entrada e prazo, nenhum IOF, tarifa ou seguro incluído nos valores da tabela. Em um contrato real, esses encargos existiriam em maior ou menor grau e fariam o custo total e o CET serem maiores do que os números abaixo.</p>
+<p>São comparados três cenários. No cenário A, a entrada é de 20% do preço e o prazo é de 48 meses. No cenário B, a entrada continua sendo de 20%, mas o prazo sobe para 60 meses. No cenário C, a entrada sobe para 40% do preço e o prazo volta a ser de 48 meses. A taxa hipotética é a mesma nos três casos, justamente para mostrar o efeito isolado de cada variável.</p>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Entrada</th>
+<th>Valor financiado</th>
+<th>Prazo</th>
+<th>Parcela mensal (Price)</th>
+<th>Total das parcelas</th>
+<th>Total de juros</th>
+<th>Custo total (entrada + parcelas)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — entrada de 20%, 48 meses</td>
+<td>R$ 16.000,00</td>
+<td>R$ 64.000,00</td>
+<td>48 meses</td>
+<td>R$ 1.880,00</td>
+<td>R$ 90.240,00</td>
+<td>R$ 26.240,00</td>
+<td>R$ 106.240,00</td>
+</tr>
+<tr>
+<td>B — entrada de 20%, 60 meses</td>
+<td>R$ 16.000,00</td>
+<td>R$ 64.000,00</td>
+<td>60 meses</td>
+<td>R$ 1.625,18</td>
+<td>R$ 97.510,76</td>
+<td>R$ 33.510,76</td>
+<td>R$ 113.510,76</td>
+</tr>
+<tr>
+<td>C — entrada de 40%, 48 meses</td>
+<td>R$ 32.000,00</td>
+<td>R$ 48.000,00</td>
+<td>48 meses</td>
+<td>R$ 1.410,00</td>
+<td>R$ 67.680,00</td>
+<td>R$ 19.680,00</td>
+<td>R$ 99.680,00</td>
+</tr>
+</tbody>
+</table>
+<p>A leitura da tabela mostra os dois efeitos principais. Ao passar do cenário A para o B, apenas alongando o prazo de 48 para 60 meses, a parcela cai de R$ 1.880,00 para R$ 1.625,18, uma redução de R$ 254,82 por mês. Em troca, o total de juros sobe de R$ 26.240,00 para R$ 33.510,76, ou seja, R$ 7.270,76 a mais, e o custo total passa de R$ 106.240,00 para R$ 113.510,76. A parcela ficou mais leve, mas o carro ficou mais caro.</p>
+<p>Já ao passar do cenário A para o C, dobrando a entrada de R$ 16.000,00 para R$ 32.000,00 e mantendo o prazo de 48 meses, o valor financiado cai de R$ 64.000,00 para R$ 48.000,00. A parcela diminui de R$ 1.880,00 para R$ 1.410,00, o total de juros cai de R$ 26.240,00 para R$ 19.680,00 e o custo total recua de R$ 106.240,00 para R$ 99.680,00, uma economia de R$ 6.560,00 em juros. A contrapartida é desembolsar R$ 16.000,00 a mais no início, recursos que deixam de estar disponíveis como reserva.</p>
+<p>Também é útil comparar cada cenário com o preço à vista de R$ 80.000,00. Sem contar IOF, tarifas e seguros, o custo de usar o crédito nesse exemplo hipotético é de R$ 26.240,00 no cenário A, R$ 33.510,76 no cenário B e R$ 19.680,00 no cenário C. Em um contrato real, a diferença entre o total pago e o preço à vista seria ainda maior, porque incluiria os demais encargos. É exatamente essa diferença, somada ao CET, que deve ser comparada entre propostas.</p>
+
+<h2>O custo de ter o carro vai além da parcela</h2>
+<p>Mesmo depois de calcular entrada, prazo e juros, a conta ainda não terminou. Ter um veículo gera custos contínuos que precisam caber no orçamento junto com a parcela. Ignorar esses itens é um dos motivos pelos quais um financiamento que parecia caber no bolso passa a apertar depois de alguns meses.</p>
+<ul>
+<li><strong>Depreciação:</strong> o carro tende a perder valor de mercado com o tempo e com o uso. Não é um desembolso mensal, mas é uma perda econômica real, que aparece na hora da revenda ou da troca.</li>
+<li><strong>IPVA e licenciamento:</strong> são custos anuais de propriedade, cujos valores variam conforme o estado, o veículo e as regras aplicáveis. Devem ser provisionados mês a mês para não virarem uma surpresa no início do ano.</li>
+<li><strong>Seguro do veículo:</strong> protege contra riscos como colisão, roubo e danos a terceiros, conforme a cobertura contratada. É diferente de seguros vinculados ao crédito e deve ser cotado separadamente.</li>
+<li><strong>Manutenção:</strong> revisões, pneus, freios, bateria e reparos fazem parte da vida útil do carro e tendem a aumentar com a idade e a quilometragem.</li>
+<li><strong>Uso diário:</strong> combustível ou recarga, estacionamento, pedágios e eventuais multas completam o custo mensal de rodar com o veículo.</li>
+</ul>
+<p>Uma forma simples de organizar isso é somar a parcela do financiamento a uma reserva mensal estimada para IPVA, seguro e manutenção, além do gasto esperado com combustível. Esse total mensal é o número que deve ser comparado com a renda e com as demais despesas da família, e não apenas a parcela isolada. Se a soma já nasce no limite do orçamento, qualquer imprevisto pode transformar o financiamento em atraso, com juros de mora, multa e risco sobre o próprio bem dado em garantia.</p>
+
+<h2>Como comparar propostas passo a passo</h2>
+<ul>
+<li><strong>Fixe o preço à vista:</strong> negocie primeiro o valor do carro, separado das condições de crédito, para saber exatamente quanto está sendo financiado.</li>
+<li><strong>Use a mesma entrada e o mesmo prazo:</strong> comparar propostas com entradas ou prazos diferentes distorce a parcela e esconde o custo real.</li>
+<li><strong>Peça o CET e o demonstrativo:</strong> exija a taxa anual do CET e a lista em reais de juros, IOF, tarifas e seguros incluídos.</li>
+<li><strong>Some o custo total:</strong> entrada mais todas as parcelas e valores pagos à parte; compare esse total com o preço à vista.</li>
+<li><strong>Teste prazos diferentes:</strong> veja quanto a parcela cai e quanto os juros sobem ao alongar o prazo, como no exemplo deste artigo.</li>
+<li><strong>Some os custos de propriedade:</strong> IPVA, seguro do veículo, manutenção e combustível precisam caber junto com a parcela.</li>
+<li><strong>Leia as condições de atraso e quitação:</strong> verifique multa, juros de mora e como funciona a liquidação antecipada total ou parcial.</li>
+</ul>
+<p>Seguindo essa ordem, a conversa deixa de ser apenas sobre a parcela e passa a ser sobre o custo completo da compra. É essa mudança de foco que permite decidir com números, e não apenas com a sensação de que a prestação mensal ficou menor.</p>
+
+<h2>Perguntas frequentes</h2>
+<h3>Vale sempre a pena dar a maior entrada possível?</h3>
+<p>Uma entrada maior reduz o valor financiado, a parcela e o total de juros, como mostrou o cenário C do exemplo. Mas ela também consome recursos que poderiam servir como reserva de emergência ou para os custos iniciais do carro. A comparação correta é entre a economia de juros obtida e a segurança de manter caixa disponível, considerando a situação de cada família.</p>
+<h3>Prazo maior é ruim porque a parcela fica menor?</h3>
+<p>O prazo maior não é automaticamente ruim, mas ele tem um preço: no exemplo hipotético, estender de 48 para 60 meses reduziu a parcela em R$ 254,82 e aumentou os juros totais em R$ 7.270,76. Quem escolhe o prazo maior deve fazer isso sabendo quanto está pagando a mais pela parcela menor, e não apenas olhando o valor mensal.</p>
+<h3>Devo comparar a taxa de juros mensal ou o CET?</h3>
+<p>Para comparar propostas, o CET é a medida mais completa, porque reúne juros, tarifas, tributos, seguros e outras despesas vinculadas à operação em uma taxa percentual anual. A taxa de juros mensal continua útil para entender a parcela, mas duas propostas com a mesma taxa mensal podem ter custos totais bem diferentes.</p>
+<h3>Posso quitar o financiamento antes do prazo?</h3>
+<p>Em regra, o consumidor tem assegurada a liquidação antecipada do débito, total ou parcialmente, com redução proporcional dos juros e demais acréscimos, conforme o Código de Defesa do Consumidor. Na prática, peça à instituição o saldo devedor atualizado para a data pretendida e confirme como a amortização antecipada será aplicada, se reduzindo o prazo ou o valor das parcelas restantes.</p>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/Resolução4881.pdf">Banco Central do Brasil — Resolução CMN nº 4.881, sobre o cálculo e a informação do Custo Efetivo Total (CET)</a></li>
+<li><a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm">Planalto — Código de Defesa do Consumidor (Lei nº 8.078, de 1990), especialmente o artigo 52, sobre informações em operações de crédito e financiamento</a></li>
+</ul>
+<p><strong>Aviso educativo:</strong> este artigo tem finalidade exclusivamente educativa e informativa. Os valores, a taxa de 1,50% ao mês e os cenários apresentados são hipotéticos, servem apenas para demonstrar o cálculo e não representam taxas vigentes, ofertas ou condições de nenhuma instituição. Este conteúdo não é recomendação financeira pessoal nem substitui a leitura do contrato e do demonstrativo do CET de uma proposta real. Antes de contratar, compare propostas completas, verifique sua capacidade de pagamento e, se necessário, busque orientação profissional qualificada.</p>
+
+    </article>
+
+  <footer class="sitefoot">
+      <div class="footer-links">
+        <a href="sobre.html">Quem Somos</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="termos.html">Termos de Uso</a>
+      </div>
+      <div class="footer-bottom">
+        <span>Razão — feito com HTML, CSS e JS puro.</span>
+        <span id="footYear"></span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const footYearEl = document.getElementById('footYear');
+      if (footYearEl) {
+        footYearEl.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
+
+</body>
+</html>
