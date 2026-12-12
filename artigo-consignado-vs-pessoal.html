@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empréstimo consignado vs pessoal: diferenças, riscos e CET — Razão</title>
+  <meta name="description" content="Compare empréstimo consignado e pessoal: desconto em folha, garantia, CET, riscos e uma simulação com o mesmo valor e prazo.">
+  <link rel="canonical" href="https://razaofinancas.com.br/artigo-consignado-vs-pessoal.html">
+
+  <!-- Favicon em SVG Data URI (Resolve o erro 404 no console) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #EDF1E6;
+      --paper-line: #C7D3BC;
+      --card: #FBFAF6;
+      --ink: #1E2A18;
+      --ink-soft: #5B6B51;
+      --brass: #A8792E;
+      --brass-dark: #8A5F1F;
+      --alert: #A6503A;
+      --good: #3E6B4F;
+      --shadow: 0 1px 0 rgba(30, 42, 24, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--paper-line) 32px),
+        var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--brass);
+      color: var(--card);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    a {
+      color: var(--brass-dark);
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Header / Navegação ---------- */
+    .site-header {
+      padding: 26px 0 22px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .site-header .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand .mark {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      padding: 1px 8px;
+    }
+
+    .brand .tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    nav.sitenav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    nav.sitenav a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      text-decoration: none;
+      color: var(--ink-soft);
+      padding: 8px 12px;
+      border: 1.5px solid transparent;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+
+    nav.sitenav a:hover {
+      color: var(--ink);
+    }
+
+    nav.sitenav a.active {
+      color: var(--alert) !important;
+      font-weight: 600 !important;
+      border-bottom: 2px solid var(--alert) !important;
+      border-radius: 4px 4px 0 0 !important;
+      background: transparent !important;
+    }
+
+    /* ---------- Hero & Artigo ---------- */
+    .page-hero {
+      padding: 40px 0 8px;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--brass-dark);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.15;
+      max-width: 720px;
+    }
+
+    .page-hero .lede {
+      color: var(--ink-soft);
+      max-width: 680px;
+      margin-top: 14px;
+      font-size: 1rem;
+    }
+
+    article.copy {
+      max-width: 680px;
+      padding: 8px 0 30px;
+    }
+
+    article.copy h2 {
+      font-size: 1.25rem;
+      margin-top: 36px;
+      margin-bottom: 10px;
+    }
+
+    article.copy h3 {
+      font-size: 1.05rem;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      color: var(--brass-dark);
+    }
+
+    article.copy p {
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    article.copy p.muted {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    article.copy ul {
+      margin: 0 0 16px 20px;
+      padding: 0;
+      color: var(--ink);
+    }
+
+    article.copy li {
+      margin-bottom: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--paper-line);
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+      margin-top: 0 !important;
+    }
+
+    .card .sub {
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      margin-bottom: 0;
+    }
+
+    .formula-box {
+      font-family: 'IBM Plex Mono', monospace;
+      background: var(--card);
+      border-left: 3px solid var(--brass);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* ---------- Rodapé ---------- */
+    footer.sitefoot {
+      border-top: 2px solid var(--ink);
+      padding: 22px 0 40px;
+      margin-top: 20px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    footer.sitefoot .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer.sitefoot .footer-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    footer.sitefoot .footer-links a:hover {
+      color: var(--brass-dark);
+      text-decoration: underline;
+    }
+
+    footer.sitefoot .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+  
+    .byline { color: var(--ink-soft); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; margin-top: 14px; }
+    article.copy table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.92rem; background: var(--card); }
+    article.copy th, article.copy td { border: 1px solid var(--paper-line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    article.copy th { background: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+    @media (max-width: 640px) { article.copy table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="site-header">
+      <div class="top">
+        <a href="index.html" class="brand">
+          <span class="mark">R</span>
+          <span class="tag">Razão · Ferramentas Financeiras</span>
+        </a>
+        <nav class="sitenav">
+          <a href="index.html">Início</a>
+          <a href="juros-compostos.html">Juros compostos</a>
+          <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+          <a href="financiamento-trator.html">Financiamento Trator</a>
+          <a href="amortizacao-extra.html">Amortização Extra</a>
+          <a href="emprestimo-pessoal.html">Empréstimo</a>
+          <a href="independencia-financeira.html">Independência Financeira</a>
+          <a href="preco-medio.html">Preço Médio</a>
+          <a href="salario-liquido.html">Salário Líquido</a>
+          <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+          <a href="conversor-moedas.html">Conversor de Moedas</a>
+          <a href="cripto-imposto.html">Cripto Imposto</a>
+          <a href="faturamento-mei.html">Faturamento MEI</a>
+          <a href="reforma-tributaria.html">Reforma Tributária</a>
+          <a href="artigos.html" class="active">Artigos</a>
+        </nav>
+      </div>
+    </header>
+    <section class="page-hero">
+      <div class="eyebrow">Crédito</div>
+      <h1>Empréstimo consignado vs pessoal: diferenças, riscos e CET</h1>
+      <p class="lede">O consignado costuma ter taxa menor porque o desconto é automático — e é justamente isso que exige cuidado redobrado.</p>
+      <p class="byline">Por Equipe Razão Finanças · Publicado em 12 de dezembro de 2026 · Atualizado em 12 de dezembro de 2026</p>
+    </section>
+
+    <article class="copy">
+<h2>Empréstimo consignado vs pessoal: diferenças, riscos e CET</h2>
+<p>Consignado e empréstimo pessoal são duas formas de conseguir dinheiro emprestado sem indicar, necessariamente, uma finalidade específica para o valor recebido. A semelhança, porém, para por aí. O que muda de verdade entre as duas modalidades é a forma de pagamento, a garantia percebida pela instituição financeira, o risco de inadimplência e, como consequência, o custo final para quem contrata. Entender essas diferenças ajuda a comparar propostas com mais calma e a evitar o erro mais comum nesse tipo de decisão: olhar apenas o valor da parcela mensal.</p>
+<p>Neste artigo, você vai ver como funciona cada modalidade, o que é o desconto em folha ou em benefício, o que significa a margem consignável, por que as taxas costumam ser diferentes, como usar o Custo Efetivo Total (CET) para comparar propostas de forma correta e quais são os principais riscos de endividamento e de refinanciamento. Ao longo do texto, há um exemplo numérico original, com premissas hipotéticas declaradas, para mostrar o tamanho que uma diferença de taxa pode ter no total pago. Se quiser testar outros valores e prazos, você pode usar a nossa <a href="emprestimo-pessoal.html">calculadora de empréstimo pessoal</a> e conferir como a parcela pesaria no orçamento com a <a href="salario-liquido.html">calculadora de salário líquido</a>.</p>
+
+<h2>Como funciona o empréstimo consignado</h2>
+<p>No empréstimo consignado, as parcelas são descontadas diretamente da folha de pagamento ou do benefício previdenciário de quem contrata. Em vez de a pessoa receber o salário ou o benefício integral e depois pagar um boleto ou um débito em conta, o valor da prestação é retido na fonte e repassado à instituição financeira. É essa característica que define a modalidade e explica quase todas as suas vantagens e limitações.</p>
+<p>Na prática, o consignado costuma estar disponível para públicos específicos, como trabalhadores com vínculo formal, servidores públicos, aposentados e pensionistas, sempre conforme as regras do convênio ou do programa aplicável a cada grupo. A instituição avalia a renda, verifica quanto dessa renda ainda pode ser comprometido com descontos e, se houver espaço, libera o valor contratado, geralmente com parcelas fixas e prazo definido em contrato. Como o pagamento é praticamente automático enquanto houver salário ou benefício, o risco de atraso para o credor tende a ser menor do que em outras modalidades de crédito livre.</p>
+<p>Essa segurança maior costuma se traduzir em taxas de juros mais baixas e, em muitos casos, prazos mais longos. Mas atenção: taxa menor não significa, automaticamente, dívida barata ou decisão acertada. O consignado compromete uma parte da renda futura antes mesmo de ela chegar à conta, e esse comprometimento pode durar anos. Quem contrata precisa ter clareza de que, durante todo o prazo, o valor que efetivamente sobrará do salário ou do benefício será menor.</p>
+
+<h3>Desconto em folha ou em benefício e margem consignável</h3>
+<p>O desconto em folha ou em benefício é a autorização para que a parcela seja retirada diretamente da remuneração ou do benefício. No caso de trabalhadores, o desconto aparece no contracheque; no caso de aposentados e pensionistas, ele aparece no extrato do benefício. Esse mecanismo reduz a chance de esquecimento ou de falta de saldo na data do vencimento, mas também reduz a flexibilidade de quem deve: em um mês apertado, não é possível simplesmente adiar a parcela por conta própria, porque ela já foi descontada antes do recebimento.</p>
+<p>Para evitar que toda a renda seja comprometida, existe a <strong>margem consignável</strong>, que é, em termos gerais, o limite máximo da renda que pode ser comprometido com as parcelas de operações consignadas. Esse limite não é uma escolha livre de cada banco: ele é definido por lei, por normas do órgão pagador e pelas regras de cada convênio, e pode variar conforme o tipo de vínculo, a categoria do contratante e a legislação vigente no momento da contratação. Por isso, este artigo não crava um percentual único como se fosse permanente. Antes de contratar, confira o limite aplicável ao seu caso, quanto da sua margem já está ocupado por outros contratos e quanto restaria livre depois da nova parcela.</p>
+<p>Também é importante lembrar que margem disponível não é sinônimo de capacidade real de pagamento. A margem é um teto administrativo; o seu orçamento pode não suportar comprometer nem mesmo uma parte desse teto, principalmente se já houver aluguel, alimentação, transporte, saúde, outras dívidas e gastos variáveis. A pergunta correta não é apenas “cabe na margem?”, mas também “cabe no meu orçamento todos os meses, inclusive nos meses de despesas extras?”.</p>
+
+<h2>Como funciona o empréstimo pessoal</h2>
+<p>No empréstimo pessoal, também chamado de crédito pessoal não consignado, a instituição libera o valor e o cliente paga as parcelas por débito em conta, boleto ou outro meio combinado, sem desconto direto na folha ou no benefício. A análise costuma considerar renda, histórico de crédito, relacionamento com a instituição e outras dívidas existentes. Por não contar com a retenção automática na fonte, o credor assume um risco maior de atraso ou inadimplência.</p>
+<p>Esse risco maior geralmente aparece no preço: as taxas do empréstimo pessoal tendem a ser mais altas do que as do consignado, e os prazos costumam ser mais curtos. Em compensação, a modalidade pode estar disponível para um público mais amplo, inclusive para quem não tem vínculo ou benefício elegível ao consignado, e o processo de contratação pode ser mais simples em alguns casos. Isso não torna o empréstimo pessoal “ruim” por definição, mas exige ainda mais atenção ao custo total, porque uma taxa mensal aparentemente pequena, quando aplicada por muitos meses, produz um montante de juros expressivo.</p>
+<p>Outro ponto de atenção é a variedade de ofertas. Dentro do guarda-chuva do crédito pessoal, há propostas muito diferentes entre instituições, com taxas, tarifas, seguros e condições de pagamento distintas. Comparar apenas o nome da modalidade é insuficiente: duas propostas de empréstimo pessoal podem ter custos finais bem diferentes, assim como duas propostas de consignado também podem diferir. A comparação séria é sempre entre contratos concretos, com valor, prazo, parcela e CET lado a lado.</p>
+
+<h2>Garantia, risco e por que as taxas costumam ser diferentes</h2>
+<p>De forma simplificada, a taxa de juros de um empréstimo reflete, entre outros fatores, o custo de captação da instituição, os custos operacionais, os impostos e o risco de não receber. No consignado, a “garantia” prática é o fluxo de renda: a parcela é descontada antes de o dinheiro chegar ao contratante, o que reduz bastante a probabilidade de inadimplência enquanto o vínculo ou o benefício estiver ativo. No empréstimo pessoal sem garantia específica, a instituição depende do pagamento voluntário a cada mês, e esse risco adicional costuma ser precificado em uma taxa mais alta.</p>
+<p>Isso não significa que o consignado seja isento de risco para quem contrata. Se a pessoa perder o emprego, tiver redução de renda, se afastar, ou se o benefício for suspenso ou alterado, a dívida continua existindo e as condições de pagamento podem mudar conforme o contrato e a legislação aplicável. Em alguns casos, pode haver previsão de desconto sobre verbas rescisórias ou de cobrança por outros meios, sempre dentro dos limites legais e contratuais. Por isso, é essencial ler o contrato e perguntar, antes de assinar, o que acontece em caso de desligamento, afastamento, redução de renda ou atraso.</p>
+<p>Para quem contrata o empréstimo pessoal, o risco principal é o custo elevado e a facilidade de acumular parcelas que, somadas, ultrapassam a capacidade de pagamento. Atrasos podem gerar juros de mora, multa, negativação e dificuldade para obter crédito no futuro. Nas duas modalidades, portanto, o risco não está apenas na taxa: está também no prazo longo, no valor contratado maior do que o necessário e na ausência de uma reserva para imprevistos.</p>
+
+<h2>Comparativo rápido entre consignado e pessoal</h2>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Empréstimo consignado</th>
+<th>Empréstimo pessoal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forma de pagamento</td>
+<td>Desconto direto em folha de pagamento ou em benefício</td>
+<td>Débito em conta, boleto ou outro meio combinado</td>
+</tr>
+<tr>
+<td>Público típico</td>
+<td>Trabalhadores, servidores, aposentados e pensionistas elegíveis, conforme regras do convênio ou programa</td>
+<td>Público mais amplo, sujeito à análise de crédito da instituição</td>
+</tr>
+<tr>
+<td>Garantia prática para o credor</td>
+<td>Fluxo de salário ou benefício, com retenção na fonte</td>
+<td>Em geral, sem retenção na fonte; depende do pagamento mensal</td>
+</tr>
+<tr>
+<td>Tendência das taxas</td>
+<td>Costumam ser menores, pelo risco menor de inadimplência</td>
+<td>Costumam ser maiores, pelo risco maior para o credor</td>
+</tr>
+<tr>
+<td>Limite de comprometimento</td>
+<td>Limitado pela margem consignável definida por lei e pelas regras aplicáveis</td>
+<td>Limitado pela análise de crédito e pela capacidade de pagamento avaliada</td>
+</tr>
+<tr>
+<td>Flexibilidade no mês apertado</td>
+<td>Menor, porque a parcela já é descontada antes do recebimento</td>
+<td>Maior em aparência, mas atraso gera encargos e pode negativar o nome</td>
+</tr>
+<tr>
+<td>Principal cuidado</td>
+<td>Não comprometer a renda futura por anos sem necessidade</td>
+<td>Não subestimar o custo total de uma taxa mensal alta</td>
+</tr>
+</tbody>
+</table>
+<p>A tabela resume tendências gerais, não regras absolutas. As condições reais variam por instituição, perfil do cliente, convênio, prazo e momento econômico. É justamente por isso que a comparação deve ser feita com números concretos de propostas reais, e não apenas com a reputação de cada modalidade.</p>
+
+<h2>CET: o número certo para comparar propostas</h2>
+<p>O <strong>Custo Efetivo Total (CET)</strong> é a taxa que reúne, em um único percentual anual, os principais custos de uma operação de crédito: os juros pactuados, tributos como o IOF quando aplicável, tarifas, seguros e outras despesas cobradas do cliente, inclusive quando esses valores são financiados junto com o empréstimo. A ideia do CET é permitir que o consumidor compare propostas diferentes em uma base comum, sem precisar somar manualmente cada encargo escondido em cláusulas separadas.</p>
+<p>Comparar apenas a taxa de juros anunciada pode levar a conclusões erradas. Uma proposta com taxa de juros um pouco menor pode ter seguro, tarifa ou outras despesas que elevam o custo final. Da mesma forma, comparar apenas a parcela mensal é enganoso: uma parcela menor pode ser resultado de um prazo muito mais longo, e não de um crédito mais barato. Em prazos maiores, paga-se juros por mais tempo, e o total desembolsado pode crescer mesmo com uma taxa mensal menor.</p>
+<p>Uma comparação correta segue alguns cuidados simples:</p>
+<ul>
+<li><strong>Compare o mesmo valor líquido recebido.</strong> Se uma proposta libera um valor menor depois de descontos, ela não é diretamente comparável a outra que libera o valor integral.</li>
+<li><strong>Compare prazos iguais.</strong> Para saber qual proposta é mais barata, coloque o mesmo número de parcelas dos dois lados; depois, separadamente, avalie se um prazo diferente faz sentido para o seu orçamento.</li>
+<li><strong>Olhe o CET em percentual ao ano e o total a pagar em reais.</strong> O CET ajuda a comparar o custo percentual; o total a pagar mostra o impacto absoluto no bolso.</li>
+<li><strong>Confira o que está embutido.</strong> Pergunte se há seguro, tarifa ou outro produto incluído, se ele é opcional e quanto ele custa ao longo do contrato.</li>
+<li><strong>Verifique a data da primeira parcela.</strong> Um período maior até o primeiro pagamento pode alterar o custo e dar uma falsa sensação de folga.</li>
+<li><strong>Peça a simulação completa por escrito.</strong> Valor liberado, parcela, prazo, taxa, CET, total a pagar e condições de quitação antecipada devem estar claros antes da assinatura.</li>
+</ul>
+<p>Também vale simular o efeito da parcela sobre a renda que realmente sobra no mês. Para isso, primeiro estime quanto você recebe depois dos descontos obrigatórios usando a <a href="salario-liquido.html">calculadora de salário líquido</a> e, em seguida, teste cenários de valor, taxa e prazo na <a href="emprestimo-pessoal.html">calculadora de empréstimo pessoal</a>. Essa ordem evita contratar com base no salário bruto, que nunca é o valor disponível para gastar.</p>
+
+<h2>Exemplo numérico original: mesmo valor, mesmo prazo, taxas diferentes</h2>
+<p>Para ilustrar o efeito da taxa, considere um exemplo calculado especialmente para este artigo, com premissas totalmente hipotéticas. Suponha um empréstimo de <strong>R$ 20.000,00</strong>, pago em <strong>24 parcelas mensais fixas</strong> pelo sistema Price, com a primeira parcela vencendo 30 dias após a liberação. No cenário consignado hipotético, a taxa de juros é de <strong>1,6% ao mês</strong>. No cenário pessoal hipotético, a taxa é de <strong>4,5% ao mês</strong>. Para isolar o efeito da taxa, o exemplo não inclui IOF, tarifas, seguros ou qualquer outra despesa; portanto, os percentuais anuais mostrados são apenas a equivalência matemática das taxas mensais hipotéticas, e não o CET completo de um contrato real, que incluiria os demais encargos aplicáveis.</p>
+<div class="formula-box">
+<p><strong>Fórmula da parcela Price:</strong> parcela = valor × taxa mensal ÷ [1 − (1 + taxa mensal)<sup>−número de parcelas</sup>]</p>
+<p>Consignado hipotético: R$ 20.000,00 × 1,6% ÷ [1 − (1,016)<sup>−24</sup>] = <strong>R$ 1.010,12</strong> por mês.</p>
+<p>Pessoal hipotético: R$ 20.000,00 × 4,5% ÷ [1 − (1,045)<sup>−24</sup>] = <strong>R$ 1.379,74</strong> por mês.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Item do exemplo hipotético</th>
+<th>Consignado hipotético</th>
+<th>Pessoal hipotético</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valor recebido</td>
+<td>R$ 20.000,00</td>
+<td>R$ 20.000,00</td>
+</tr>
+<tr>
+<td>Prazo</td>
+<td>24 meses</td>
+<td>24 meses</td>
+</tr>
+<tr>
+<td>Taxa de juros hipotética</td>
+<td>1,6% ao mês</td>
+<td>4,5% ao mês</td>
+</tr>
+<tr>
+<td>Taxa anual equivalente à taxa mensal hipotética</td>
+<td>20,98% ao ano</td>
+<td>69,59% ao ano</td>
+</tr>
+<tr>
+<td>Parcela mensal fixa (Price)</td>
+<td>R$ 1.010,12</td>
+<td>R$ 1.379,74</td>
+</tr>
+<tr>
+<td>Total pago em 24 parcelas</td>
+<td>R$ 24.242,80</td>
+<td>R$ 33.113,77</td>
+</tr>
+<tr>
+<td>Total de juros no período</td>
+<td>R$ 4.242,80</td>
+<td>R$ 13.113,77</td>
+</tr>
+</tbody>
+</table>
+<p>Nesse exemplo, a diferença de parcela é de <strong>R$ 369,62 por mês</strong>, e a diferença no total pago ao longo de 24 meses é de <strong>R$ 8.870,97</strong>. Ou seja, com o mesmo valor recebido e o mesmo prazo, a taxa hipotética mais alta faz o contratante pagar quase R$ 8,9 mil a mais apenas em juros. É por isso que pequenas diferenças percentuais mensais não devem ser tratadas como detalhe: juros são calculados mês após mês sobre o saldo devedor, e o efeito acumulado é grande.</p>
+<p>Agora observe a armadilha do prazo. Se o cenário consignado hipotético, com a mesma taxa de 1,6% ao mês e o mesmo valor de R$ 20.000,00, fosse alongado para 48 meses, a parcela cairia para R$ 600,12, o que parece muito mais confortável. No entanto, o total pago subiria para R$ 28.805,53, ou seja, R$ 4.562,73 a mais do que no prazo de 24 meses. A parcela menor, nesse caso, não significa crédito mais barato; significa apenas que a dívida foi espalhada por mais tempo, com mais meses de juros. Quem compara propostas precisa olhar parcela, prazo, CET e total a pagar ao mesmo tempo.</p>
+
+<h2>Riscos de endividamento e de refinanciamento</h2>
+<p>O maior risco das duas modalidades é transformar uma solução pontual em um comprometimento permanente da renda. Isso acontece quando a pessoa contrata um valor maior do que o necessário, usa o crédito para cobrir despesas recorrentes sem corrigir o orçamento, ou acumula vários contratos até ocupar toda a margem consignável ou grande parte do salário. Como a parcela do consignado é descontada automaticamente, o endividamento pode passar despercebido no dia a dia: o dinheiro simplesmente deixa de aparecer, e a família passa a viver com uma renda menor sem perceber exatamente quanto está pagando de juros.</p>
+<p>O refinanciamento merece atenção especial. Refinanciar significa, em termos gerais, substituir um contrato existente por um novo, muitas vezes recebendo um valor adicional, o chamado “troco”, e reiniciando o prazo. A operação pode fazer sentido em situações específicas, por exemplo quando o novo CET é comprovadamente menor e o prazo não é alongado de forma prejudicial. Mas ela também pode ser uma armadilha: ao alongar o prazo e contratar um valor maior, a pessoa pode pagar muito mais juros no total, mesmo recebendo um troco imediato e vendo a parcela ficar parecida com a anterior.</p>
+<p>Antes de refinanciar, faça três contas com calma. Primeiro, quanto falta pagar no contrato atual, somando as parcelas restantes e considerando o saldo para quitação antecipada. Segundo, quanto será pago no total no novo contrato, incluindo todos os encargos refletidos no CET. Terceiro, quanto você realmente receberá de troco e para qual finalidade ele será usado. Se o novo total a pagar for maior apenas para liberar um valor pequeno agora, o custo desse troco pode ser altíssimo. Desconfie de ofertas que destacam somente o troco e a parcela, sem mostrar o total a pagar e o novo prazo completo.</p>
+<p>Também é prudente avaliar alternativas antes de contratar qualquer uma das modalidades: renegociar a despesa original, vender um item sem uso, buscar uma renda extra temporária, usar uma reserva de emergência se ela existir, ou comparar outras linhas de crédito com garantia, sempre observando o CET e os riscos envolvidos. Nem sempre haverá alternativa melhor, mas a comparação evita contratar por impulso, sob pressão de uma oferta com prazo curto para decidir.</p>
+
+<h2>Checklist antes de contratar</h2>
+<ul>
+<li>Defina o valor mínimo necessário e evite contratar “um pouco a mais” sem finalidade clara.</li>
+<li>Peça simulações completas de mais de uma instituição, com valor liberado, parcela, prazo, taxa, CET e total a pagar.</li>
+<li>Compare propostas com o mesmo valor e o mesmo prazo antes de decidir alongar ou encurtar o contrato.</li>
+<li>Confira quanto da sua margem consignável já está ocupado e qual limite se aplica ao seu vínculo ou benefício.</li>
+<li>Some todas as parcelas que você já paga e verifique se a nova parcela cabe no orçamento em meses de despesas extras.</li>
+<li>Pergunte o que acontece em caso de perda de emprego, afastamento, redução de renda ou suspensão de benefício.</li>
+<li>Verifique se há seguro ou outro produto embutido, se ele é opcional e quanto custa no total.</li>
+<li>Leia as condições de quitação antecipada e de amortização extra, e guarde o contrato e as simulações.</li>
+<li>Nunca assine sob pressão: se a oferta só vale “agora”, trate isso como um sinal para pausar e comparar.</li>
+</ul>
+
+<h2>Perguntas frequentes</h2>
+<h3>O consignado é sempre mais barato que o empréstimo pessoal?</h3>
+<p>Ele tende a ter taxas menores porque o desconto em folha ou em benefício reduz o risco para a instituição financeira, mas isso não é uma garantia em todos os casos. O custo final depende da taxa, do prazo, de tarifas, seguros, tributos e demais encargos de cada proposta. A forma correta de decidir é comparar o CET e o total a pagar de propostas concretas, com o mesmo valor recebido e o mesmo prazo.</p>
+<h3>Quem está com o nome negativado pode contratar consignado?</h3>
+<p>Em alguns casos, a análise do consignado pode ser menos restritiva quanto a restrições de crédito, justamente porque o pagamento é descontado na fonte. Ainda assim, a contratação depende de elegibilidade, margem disponível, regras do convênio ou programa e política da instituição. Ter acesso ao crédito não significa que ele seja adequado ao orçamento: a parcela continuará sendo descontada todos os meses.</p>
+<h3>Vale a pena refinanciar para receber um troco?</h3>
+<p>Só é possível avaliar com números. Compare o saldo e o total restante do contrato atual com o total a pagar do novo contrato, observe se o prazo será alongado e calcule quanto o troco custará em juros adicionais. Se o novo CET for menor e o prazo não aumentar de forma prejudicial, a troca pode reduzir o custo; se a operação apenas reiniciar o prazo para liberar um valor pequeno, ela tende a encarecer a dívida.</p>
+<h3>Posso quitar o empréstimo antes do prazo?</h3>
+<p>Em geral, contratos de crédito permitem quitação antecipada com redução proporcional dos juros referentes ao período ainda não decorrido, conforme as regras aplicáveis e o que estiver previsto em contrato. Antes de contratar, pergunte como solicitar o saldo devedor para quitação, em quanto tempo ele é fornecido e se há algum custo envolvido. Guardar essa informação facilita amortizações extras futuras, caso sobre dinheiro no orçamento.</p>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.bcb.gov.br/nor/relcidfin/docs/art7_emprestimo_consignado.pdf">Banco Central do Brasil — Empréstimo consignado: características, acesso e uso</a></li>
+<li><a href="https://www.bcb.gov.br/pre/normativos/res/2007/pdf/res_3517_v2_L.pdf">Banco Central do Brasil — Resolução sobre a informação e a divulgação do Custo Efetivo Total (CET)</a></li>
+<li><a href="http://www.planalto.gov.br/ccivil_03/leis/2003/l10.820.htm">Planalto — Lei nº 10.820, de 17 de dezembro de 2003, sobre desconto de prestações em folha de pagamento</a></li>
+</ul>
+<p>As regras sobre margem consignável, prazos, públicos elegíveis e limites de desconto podem mudar ao longo do tempo e variam conforme o vínculo, o órgão pagador e o convênio. Consulte sempre a legislação vigente, as normas do seu órgão pagador e a simulação oficial da instituição financeira antes de contratar.</p>
+
+<h2>Aviso educativo</h2>
+<p>Este conteúdo é apenas educativo e informativo, com exemplos hipotéticos criados para ilustrar conceitos de matemática financeira. Ele não é uma recomendação financeira pessoal, não indica que você deva contratar ou deixar de contratar qualquer modalidade de crédito e não substitui a leitura do contrato, a análise do seu orçamento ou a orientação de um profissional qualificado. Taxas, limites e condições reais variam por instituição, perfil e momento da contratação; confira sempre o CET, o total a pagar e todas as cláusulas antes de assinar.</p>
+
+    </article>
+
+  <footer class="sitefoot">
+      <div class="footer-links">
+        <a href="sobre.html">Quem Somos</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="termos.html">Termos de Uso</a>
+      </div>
+      <div class="footer-bottom">
+        <span>Razão — feito com HTML, CSS e JS puro.</span>
+        <span id="footYear"></span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const footYearEl = document.getElementById('footYear');
+      if (footYearEl) {
+        footYearEl.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
+
+</body>
+</html>

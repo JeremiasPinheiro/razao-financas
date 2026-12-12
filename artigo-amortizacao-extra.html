@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amortização extra no financiamento: vale a pena pagar parcelas adiantadas? — Razão</title>
+  <meta name="description" content="Amortização extra reduz prazo ou parcela? Veja uma simulação com R$ 300 mil, compare com investir o dinheiro e saiba quando antecipar o financiamento compensa.">
+  <link rel="canonical" href="https://razaofinancas.com.br/artigo-amortizacao-extra.html">
+
+  <!-- Favicon em SVG Data URI (Resolve o erro 404 no console) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #EDF1E6;
+      --paper-line: #C7D3BC;
+      --card: #FBFAF6;
+      --ink: #1E2A18;
+      --ink-soft: #5B6B51;
+      --brass: #A8792E;
+      --brass-dark: #8A5F1F;
+      --alert: #A6503A;
+      --good: #3E6B4F;
+      --shadow: 0 1px 0 rgba(30, 42, 24, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--paper-line) 32px),
+        var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--brass);
+      color: var(--card);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    a {
+      color: var(--brass-dark);
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Header / Navegação ---------- */
+    .site-header {
+      padding: 26px 0 22px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .site-header .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand .mark {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      padding: 1px 8px;
+    }
+
+    .brand .tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    nav.sitenav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    nav.sitenav a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      text-decoration: none;
+      color: var(--ink-soft);
+      padding: 8px 12px;
+      border: 1.5px solid transparent;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+
+    nav.sitenav a:hover {
+      color: var(--ink);
+    }
+
+    nav.sitenav a.active {
+      color: var(--alert) !important;
+      font-weight: 600 !important;
+      border-bottom: 2px solid var(--alert) !important;
+      border-radius: 4px 4px 0 0 !important;
+      background: transparent !important;
+    }
+
+    /* ---------- Hero & Artigo ---------- */
+    .page-hero {
+      padding: 40px 0 8px;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--brass-dark);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.15;
+      max-width: 720px;
+    }
+
+    .page-hero .lede {
+      color: var(--ink-soft);
+      max-width: 680px;
+      margin-top: 14px;
+      font-size: 1rem;
+    }
+
+    article.copy {
+      max-width: 680px;
+      padding: 8px 0 30px;
+    }
+
+    article.copy h2 {
+      font-size: 1.25rem;
+      margin-top: 36px;
+      margin-bottom: 10px;
+    }
+
+    article.copy h3 {
+      font-size: 1.05rem;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      color: var(--brass-dark);
+    }
+
+    article.copy p {
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    article.copy p.muted {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    article.copy ul {
+      margin: 0 0 16px 20px;
+      padding: 0;
+      color: var(--ink);
+    }
+
+    article.copy li {
+      margin-bottom: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--paper-line);
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+      margin-top: 0 !important;
+    }
+
+    .card .sub {
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      margin-bottom: 0;
+    }
+
+    .formula-box {
+      font-family: 'IBM Plex Mono', monospace;
+      background: var(--card);
+      border-left: 3px solid var(--brass);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* ---------- Rodapé ---------- */
+    footer.sitefoot {
+      border-top: 2px solid var(--ink);
+      padding: 22px 0 40px;
+      margin-top: 20px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    footer.sitefoot .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer.sitefoot .footer-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    footer.sitefoot .footer-links a:hover {
+      color: var(--brass-dark);
+      text-decoration: underline;
+    }
+
+    footer.sitefoot .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+  
+    .byline { color: var(--ink-soft); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; margin-top: 14px; }
+    article.copy table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.92rem; background: var(--card); }
+    article.copy th, article.copy td { border: 1px solid var(--paper-line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    article.copy th { background: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+    @media (max-width: 640px) { article.copy table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="site-header">
+      <div class="top">
+        <a href="index.html" class="brand">
+          <span class="mark">R</span>
+          <span class="tag">Razão · Ferramentas Financeiras</span>
+        </a>
+        <nav class="sitenav">
+          <a href="index.html">Início</a>
+          <a href="juros-compostos.html">Juros compostos</a>
+          <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+          <a href="financiamento-trator.html">Financiamento Trator</a>
+          <a href="amortizacao-extra.html">Amortização Extra</a>
+          <a href="emprestimo-pessoal.html">Empréstimo</a>
+          <a href="independencia-financeira.html">Independência Financeira</a>
+          <a href="preco-medio.html">Preço Médio</a>
+          <a href="salario-liquido.html">Salário Líquido</a>
+          <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+          <a href="conversor-moedas.html">Conversor de Moedas</a>
+          <a href="cripto-imposto.html">Cripto Imposto</a>
+          <a href="faturamento-mei.html">Faturamento MEI</a>
+          <a href="reforma-tributaria.html">Reforma Tributária</a>
+          <a href="artigos.html" class="active">Artigos</a>
+        </nav>
+      </div>
+    </header>
+    <section class="page-hero">
+      <div class="eyebrow">Crédito &amp; Financiamento</div>
+      <h1>Amortização extra no financiamento: vale a pena pagar parcelas adiantadas?</h1>
+      <p class="lede">Pagar um valor extra pode economizar muitos juros, mas reduzir prazo e reduzir parcela produzem resultados bem diferentes. Veja a simulação completa antes de decidir.</p>
+      <p class="byline">Por Equipe Razão Finanças · Publicado em 12 de dezembro de 2026 · Atualizado em 12 de dezembro de 2026</p>
+    </section>
+
+    <article class="copy">
+<p><strong>Slug sugerido:</strong> `amortizacao-extra-financiamento-vale-a-pena`</p>
+<p><strong>Autor:</strong> [preencher com o nome de quem mantém o Razão Finanças]</p>
+<p><strong>Publicado em:</strong> [data da publicação]</p>
+<p><strong>Atualizado em:</strong> [data da última revisão]</p>
+<p>Receber um dinheiro extra e olhar para um financiamento longo costuma gerar a mesma dúvida: vale mais a pena amortizar a dívida ou investir esse valor? A resposta não depende apenas do tamanho da parcela. Ela depende da taxa efetiva do contrato, do prazo que ainda falta, da sua reserva de emergência e, principalmente, da forma como o banco aplicará o pagamento extra.</p>
+<p>Na amortização extra, o valor pago além da prestação mensal reduz diretamente o saldo devedor. Como os juros dos meses seguintes são calculados sobre um saldo menor, parte dos juros futuros deixa de existir. Depois desse abatimento, normalmente existem duas escolhas: manter a parcela e terminar o contrato antes, ou manter o prazo e reduzir o valor pago todos os meses. As duas economizam dinheiro, mas não economizam a mesma quantia.</p>
+<p>Este guia mostra a diferença com uma simulação completa. Os números são hipotéticos e servem para entender o mecanismo. Antes de amortizar, peça à instituição uma simulação do seu contrato, porque seguros, tarifas, correção monetária e regras específicas podem alterar o resultado.</p>
+<h2>O que é amortização e por que ela muda os juros</h2>
+<p>Toda prestação de financiamento pode ser dividida, de forma simplificada, em duas partes. A primeira é a amortização, que diminui o principal da dívida. A segunda são os juros, calculados sobre o saldo devedor daquele período. Em contratos habitacionais e em outras modalidades, a prestação também pode incluir seguros e encargos previstos em contrato.</p>
+<p>A conta básica de cada mês é esta: juros do mês são iguais ao saldo devedor multiplicado pela taxa mensal. Depois, a amortização corresponde à parte da prestação que sobra depois do pagamento dos juros e dos demais encargos. Por isso, no começo de um financiamento longo, uma parcela pode parecer alta e ainda assim reduzir pouco a dívida: o saldo inicial é grande e a parcela de juros também.</p>
+<p>Quando você faz um pagamento extra destinado ao saldo devedor, está antecipando amortização. O efeito não é apenas “pagar uma parcela antes”. O saldo cai imediatamente e os juros seguintes passam a incidir sobre uma base menor. Quanto maior a taxa e quanto mais tempo faltar para o fim do contrato, maior tende a ser o impacto de cada real amortizado.</p>
+<p>O Código de Defesa do Consumidor, no artigo 52, parágrafo 2º, assegura a liquidação antecipada total ou parcial do débito, com redução proporcional dos juros e dos demais acréscimos. Isso não significa que todos os contratos funcionem exatamente da mesma maneira na prática. É preciso confirmar como a instituição registra o pagamento, qual é a data de corte e se o valor será usado para reduzir prazo ou prestação.</p>
+<h2>Reduzir o prazo ou reduzir a parcela?</h2>
+<p>Ao amortizar, a escolha mais importante é o destino do abatimento.</p>
+<p><strong>Reduzir o prazo</strong> significa continuar pagando uma prestação próxima da atual, mas por menos meses. Como a dívida termina antes, você deixa de pagar juros durante todo o período eliminado. Em geral, essa é a opção que produz a maior economia total.</p>
+<p><strong>Reduzir a parcela</strong> significa manter a data final do contrato e diminuir o valor mensal. Essa opção economiza menos juros no total, porque a dívida continua existindo pelo mesmo período. Em compensação, ela alivia o orçamento imediatamente. Para quem está com a renda apertada, esse alívio pode ser mais importante do que obter a maior economia matemática possível.</p>
+<p>Portanto, não existe uma resposta única. Se a prestação cabe no orçamento e o objetivo é pagar menos juros, reduzir o prazo costuma ser mais eficiente. Se a parcela compromete despesas essenciais ou aumenta o risco de atraso, reduzir a prestação pode trazer segurança. Uma estratégia intermediária também é possível ao longo do tempo: primeiro reduzir a parcela até ela caber com folga e, depois, usar novos valores extras para encurtar o prazo.</p>
+<h2>Simulação: R$ 20 mil extras em um saldo de R$ 300 mil</h2>
+<p>Considere um financiamento pela Tabela Price com as seguintes condições hipotéticas:</p>
+<ul>
+<li>saldo devedor atual: R$ 300.000;</li>
+<li>taxa efetiva: 10% ao ano, equivalente a aproximadamente 0,7974% ao mês;</li>
+<li>prazo restante: 240 meses, ou 20 anos;</li>
+<li>sem seguros, tarifas ou correção monetária;</li>
+<li>prestação calculada: aproximadamente R$ 2.809,92 por mês.</li>
+</ul>
+<p>Sem nenhum pagamento extra, as 240 prestações somariam cerca de R$ 674.380. Desse total, aproximadamente R$ 374.380 seriam juros. Agora imagine que, hoje, você receba R$ 20.000 e use todo esse valor para amortizar o saldo. O saldo cai para R$ 280.000. Veja o que acontece em cada escolha:</p>
+<table><thead><tr><th>Cenário</th><th>Prestação mensal</th><th>Prazo restante</th><th>Total pago a partir de hoje</th><th>Economia aproximada</th></tr></thead><tbody>
+<tr><td>Sem amortização extra</td><td>R$ 2.809,92</td><td>240 meses</td><td>R$ 674.380</td><td>—</td></tr>
+<tr><td>R$ 20 mil para reduzir o prazo</td><td>R$ 2.809,92</td><td>cerca de 199 meses</td><td>R$ 579.963</td><td>R$ 94.417</td></tr>
+<tr><td>R$ 20 mil para reduzir a parcela</td><td>R$ 2.622,59</td><td>240 meses</td><td>R$ 649.422</td><td>R$ 24.959</td></tr>
+</tbody></table>
+<p>Os totais das duas opções com amortização incluem os R$ 20.000 pagos agora. Mesmo assim, reduzir o prazo elimina aproximadamente 41 meses de contrato e gera uma economia total muito maior. Reduzir a parcela diminui a prestação em cerca de R$ 187 por mês, mas mantém a dívida por 20 anos.</p>
+<p>Esse exemplo mostra por que olhar apenas para a queda da parcela pode enganar. Uma redução mensal aparentemente pequena pode esconder uma economia relevante, mas encurtar o contrato costuma atacar justamente os juros mais distantes, que são numerosos porque o saldo permaneceria alto por muitos anos.</p>
+<p>Os valores foram arredondados e não representam uma proposta de banco. Em um contrato real, a última parcela, os seguros e a atualização do saldo podem produzir números diferentes. Ainda assim, a ordem de grandeza ajuda a comparar as alternativas.</p>
+<h2>E se, em vez de um valor único, você pagar R$ 500 a mais por mês?</h2>
+<p>Nem toda amortização extra precisa vir de uma herança, de um bônus ou da venda de um bem. Um valor mensal adicional, mantido com disciplina, também pode encurtar bastante o contrato.</p>
+<p>Usando o mesmo saldo de R$ 300.000, a mesma taxa de 10% ao ano e a prestação original de R$ 2.809,92, imagine pagar R$ 500 extras todos os meses, sempre destinados ao saldo devedor e mantendo o objetivo de reduzir o prazo. Nesse cenário, o financiamento terminaria em aproximadamente 162 meses, em vez de 240. Seriam cerca de 78 meses a menos, ou seis anos e meio.</p>
+<p>O total pago cairia de aproximadamente R$ 674.380 para cerca de R$ 534.604, uma economia próxima de R$ 139.776 em juros e pagamentos futuros. Esse resultado não acontece porque R$ 500 sejam “mágicos”. Ele acontece porque cada pagamento extra reduz o saldo mais cedo, e essa redução se acumula mês após mês.</p>
+<p>Antes de adotar essa estratégia, confirme se o banco aceita pagamentos extras mensais sem transformar o valor em simples antecipação de parcelas futuras sem o efeito desejado. Peça a orientação por escrito e confira o saldo devedor depois do primeiro pagamento. Se o saldo não cair conforme o combinado, questione antes de continuar.</p>
+<h2>Amortizar ou investir: compare taxas comparáveis</h2>
+<p>A comparação correta não é entre “pagar dívida” e “investir” no abstrato. É entre a taxa efetiva que você deixará de pagar ao amortizar e o rendimento líquido, depois de impostos e custos, que você espera obter investindo com risco semelhante.</p>
+<p>Se o financiamento custa 10% ao ano e uma aplicação segura rende, depois do Imposto de Renda, 8% ao ano, amortizar tende a produzir um ganho financeiro maior. Ao reduzir a dívida, você evita juros de 10% sobre o valor amortizado. Esse retorno é contratual e não depende de o mercado subir ou cair, embora o dinheiro fique preso no bem ou no contrato e deixe de estar disponível para emergências.</p>
+<p>Se o investimento líquido rende mais do que o custo efetivo da dívida, investir pode ser matematicamente melhor. Mas é necessário comparar prazos, liquidez, risco e impostos. Um rendimento bruto anunciado não é o valor que entra na conta. Também não faz sentido comparar uma taxa de financiamento garantida com uma expectativa otimista de renda variável como se as duas tivessem a mesma certeza.</p>
+<p>Use o <a href="cet-credito-rural.html">Custo Efetivo Total</a>, o CET, quando ele estiver disponível. A taxa de juros nominal pode não incluir todos os encargos do contrato. Seguros e tarifas podem fazer o custo real ser maior do que a taxa divulgada. Por outro lado, alguns encargos mensais podem continuar existindo mesmo depois da amortização, por isso a simulação da instituição é indispensável.</p>
+<h2>Quando amortizar pode não ser a melhor decisão</h2>
+<p>Mesmo quando a conta dos juros favorece a amortização, existem situações em que guardar o dinheiro é mais prudente.</p>
+<p>A primeira é a ausência de reserva de emergência. Se todo o dinheiro extra for usado para reduzir o financiamento e surgir uma despesa médica, uma perda de renda ou um reparo urgente, você pode acabar usando cartão de crédito ou empréstimo pessoal, normalmente muito mais caros. Amortizar não substitui uma reserva líquida.</p>
+<p>A segunda é a existência de dívidas mais caras. Antes de antecipar um financiamento habitacional ou de veículo, compare a taxa dele com cartão de crédito, cheque especial, empréstimo pessoal e outras obrigações. Em geral, o dinheiro extra deve atacar primeiro a dívida de maior custo efetivo, respeitando vencimentos e riscos de negativação.</p>
+<p>A terceira é a proximidade do fim do contrato. Quando faltam poucos meses, o total de juros restantes já é pequeno. A amortização ainda pode fazer sentido, mas a economia tende a ser bem menor do que no início ou no meio do prazo.</p>
+<p>A quarta é a possibilidade de portabilidade ou renegociação. Se outro banco oferecer uma taxa substancialmente menor, transferir o financiamento pode economizar mais do que amortizar no contrato atual. Compare o CET completo, os custos de transferência e o prazo restante. Não compare apenas a nova parcela, porque alongar o prazo pode reduzir a prestação e aumentar o total pago.</p>
+<p>Por fim, considere objetivos com prazo curto. Dinheiro destinado à entrada de outro bem, a um curso ou a uma despesa já conhecida pode precisar continuar líquido. A melhor decisão financeira não é sempre a que maximiza uma única conta; é a que mantém o orçamento seguro.</p>
+<h2><a href="artigo-financiamento-imobiliario.html">SAC e Price</a> mudam a decisão?</h2>
+<p>No Sistema de Amortização Constante, o SAC, a amortização do principal tende a ser constante e as prestações diminuem ao longo do tempo, desconsiderando seguros e correção. Na Tabela Price, a prestação tende a ser constante, mas a composição muda: no início, uma parte maior corresponde a juros; no fim, uma parte maior corresponde à amortização.</p>
+<p>A amortização extra funciona nos dois sistemas, porque nos dois casos ela reduz o saldo sobre o qual os juros futuros serão calculados. A diferença está no desenho das prestações depois do pagamento. Por isso, ao pedir a simulação, solicite os dois cenários aplicáveis ao seu contrato: redução de prazo e redução de parcela, com saldo, prestação e total restante claramente informados.</p>
+<p>Também vale perguntar se existe valor mínimo para amortização, quais são as datas permitidas, como o FGTS pode ser usado quando o contrato é habitacional e se há alguma exigência documental. As regras do FGTS dependem da modalidade e da situação do trabalhador, portanto devem ser confirmadas na instituição e nas fontes oficiais antes de contar com esse recurso.</p>
+<h2>Passo a passo antes de fazer o pagamento</h2>
+<ol>
+<li>Consulte o saldo devedor atualizado, a taxa efetiva, o CET e o número de parcelas restantes.</li>
+<li>Verifique se você possui reserva de emergência e se existe alguma dívida mais cara.</li>
+<li>Peça simulações para reduzir o prazo e para reduzir a parcela, usando exatamente o mesmo valor extra.</li>
+<li>Compare o total que ainda será pago, e não apenas a nova prestação.</li>
+<li>Confirme por escrito como o pagamento deve ser identificado para ser aplicado ao saldo devedor.</li>
+<li>Faça o pagamento pelo canal oficial da instituição e guarde o comprovante.</li>
+<li>Confira o novo saldo, o novo prazo ou a nova parcela no demonstrativo seguinte.</li>
+<li>Se algo divergir da simulação, registre a reclamação na instituição e, se necessário, procure os canais oficiais de defesa do consumidor e do Banco Central.</li>
+</ol>
+<p>Esse cuidado evita um erro comum: transferir o dinheiro sem informar a finalidade e descobrir depois que ele foi tratado de outra forma. A amortização só produz o efeito esperado quando é corretamente aplicada ao contrato.</p>
+<h2>Conclusão: vale a pena?</h2>
+<p>Amortizar vale a pena quando o custo efetivo do financiamento é maior do que o rendimento líquido de uma aplicação comparável, quando sua reserva de emergência já está protegida e quando não há dívida mais cara esperando. Nessas condições, reduzir o prazo costuma gerar a maior economia de juros. Reduzir a parcela é a escolha de quem precisa de alívio mensal imediato.</p>
+<p>Na simulação deste artigo, R$ 20.000 aplicados a um saldo de R$ 300.000 economizaram aproximadamente R$ 94.417 ao reduzir o prazo, contra cerca de R$ 24.959 ao reduzir a parcela. Já R$ 500 extras por mês encurtaram o contrato em aproximadamente 78 meses. São números hipotéticos, mas mostram o princípio: em financiamentos longos, antecipar principal cedo pode eliminar muitos juros futuros.</p>
+<p>Antes de decidir, simule com os dados reais do seu contrato. Use as <a href="amortizacao-extra.html">calculadoras do Razão Finanças</a> para comparar cenários e depois confirme os valores com a instituição financeira. A melhor escolha é aquela que reduz o custo total sem deixar seu orçamento desprotegido.</p>
+<h2>Perguntas frequentes</h2>
+<h3>Amortização extra é a mesma coisa que antecipar parcelas?</h3>
+<p>Nem sempre. Amortizar significa reduzir o saldo devedor. Antecipar parcelas pode ter efeitos diferentes conforme o contrato e a forma de registro. Por isso, confirme com a instituição se o valor será aplicado diretamente ao saldo e se a escolha será reduzir prazo ou prestação.</p>
+<h3>É melhor reduzir o prazo ou a parcela?</h3>
+<p>Para economizar mais juros, reduzir o prazo geralmente é melhor. Para diminuir o valor mensal e aliviar o orçamento, reduzir a parcela pode ser mais adequado. Compare o total pago nos dois cenários antes de decidir.</p>
+<h3>Posso amortizar qualquer valor?</h3>
+<p>Depende do contrato e das regras da instituição. Algumas operações aceitam valores variados; outras podem ter procedimentos ou limites operacionais. Consulte as condições e peça a simulação antes de pagar.</p>
+<h3>Amortizar no começo do financiamento economiza mais?</h3>
+<p>Em geral, sim. No início, o saldo é maior e ainda existem muitos meses de juros pela frente. Um mesmo valor aplicado cedo tende a eliminar mais juros do que o mesmo valor aplicado perto do fim do contrato.</p>
+<h3>Vale a pena usar a reserva de emergência para amortizar?</h3>
+<p>Normalmente, não. Sem reserva, um imprevisto pode obrigar você a contratar uma dívida muito mais cara. Primeiro proteja o orçamento com dinheiro líquido e só depois considere usar o excedente para amortizar.</p>
+<hr>
+<p><strong>Aviso editorial:</strong> Este conteúdo é educativo e não constitui recomendação financeira personalizada. Condições de financiamento variam conforme contrato, instituição, seguros, tarifas e atualização monetária. Confira os valores oficiais antes de tomar uma decisão.</p>
+<p><strong>Fontes:</strong></p>
+<ul>
+<li>Código de Defesa do Consumidor, artigo 52, parágrafo 2º: liquidação antecipada total ou parcial com redução proporcional dos juros e demais acréscimos.</li>
+<li>Banco Central do Brasil, Resolução CMN nº 3.516/2007: veda tarifa de liquidação antecipada nos contratos abrangidos e estabelece critérios de cálculo. <a href="https://normativos.bcb.gov.br/Lists/Normativos/Attachments/48006/Res_3516_v1_O.pdf" rel="noopener">https://normativos.bcb.gov.br/Lists/Normativos/Attachments/48006/Res_3516_v1_O.pdf</a></li>
+</ul>
+    </article>
+
+  <footer class="sitefoot">
+      <div class="footer-links">
+        <a href="sobre.html">Quem Somos</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="termos.html">Termos de Uso</a>
+      </div>
+      <div class="footer-bottom">
+        <span>Razão — feito com HTML, CSS e JS puro.</span>
+        <span id="footYear"></span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const footYearEl = document.getElementById('footYear');
+      if (footYearEl) {
+        footYearEl.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
+
+</body>
+</html>

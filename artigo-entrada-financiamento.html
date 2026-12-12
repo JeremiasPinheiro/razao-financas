@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quanto dar de entrada no financiamento de imóvel ou carro? — Razão</title>
+  <meta name="description" content="Veja como a entrada muda parcela, juros totais e aprovação no financiamento, com simulação comparando 20%, 30% e 40% de entrada.">
+  <link rel="canonical" href="https://razaofinancas.com.br/artigo-entrada-financiamento.html">
+
+  <!-- Favicon em SVG Data URI (Resolve o erro 404 no console) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #EDF1E6;
+      --paper-line: #C7D3BC;
+      --card: #FBFAF6;
+      --ink: #1E2A18;
+      --ink-soft: #5B6B51;
+      --brass: #A8792E;
+      --brass-dark: #8A5F1F;
+      --alert: #A6503A;
+      --good: #3E6B4F;
+      --shadow: 0 1px 0 rgba(30, 42, 24, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--paper-line) 32px),
+        var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--brass);
+      color: var(--card);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    a {
+      color: var(--brass-dark);
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Header / Navegação ---------- */
+    .site-header {
+      padding: 26px 0 22px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .site-header .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand .mark {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      padding: 1px 8px;
+    }
+
+    .brand .tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    nav.sitenav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    nav.sitenav a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      text-decoration: none;
+      color: var(--ink-soft);
+      padding: 8px 12px;
+      border: 1.5px solid transparent;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+
+    nav.sitenav a:hover {
+      color: var(--ink);
+    }
+
+    nav.sitenav a.active {
+      color: var(--alert) !important;
+      font-weight: 600 !important;
+      border-bottom: 2px solid var(--alert) !important;
+      border-radius: 4px 4px 0 0 !important;
+      background: transparent !important;
+    }
+
+    /* ---------- Hero & Artigo ---------- */
+    .page-hero {
+      padding: 40px 0 8px;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--brass-dark);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.15;
+      max-width: 720px;
+    }
+
+    .page-hero .lede {
+      color: var(--ink-soft);
+      max-width: 680px;
+      margin-top: 14px;
+      font-size: 1rem;
+    }
+
+    article.copy {
+      max-width: 680px;
+      padding: 8px 0 30px;
+    }
+
+    article.copy h2 {
+      font-size: 1.25rem;
+      margin-top: 36px;
+      margin-bottom: 10px;
+    }
+
+    article.copy h3 {
+      font-size: 1.05rem;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      color: var(--brass-dark);
+    }
+
+    article.copy p {
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    article.copy p.muted {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    article.copy ul {
+      margin: 0 0 16px 20px;
+      padding: 0;
+      color: var(--ink);
+    }
+
+    article.copy li {
+      margin-bottom: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--paper-line);
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+      margin-top: 0 !important;
+    }
+
+    .card .sub {
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      margin-bottom: 0;
+    }
+
+    .formula-box {
+      font-family: 'IBM Plex Mono', monospace;
+      background: var(--card);
+      border-left: 3px solid var(--brass);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* ---------- Rodapé ---------- */
+    footer.sitefoot {
+      border-top: 2px solid var(--ink);
+      padding: 22px 0 40px;
+      margin-top: 20px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    footer.sitefoot .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer.sitefoot .footer-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    footer.sitefoot .footer-links a:hover {
+      color: var(--brass-dark);
+      text-decoration: underline;
+    }
+
+    footer.sitefoot .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+  
+    .byline { color: var(--ink-soft); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; margin-top: 14px; }
+    article.copy table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.92rem; background: var(--card); }
+    article.copy th, article.copy td { border: 1px solid var(--paper-line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    article.copy th { background: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+    @media (max-width: 640px) { article.copy table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="site-header">
+      <div class="top">
+        <a href="index.html" class="brand">
+          <span class="mark">R</span>
+          <span class="tag">Razão · Ferramentas Financeiras</span>
+        </a>
+        <nav class="sitenav">
+          <a href="index.html">Início</a>
+          <a href="juros-compostos.html">Juros compostos</a>
+          <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+          <a href="financiamento-trator.html">Financiamento Trator</a>
+          <a href="amortizacao-extra.html">Amortização Extra</a>
+          <a href="emprestimo-pessoal.html">Empréstimo</a>
+          <a href="independencia-financeira.html">Independência Financeira</a>
+          <a href="preco-medio.html">Preço Médio</a>
+          <a href="salario-liquido.html">Salário Líquido</a>
+          <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+          <a href="conversor-moedas.html">Conversor de Moedas</a>
+          <a href="cripto-imposto.html">Cripto Imposto</a>
+          <a href="faturamento-mei.html">Faturamento MEI</a>
+          <a href="reforma-tributaria.html">Reforma Tributária</a>
+          <a href="artigos.html" class="active">Artigos</a>
+        </nav>
+      </div>
+    </header>
+    <section class="page-hero">
+      <div class="eyebrow">Crédito &amp; Financiamento</div>
+      <h1>Quanto dar de entrada no financiamento de imóvel ou carro?</h1>
+      <p class="lede">Entrada maior reduz a dívida e os juros, mas esvaziar a reserva para dar entrada pode sair caro. Compare os cenários com números.</p>
+      <p class="byline">Por Equipe Razão Finanças · Publicado em 12 de dezembro de 2026 · Atualizado em 12 de dezembro de 2026</p>
+    </section>
+
+    <article class="copy">
+<p>Decidir <strong>quanto dar de entrada no financiamento de um imóvel ou de um carro</strong> parece uma pergunta simples, mas ela muda quase tudo na compra: o valor que você realmente pega emprestado, o tamanho da parcela mensal, o total de juros pagos ao longo dos anos e até a chance de o crédito ser aprovado. Ao mesmo tempo, dar a maior entrada possível nem sempre é a melhor decisão, porque o dinheiro usado na entrada deixa de estar disponível para emergências, para os custos da própria compra e para outros objetivos da família.</p>
+<p>Neste artigo, você vai entender como a entrada funciona na prática, ver um exemplo numérico completo com um imóvel de R$ 500.000,00 e entradas de 20%, 30% e 40%, comparar também um exemplo menor com um carro, e aprender um passo a passo para escolher um valor de entrada que caiba no seu orçamento sem deixar você sem reserva. Todos os valores de taxa de juros usados aqui são <strong>premissas hipotéticas, criadas apenas para o exemplo</strong>: eles não representam taxas vigentes de nenhum banco e não devem ser usados como cotação. Antes de assinar qualquer contrato, simule as condições reais oferecidas pela instituição financeira e leia o custo efetivo total da operação.</p>
+
+<h2>O que a entrada realmente muda no financiamento</h2>
+<p>A entrada é a parte do preço do bem que você paga com recursos próprios, à vista, no momento da compra. O restante é o <strong>valor financiado</strong>, ou seja, o montante que a instituição financeira empresta e sobre o qual os juros serão calculados mês a mês. Essa relação pode ser resumida em uma conta simples, que vale tanto para imóvel quanto para veículo:</p>
+<div class="formula-box"><strong>Valor financiado = preço do bem − entrada</strong>. E, no sistema Price, a parcela fixa é calculada por: <strong>parcela = valor financiado × taxa mensal ÷ [1 − (1 + taxa mensal)<sup>−número de meses</sup>]</strong>.</div>
+<p>Repare que a entrada não é um “desconto”: ela é dinheiro seu saindo do bolso logo no início. O benefício dela está em reduzir a base sobre a qual os juros incidem. Cada real a mais de entrada é um real a menos de dívida, e esse real deixaria de gerar juros durante todo o prazo do contrato. Em prazos longos, como os de um financiamento imobiliário, esse efeito acumulado costuma ser muito maior do que a maioria das pessoas imagina.</p>
+
+<h3>Valor financiado e tamanho da parcela</h3>
+<p>Com preço, taxa e prazo iguais, uma entrada maior produz uma parcela menor, de forma proporcional. Se você financia 20% a menos, a parcela cai aproximadamente 20%, mantidas as demais condições. Isso importa por dois motivos. Primeiro, uma parcela menor pesa menos no orçamento mensal e deixa margem para imprevistos, como uma redução de renda ou uma despesa inesperada. Segundo, muitas instituições avaliam se a parcela cabe em uma fração da renda comprovada do comprador; se a parcela ficar alta demais em relação à renda, o crédito pode ser negado, o prazo pode precisar ser alongado ou o valor aprovado pode ser menor do que o pretendido. Nesse sentido, aumentar a entrada é uma das formas de <strong>facilitar a aprovação</strong> sem precisar escolher um bem mais barato, embora a aprovação também dependa de outros fatores, como histórico de crédito, renda, idade, avaliação do bem e regras internas de cada instituição.</p>
+<p>Vale testar esse efeito com números reais do seu caso na <a href="financiamento-imobiliario.html">calculadora de financiamento imobiliário</a>, variando a entrada e observando como a parcela se comporta antes de visitar imóveis ou negociar com o banco.</p>
+
+<h3>Juros totais: onde a entrada faz mais diferença</h3>
+<p>O impacto mais importante da entrada aparece no <strong>total de juros pagos</strong>. Como os juros são calculados sobre o saldo devedor, financiar um valor menor significa pagar juros sobre uma base menor durante todos os meses do contrato. Em um financiamento de 30 anos, mesmo uma diferença aparentemente modesta na parcela mensal se transforma em dezenas ou centenas de milhares de reais ao final do prazo. É por isso que comparar financiamentos apenas pela parcela pode enganar: duas propostas com parcelas parecidas podem ter custos totais muito diferentes se os prazos, as taxas ou os valores financiados forem diferentes.</p>
+<p>Também é importante lembrar que a parcela de um financiamento imobiliário costuma incluir, além de amortização e juros, itens como seguros obrigatórios e taxas administrativas, conforme o contrato. No exemplo deste artigo, para deixar a matemática transparente, calculamos apenas a parcela Price de amortização e juros, sem seguros, sem taxas, sem correção monetária e sem amortizações extras. Na vida real, esses itens alteram o valor final da prestação, e é o contrato e a simulação oficial da instituição que mostram o custo completo.</p>
+
+<h3>Aprovação, prazo e condições da proposta</h3>
+<p>Uma entrada maior reduz o risco da operação para quem empresta, porque a dívida inicial fica menor em relação ao valor do bem dado em garantia. Dependendo da instituição e da linha de crédito, isso pode se traduzir em maior chance de aprovação, possibilidade de financiar um bem de valor mais alto ou, em alguns casos, condições mais favoráveis. Mas não existe uma regra universal que garanta taxa menor só porque a entrada é maior: cada instituição tem sua política de crédito, seus limites de financiamento em relação ao valor de avaliação do bem e seus critérios de análise. Por isso, o caminho correto é pedir simulações com entradas diferentes e comparar, lado a lado, parcela, prazo, taxa, seguros, taxas e custo efetivo total, em vez de presumir que uma entrada maior automaticamente gera a melhor proposta.</p>
+
+<h2>Exemplo numérico: imóvel de R$ 500.000,00 com entradas de 20%, 30% e 40%</h2>
+<p>Para enxergar o efeito da entrada com clareza, vamos usar um exemplo original e totalmente hipotético. As premissas são as seguintes: <strong>preço do imóvel de R$ 500.000,00; taxa de juros hipotética de 0,80% ao mês, equivalente a cerca de 10,03% ao ano; prazo de 360 meses, ou seja, 30 anos; sistema de amortização Price, com parcelas fixas de amortização e juros; sem seguros, sem taxas administrativas, sem correção monetária e sem amortizações extras ao longo do contrato</strong>. Mudando apenas a entrada, os resultados são estes:</p>
+<table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Valor da entrada</th>
+<th>Valor financiado</th>
+<th>Parcela mensal (Price)</th>
+<th>Total pago em parcelas</th>
+<th>Juros totais</th>
+<th>Entrada + total das parcelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20%</td>
+<td>R$ 100.000,00</td>
+<td>R$ 400.000,00</td>
+<td>R$ 3.392,64</td>
+<td>R$ 1.221.350,36</td>
+<td>R$ 821.350,36</td>
+<td>R$ 1.321.350,36</td>
+</tr>
+<tr>
+<td>30%</td>
+<td>R$ 150.000,00</td>
+<td>R$ 350.000,00</td>
+<td>R$ 2.968,56</td>
+<td>R$ 1.068.681,56</td>
+<td>R$ 718.681,56</td>
+<td>R$ 1.218.681,56</td>
+</tr>
+<tr>
+<td>40%</td>
+<td>R$ 200.000,00</td>
+<td>R$ 300.000,00</td>
+<td>R$ 2.544,48</td>
+<td>R$ 916.012,77</td>
+<td>R$ 616.012,77</td>
+<td>R$ 1.116.012,77</td>
+</tr>
+</tbody>
+</table>
+<p>A leitura da tabela mostra três coisas importantes. Primeiro, sair de uma entrada de 20% para uma de 30% significa colocar R$ 50.000,00 a mais no início, mas reduzir a parcela em R$ 424,08 por mês e economizar R$ 102.668,80 em juros ao longo dos 360 meses. Segundo, o mesmo salto de 30% para 40% repete o padrão: mais R$ 50.000,00 de entrada, parcela R$ 424,08 menor e outros R$ 102.668,79 a menos em juros, com pequenas diferenças de arredondamento. Terceiro, mesmo com 40% de entrada, os juros totais ainda passam de R$ 600.000,00 nesse cenário hipotético, porque o prazo é muito longo e o saldo devedor diminui devagar nos primeiros anos do sistema Price. Isso não significa que financiar seja “ruim”; significa que prazo, taxa e entrada precisam ser analisados juntos, e que amortizações extras ao longo do caminho podem mudar bastante o resultado final, como explicamos no artigo sobre <a href="artigo-amortizacao-extra.html">amortização extra no financiamento</a>.</p>
+<p>Observe também o que a tabela não mostra: quem dá R$ 200.000,00 de entrada fica com R$ 100.000,00 a menos em dinheiro disponível do que quem dá R$ 100.000,00. Se esse dinheiro era toda a reserva da família, a economia de juros pode vir acompanhada de um risco grande no curto prazo. A comparação correta, portanto, não é só “qual entrada paga menos juros”, e sim “qual entrada paga menos juros <strong>sem</strong> deixar a família desprotegida”. É esse equilíbrio que as próximas seções ajudam a encontrar.</p>
+
+<h2>E no financiamento de carro, a lógica é a mesma?</h2>
+<p>Sim, a lógica é exatamente a mesma, mas os prazos costumam ser bem mais curtos e as taxas mensais hipotéticas de um exemplo de veículo tendem a ser diferentes das de um imóvel. Considere um carro de R$ 100.000,00, com taxa hipotética de 1,50% ao mês e prazo de 48 meses, também no sistema Price e sem seguros, taxas ou outros encargos. Com entrada de 20%, ou R$ 20.000,00, o valor financiado seria de R$ 80.000,00, a parcela ficaria em R$ 2.350,00 e os juros totais somariam R$ 32.800,00. Com entrada de 40%, ou R$ 40.000,00, o financiado cairia para R$ 60.000,00, a parcela para R$ 1.762,50 e os juros totais para R$ 24.600,00. Já com entrada de 50%, ou R$ 50.000,00, a parcela seria de R$ 1.468,75 e os juros totais, de R$ 20.500,00.</p>
+<p>Como o prazo do carro é menor, o total de juros é proporcionalmente menor do que no exemplo do imóvel, mas a entrada continua tendo um papel relevante: ela reduz a parcela, diminui o risco de a dívida ficar maior do que o valor de revenda do veículo nos primeiros anos e pode facilitar a aprovação. Ao mesmo tempo, carro envolve custos recorrentes que precisam entrar no orçamento junto com a parcela, como combustível, manutenção, impostos e seguro. Uma parcela que “cabe” sozinha pode deixar de caber quando esses custos são somados, e é por isso que a decisão sobre a entrada deve considerar o custo total de ter o bem, e não apenas a prestação do financiamento.</p>
+
+<h2>Não esvazie a reserva de emergência para aumentar a entrada</h2>
+<p>Um dos erros mais comuns é juntar todo o dinheiro disponível e colocá-lo na entrada, na tentativa de reduzir ao máximo a parcela. O problema é que imprevistos não esperam o financiamento acabar: perda de renda, doença, conserto urgente no imóvel ou no carro e outras despesas podem aparecer logo depois da compra. Se não houver reserva, a saída costuma ser recorrer a crédito mais caro, como cartão de crédito ou cheque especial, o que pode anular rapidamente a economia de juros obtida com a entrada maior.</p>
+<p>Por isso, antes de definir a entrada, separe mentalmente o seu dinheiro em três partes: a <strong>reserva de emergência</strong>, os <strong>custos da compra</strong> e, só então, o valor que pode ir para a entrada. O tamanho ideal da reserva varia conforme a estabilidade da renda, o número de pessoas que dependem dela e as despesas mensais da família, e não existe um número único válido para todo mundo. O ponto central é que a reserva não deve ser tratada como sobra: ela é parte do plano de compra, porque é ela que permite continuar pagando as parcelas com tranquilidade se algo sair do roteiro.</p>
+
+<h2>Os custos de compra que competem com a entrada</h2>
+<p>Além do preço do bem, toda compra financiada envolve custos adicionais que precisam ser pagos, muitas vezes à vista, e que reduzem o dinheiro disponível para a entrada. Ignorar esses custos é uma forma clássica de estourar o orçamento logo no primeiro mês.</p>
+<h3>No imóvel: ITBI, cartório e outros gastos</h3>
+<p>Na compra de um imóvel, é comum haver gastos com o imposto de transmissão do bem, conhecido como ITBI, com escritura e registro em cartório, com avaliação do imóvel e com eventuais taxas do processo de financiamento. Os valores e as alíquotas desses itens <strong>variam conforme o município, o valor do imóvel, o tipo de operação e as regras locais</strong>, portanto não existe uma alíquota universal que possa ser aplicada a qualquer compra no Brasil. Antes de fechar negócio, peça uma estimativa detalhada desses custos para o seu caso concreto e reserve esse montante separadamente, sem contá-lo como parte da entrada. Também vale prever gastos iniciais com mudança, pequenas reformas, móveis e utensílios, que frequentemente aparecem logo após a entrega das chaves.</p>
+<h3>No carro: transferência, seguro e custos de uso</h3>
+<p>Na compra de um veículo, os custos além do preço incluem, conforme o caso, taxas de transferência e licenciamento, emplacamento, vistoria e a contratação do seguro, cujo valor depende do perfil do condutor, do modelo do carro, da região e das coberturas escolhidas, sem um preço universal. Somam-se ainda os custos contínuos de uso, como combustível, manutenção preventiva, pneus e impostos anuais. Se a entrada consumir todo o dinheiro guardado, o comprador pode ficar sem recursos para segurar o carro ou para a primeira revisão, justamente no período em que a parcela do financiamento também começa a vencer. Reservar esses valores antes de definir a entrada evita que a compra vire um aperto mensal.</p>
+
+<h2>Como decidir quanto dar de entrada: um passo a passo</h2>
+<ul>
+<li><strong>Some tudo o que você tem guardado</strong> e separe, primeiro, a reserva de emergência que você não quer tocar.</li>
+<li><strong>Estime os custos da compra</strong>: no imóvel, ITBI, cartório, avaliação e gastos iniciais; no carro, transferência, seguro e primeiros custos de uso. Use estimativas do seu caso, sem presumir alíquotas ou preços universais.</li>
+<li><strong>O que sobrar é o teto da entrada</strong>, não necessariamente a entrada ideal. Você pode dar menos e manter uma folga maior.</li>
+<li><strong>Simule cenários</strong> com entradas diferentes, mantendo taxa e prazo iguais, e compare parcela, juros totais e custo total, como fizemos na tabela do imóvel de R$ 500.000,00.</li>
+<li><strong>Teste a parcela no orçamento real</strong>, somando as demais despesas do bem, como condomínio, IPTU e manutenção no imóvel, ou combustível, seguro e manutenção no carro.</li>
+<li><strong>Peça simulações formais</strong> a mais de uma instituição e compare o custo efetivo total, incluindo seguros e taxas, e não apenas a taxa de juros anunciada.</li>
+<li><strong>Considere o plano depois da compra</strong>: se você pretende fazer amortizações extras com renda futura, uma entrada inicial um pouco menor, preservando a reserva, pode fazer sentido; veja como isso funciona na <a href="amortizacao-extra.html">calculadora de amortização extra</a>.</li>
+</ul>
+<p>Esse passo a passo transforma a pergunta “qual é a maior entrada que eu consigo dar?” em uma pergunta melhor: “qual entrada deixa a parcela confortável, mantém minha reserva intacta e ainda assim reduz os juros de forma relevante?”. Em muitos casos, a resposta fica no meio do caminho, e não no extremo de dar tudo o que se tem.</p>
+
+<h2>Entrada maior é sempre melhor?</h2>
+<p>Não necessariamente. Uma entrada maior reduz parcela e juros, mas também reduz a sua liquidez, ou seja, o dinheiro disponível para emergências e oportunidades. Se o dinheiro que iria para a entrada está aplicado e rende, existe ainda um custo de oportunidade a comparar, sempre lembrando que rentabilidade de investimento não é garantida e que o risco de cada aplicação é diferente do risco de uma dívida. Além disso, há situações em que preservar caixa para amortizar depois, com calma e já conhecendo os custos reais do bem, é mais prudente do que comprometer tudo no dia da compra.</p>
+<p>Por outro lado, uma entrada muito pequena tem seus próprios riscos: parcela alta, mais juros totais, maior chance de a parcela não caber na renda comprovada e, no caso do carro, maior risco de dever mais do que o veículo vale nos primeiros anos. O equilíbrio está em olhar os números dos dois lados. A entrada ideal não é um percentual mágico válido para todos; ela depende do preço do bem, da taxa, do prazo, da sua renda, da sua reserva e dos custos que acompanham a compra.</p>
+
+<h2>Erros comuns ao escolher a entrada</h2>
+<ul>
+<li><strong>Olhar só para a parcela</strong> e ignorar os juros totais e o prazo.</li>
+<li><strong>Usar toda a reserva</strong> na entrada e ficar sem proteção para imprevistos.</li>
+<li><strong>Esquecer os custos de compra</strong>, como ITBI e cartório no imóvel ou transferência e seguro no carro.</li>
+<li><strong>Presumir taxas e alíquotas</strong> sem pedir simulação formal e estimativas do caso concreto.</li>
+<li><strong>Não comparar propostas</strong> de instituições diferentes, incluindo seguros, taxas e custo efetivo total.</li>
+<li><strong>Ignorar os custos de manter o bem</strong>, que se somam à parcela todos os meses.</li>
+</ul>
+
+<h2>Perguntas frequentes sobre a entrada do financiamento</h2>
+<h3>Existe um percentual ideal de entrada para imóvel ou carro?</h3>
+<p>Não existe um percentual único que seja ideal para todas as pessoas. Percentuais como 20%, 30% ou 40% são úteis como cenários de simulação, como mostramos no exemplo do imóvel de R$ 500.000,00, mas a escolha depende da sua reserva, dos custos da compra, da parcela que cabe no orçamento e das condições oferecidas pela instituição. O percentual certo é aquele que equilibra parcela confortável, juros totais aceitáveis e reserva preservada.</p>
+<h3>Dar uma entrada maior ajuda na aprovação do financiamento?</h3>
+<p>Pode ajudar, porque o valor financiado e a parcela ficam menores em relação ao preço do bem e à renda do comprador. No entanto, a aprovação também depende de análise de crédito, comprovação de renda, avaliação do bem e regras de cada instituição, sem garantia de que uma entrada maior, sozinha, assegure a aprovação ou uma taxa menor. Peça simulações com entradas diferentes e compare as condições completas.</p>
+<h3>Vale a pena esperar mais tempo para juntar uma entrada maior?</h3>
+<p>Depende do seu caso. Esperar pode reduzir a parcela e os juros totais, mas também significa adiar a compra, continuar pagando aluguel ou transporte, por exemplo, e ficar exposto a mudanças de preço do bem e das condições de crédito. A decisão deve comparar, com números, o custo de esperar com a economia obtida pela entrada maior, sem presumir como preços e taxas vão se comportar no futuro.</p>
+<h3>Se eu der uma entrada menor, posso compensar depois com amortização extra?</h3>
+<p>Em muitos contratos, é possível fazer pagamentos extras para reduzir o saldo devedor, o que diminui os juros futuros, mas as regras, os prazos e a forma de aplicação desses pagamentos dependem do contrato e da instituição. Antes de contar com essa estratégia, leia as cláusulas sobre amortização e liquidação antecipada e simule o efeito no seu caso, por exemplo com a <a href="amortizacao-extra.html">calculadora de amortização extra</a> e com a leitura do artigo sobre <a href="artigo-amortizacao-extra.html">amortização extra no financiamento</a>.</p>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.bcb.gov.br/cidadaniafinanceira">Banco Central do Brasil — Cidadania Financeira</a>: materiais de educação financeira e orientações ao cidadão sobre crédito e financiamento, incluindo o financiamento imobiliário.</li>
+<li><a href="http://www.planalto.gov.br/ccivil_03/leis/l8078.htm">Planalto — Código de Defesa do Consumidor (Lei nº 8.078/1990)</a>: texto oficial da lei que trata, entre outros temas, da informação ao consumidor em operações de crédito.</li>
+</ul>
+
+<p><strong>Aviso educativo:</strong> este artigo tem finalidade exclusivamente educativa e informativa. Os exemplos usam premissas hipotéticas de taxa, prazo e preço, não representam taxas vigentes nem condições de nenhuma instituição financeira, e não constituem recomendação financeira pessoal, oferta de crédito ou aconselhamento para o seu caso concreto. Antes de contratar um financiamento, faça simulações formais, compare o custo efetivo total das propostas, leia o contrato com atenção e, se necessário, busque orientação de um profissional qualificado.</p>
+
+    </article>
+
+  <footer class="sitefoot">
+      <div class="footer-links">
+        <a href="sobre.html">Quem Somos</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="termos.html">Termos de Uso</a>
+      </div>
+      <div class="footer-bottom">
+        <span>Razão — feito com HTML, CSS e JS puro.</span>
+        <span id="footYear"></span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const footYearEl = document.getElementById('footYear');
+      if (footYearEl) {
+        footYearEl.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
+
+</body>
+</html>
