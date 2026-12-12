@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LCI, LCA ou CDB: Qual Rende Mais e Como Funciona a Equivalência do IR — Razão</title>
   <meta name="description" content="Aprenda a comparar LCI, LCA e CDB. Descubra como a liquidez, a carência regulatória do CMN e a tabela regressiva do Imposto de Renda influenciam o seu retorno financeiro.">
-  <link rel="canonical" href="https://razaofinancas.com.br/artigo-lci-lca-vs-cdb.html">
+  <link rel="canonical" href="https://razaofinancas.com.br/artigo-lci-lca-vs-cbd.html">
 
   <!-- Favicon SVG inline -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
@@ -259,6 +259,11 @@
       gap: 8px;
       width: 100%;
     }
+  
+    .post-content table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.92rem; background: var(--card); }
+    .post-content th, .post-content td { border: 1px solid var(--paper-line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    .post-content th { background: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+    @media (max-width: 640px) { .post-content table { display: block; overflow-x: auto; } }
   </style>
 </head>
 <body>
@@ -367,6 +372,59 @@
 
         <h2>Garantia do Fundo Garantidor de Créditos (FGC)</h2>
         <p>Tanto os CDBs quanto as LCIs e LCAs emitidas por bancos e cooperativas possuem o mesmo nível de proteção em relação ao risco de crédito da instituição financeira. Todos contam com a cobertura do Fundo Garantidor de Créditos (FGC), que garante a devolução do capital investido acrescido dos rendimentos até o limite de R$ 250.000,00 por CPF e por conglomerado financeiro, respeitando o teto global de R$ 1.000.000,00 a cada 4 anos.</p>
+
+
+        <h2>Exemplo numérico em reais: R$ 50 mil por dois anos</h2>
+        <p>Os exemplos de equivalência acima usam percentuais do CDI. Para enxergar o efeito no bolso, considere uma aplicação hipotética de R$ 50.000 por dois anos, com CDI constante e ilustrativo de 10% ao ano. Uma LCA de 88% do CDI renderia 8,8% ao ano, isenta de Imposto de Renda para pessoa física nas regras atuais. Um CDB de 100% do CDI renderia 10% ao ano antes do imposto; com resgate após mais de 720 dias, a alíquota seria de 15% sobre o rendimento. Um CDB de 105% do CDI renderia 10,5% ao ano antes do imposto, com a mesma alíquota.</p>
+        <table>
+          <thead><tr><th>Aplicação hipotética</th><th>Taxa anual usada</th><th>Valor bruto em 2 anos</th><th>Valor líquido em 2 anos</th><th>Rendimento líquido</th></tr></thead>
+          <tbody>
+            <tr><td>LCA a 88% do CDI, isenta</td><td>8,80%</td><td>R$ 59.187,20</td><td>R$ 59.187,20</td><td>R$ 9.187,20</td></tr>
+            <tr><td>CDB a 100% do CDI, IR de 15%</td><td>10,00%</td><td>R$ 60.500,00</td><td>R$ 58.925,00</td><td>R$ 8.925,00</td></tr>
+            <tr><td>CDB a 105% do CDI, IR de 15%</td><td>10,50%</td><td>R$ 61.051,25</td><td>R$ 59.393,56</td><td>R$ 9.393,56</td></tr>
+          </tbody>
+        </table>
+        <p>Neste cenário, o CDB de 100% do CDI, apesar da taxa anunciada maior, entrega menos que a LCA de 88%, enquanto o CDB de 105% entrega mais. Isso combina com a fórmula de equivalência: uma LCA de 88% do CDI, com IR de 15%, equivale a um CDB de aproximadamente 103,53% do CDI (88 dividido por 0,85). Abaixo desse ponto, a isenta vence na conta; acima, o CDB vence. Em prazos menores, a equivalência muda: com IR de 20%, os mesmos 88% equivalem a 110% do CDI; com IR de 22,5%, equivalem a cerca de 113,55%. É por isso que a mesma oferta pode ser boa para dois anos e ruim para seis meses, ou o contrário.</p>
+        <p>Um detalhe importante: o CDI não fica parado. Se ele cair durante o período, os três produtos pós-fixados rendem menos em reais, embora a relação de equivalência entre os percentuais continue valendo para o mesmo prazo e a mesma alíquota. A comparação de percentuais é, portanto, mais durável que a projeção em reais, que depende do CDI futuro.</p>
+
+        <p>Também é importante lembrar o que acontece no vencimento. Ao fim do prazo, o valor retorna para a conta e uma nova aplicação dependerá das taxas oferecidas naquele momento, que podem ser bem diferentes das atuais. Projeções que supõem reaplicar sempre no mesmo percentual do CDI por muitos anos devem ser lidas apenas como cenário aritmético.</p>
+
+        <h2>Erros comuns nessa comparação</h2>
+        <ul>
+          <li><strong>Comparar percentual sem prazo:</strong> a alíquota do CDB depende do tempo de aplicação, e LCI e LCA têm carências mínimas; percentual isolado não decide nada.</li>
+          <li><strong>Esquecer a liquidez:</strong> um CDB com liquidez diária e uma LCA com carência de meses não servem para o mesmo objetivo, mesmo que a taxa da LCA pareça melhor.</li>
+          <li><strong>Ignorar o limite do FGC por conglomerado:</strong> a cobertura é por CPF e por conglomerado financeiro, com teto global periódico; concentrar tudo em um único emissor pode deixar parte sem cobertura.</li>
+          <li><strong>Supor que isenção é permanente:</strong> regras tributárias e de carência podem mudar por lei ou norma do CMN; confira as condições vigentes na data da aplicação.</li>
+          <li><strong>Não considerar o IOF de curtíssimo prazo:</strong> em resgates de CDB com menos de 30 dias, o IOF regressivo reduz o rendimento além do Imposto de Renda.</li>
+        </ul>
+
+        <h2>Passo a passo para comparar duas ofertas</h2>
+        <ol>
+          <li>Anote percentual do CDI, prazo, carência e liquidez de cada título.</li>
+          <li>Identifique a alíquota de IR correspondente ao prazo pretendido para o CDB.</li>
+          <li>Calcule o CDB equivalente da LCI ou LCA dividindo o percentual isento por (1 − alíquota).</li>
+          <li>Verifique emissor, conglomerado e quanto do seu total ficaria dentro do limite do FGC.</li>
+          <li>Repita a conta com valores e prazos diferentes no nosso <a href="lci-lca-vs-cdb.html">Comparador LCI/LCA vs CDB</a>.</li>
+          <li>Só então decida, considerando também quando você pode precisar do dinheiro.</li>
+        </ol>
+
+        <h2>Limitações deste exemplo</h2>
+        <p>O CDI de 10% ao ano é uma premissa ilustrativa, não uma previsão. O cálculo supõe manutenção do dinheiro até o fim dos dois anos, sem resgates parciais, e não considera eventuais taxas da instituição, mudanças de regra tributária ou o risco de crédito acima do limite do FGC. Rentabilidade passada ou projetada não garante resultado futuro, e este conteúdo é educativo, sem recomendação pessoal de investimento.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>LCI e LCA sempre rendem mais por serem isentas?</h3>
+        <p>Não. Como mostra o exemplo, um CDB com percentual suficientemente acima do equivalente supera a isenta mesmo pagando Imposto de Renda. A isenção é uma vantagem, não uma garantia de maior rendimento líquido.</p>
+        <h3>O que acontece se eu precisar do dinheiro antes da carência?</h3>
+        <p>Em geral, o resgate antecipado de LCI e LCA não é permitido antes do prazo mínimo, salvo condições específicas do título. Por isso, dinheiro de emergência costuma ficar em aplicações com liquidez diária.</p>
+        <h3>A garantia do FGC cobre qualquer valor?</h3>
+        <p>Não. Há limite por CPF e por conglomerado financeiro, além de um teto global por período. Valores acima desses limites dependem da capacidade de pagamento da instituição emissora.</p>
+
+        <h2>Fontes</h2>
+        <ul>
+          <li><a href="https://www.bcb.gov.br">Banco Central do Brasil</a> e Conselho Monetário Nacional: regras de emissão e carência de LCI e LCA.</li>
+          <li>Receita Federal do Brasil: tabela regressiva do Imposto de Renda sobre aplicações financeiras.</li>
+          <li>Fundo Garantidor de Créditos (FGC): limites e condições da cobertura.</li>
+        </ul>
 
         <h2>Conclusão: Qual Título Escolher?</h2>
         <p>A escolha ideal depende do seu objetivo financeiro e do horizonte de tempo projetado para o resgate:</p>

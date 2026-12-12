@@ -298,6 +298,11 @@
       gap: 8px;
       width: 100%;
     }
+  
+    article.copy table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.92rem; background: var(--card); }
+    article.copy th, article.copy td { border: 1px solid var(--paper-line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    article.copy th { background: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+    @media (max-width: 640px) { article.copy table { display: block; overflow-x: auto; } }
   </style>
 </head>
 <body>
@@ -406,6 +411,56 @@
 
       <h2>O que considerar antes de assinar o contrato</h2>
       <p>Antes de fechar qualquer financiamento de máquina agrícola, vale simular diferentes cenários de prazo, sistema de amortização e carência, e comparar o custo total de cada um — não apenas o valor da primeira parcela. Também é importante verificar se existem tarifas administrativas, seguro do bem financiado e taxas de abertura de crédito (TAC) que aumentam o custo efetivo além da taxa de juros anunciada, e confirmar diretamente com a instituição financeira as condições vigentes no ciclo do Plano Safra em curso, já que elas mudam a cada ano.</p>
+
+
+      <h2>Exemplo numérico: o custo da carência em um trator de R$ 450 mil</h2>
+      <p>Imagine um trator de R$ 450.000, com entrada de R$ 90.000 e financiamento de R$ 360.000. Para isolar o efeito do calendário de pagamentos, use uma taxa hipotética de 10% ao ano e parcelas anuais, formato que conversa melhor com a receita concentrada após a colheita. Sem carência, são sete parcelas anuais de R$ 73.945,98, totalizando R$ 517.621,86. Se o primeiro ano for de carência com juros incorporados ao saldo, a dívida sobe para R$ 396.000 antes da primeira parcela; pagando o restante em seis parcelas anuais, cada uma passa a R$ 90.924,52 e o total vai a R$ 545.547,14.</p>
+      <table>
+        <thead><tr><th>Cenário hipotético</th><th>Parcela anual</th><th>Número de parcelas</th><th>Total pago</th><th>Juros sobre os R$ 360 mil</th></tr></thead>
+        <tbody>
+          <tr><td>Sem carência</td><td>R$ 73.945,98</td><td>7</td><td>R$ 517.621,86</td><td>R$ 157.621,86</td></tr>
+          <tr><td>Carência de 1 ano, juros incorporados</td><td>R$ 90.924,52</td><td>6, após a carência</td><td>R$ 545.547,14</td><td>R$ 185.547,14</td></tr>
+        </tbody>
+      </table>
+      <p>A carência, portanto, não é um ano gratuito: neste exemplo, ela adiciona cerca de R$ 27.925 ao total e concentra o pagamento em parcelas maiores. Isso pode ainda fazer sentido se a máquina só começar a gerar receita na safra seguinte, mas a decisão deve ser tomada sabendo o preço. Outra leitura útil é o custo por hora de uso. Se o trator trabalhar 600 horas por ano, a parcela anual sem carência equivale a aproximadamente R$ 123,24 por hora apenas de financiamento, sem contar combustível, manutenção, seguro, operador e depreciação. Comparar esse valor com o custo de alugar máquina ou contratar serviço terceirizado ajuda a testar se a compra se sustenta na operação real da propriedade.</p>
+      <p>Também vale relacionar a parcela ao caixa da safra. Se, depois dos custos de produção, a propriedade espera uma sobra de caixa de R$ 180.000 no ano, a parcela de R$ 73.945,98 consumiria cerca de 41% dessa sobra; a parcela de R$ 90.924,52, após a carência, consumiria cerca de 51%. Em um ano de quebra de safra ou queda de preço da commodity, essa diferença pode decidir se haverá fôlego para os demais compromissos.</p>
+
+      <h2>Erros comuns no financiamento de máquinas</h2>
+      <ul>
+        <li><strong>Olhar só a taxa anunciada:</strong> tarifas, seguro do bem, avaliação e outros encargos entram no custo efetivo e precisam constar da simulação.</li>
+        <li><strong>Tratar carência como desconto:</strong> se os juros do período forem incorporados ao saldo, o total pago aumenta, como mostra o exemplo.</li>
+        <li><strong>Dimensionar a parcela pela melhor safra:</strong> o planejamento mais prudente testa também um ano de produtividade ou preço abaixo do esperado.</li>
+        <li><strong>Ignorar as horas de uso:</strong> uma máquina subutilizada dilui mal a parcela; poucas horas por ano elevam muito o custo por hora.</li>
+        <li><strong>Deixar o projeto técnico para o fim:</strong> orçamento do equipamento, capacidade de pagamento e documentos da propriedade costumam definir o ritmo da análise no banco ou na cooperativa.</li>
+      </ul>
+
+      <h2>Passo a passo antes de fechar a compra</h2>
+      <ol>
+        <li>Estime quantas horas por ano a máquina realmente trabalhará e quanto custaria terceirizar esse serviço.</li>
+        <li>Monte o fluxo de caixa da propriedade por safra, incluindo insumos, mão de obra, manutenção e outras dívidas.</li>
+        <li>Peça simulações com e sem carência, no mesmo valor e prazo total, e compare o total pago.</li>
+        <li>Confirme enquadramento, limites e condições vigentes da linha pretendida no ciclo atual do Plano Safra.</li>
+        <li>Teste cenários de parcela, prazo e entrada na nossa <a href="financiamento-trator.html">Calculadora de Financiamento de Trator</a>.</li>
+        <li>Leia as cláusulas de garantia, seguro, vencimento antecipado e amortização extra antes de assinar.</li>
+      </ol>
+
+      <h2>Limitações deste exemplo</h2>
+      <p>A taxa de 10% ao ano é apenas ilustrativa e não representa condições vigentes de Moderfrota, Pronaf, Pronamp ou qualquer outra linha. O cálculo também não inclui tarifas, seguro, impostos sobre a operação, manutenção da máquina nem variação de receita entre safras. Linhas do crédito rural mudam a cada Plano Safra e dependem de enquadramento do produtor, disponibilidade de recursos e análise da instituição financeira. Este artigo é educativo e não recomenda a compra ou o financiamento de um equipamento específico.</p>
+
+      <h2>Perguntas frequentes</h2>
+      <h3>Carência sempre aumenta o custo total?</h3>
+      <p>Quando os juros do período são incorporados ao saldo, sim: a dívida sobre a qual os juros seguintes incidem fica maior. Se houver pagamento de juros durante a carência, o efeito é diferente e deve aparecer na simulação.</p>
+      <h3>Parcela anual é melhor que mensal para o produtor?</h3>
+      <p>Depende do fluxo de caixa. Parcelas alinhadas à colheita reduzem a necessidade de guardar caixa durante o ano, mas concentram um valor grande em uma única data. Quem tem receita mensal, como leite ou hortaliças, pode preferir outro calendário.</p>
+      <h3>O que comparar além da taxa de juros?</h3>
+      <p>Prazo total, carência, total pago, garantias exigidas, seguro, tarifas e o comprometimento do caixa em um ano ruim de safra. A página de <a href="cet-credito-rural.html">Custo Efetivo Total no crédito rural</a> ajuda a organizar essa comparação.</p>
+
+      <h2>Fontes</h2>
+      <ul>
+        <li>Ministério da Agricultura e Pecuária: regras e condições do Plano Safra vigente.</li>
+        <li><a href="https://www.bcb.gov.br">Banco Central do Brasil</a>: normas do crédito rural e do Manual de Crédito Rural.</li>
+        <li>BNDES: condições das linhas de financiamento a máquinas e equipamentos operadas por instituições credenciadas.</li>
+      </ul>
 
       <div class="card" style="margin-top: 30px;">
         <h2>Simule seu Financiamento Maquinário</h2>

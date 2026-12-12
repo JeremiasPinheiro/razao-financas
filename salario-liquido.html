@@ -260,6 +260,11 @@ td {
   border-bottom: 1px solid var(--paper-line); 
 }
 
+
+article h3 { font-size: 1.05rem; margin-top: 24px; margin-bottom: 8px; }
+article ul, article ol { margin: 0 0 16px; padding-left: 22px; }
+article li { margin-bottom: 8px; }
+
 .muted { color: var(--ink-soft); font-size: 0.9rem; }
 
 /* Rodapé */
@@ -385,6 +390,73 @@ footer.sitefoot .footer-bottom {
     <h2>Como usar o resultado</h2>
     <p>O percentual de desconto total ajuda a comparar propostas de salário de forma realista — duas vagas com o mesmo salário bruto podem gerar líquidos bem diferentes dependendo de quantos dependentes você declara e se há pensão alimentícia envolvida.</p>
     <p class="muted">Simulação educativa; não substitui o holerite oficial da empresa, que pode incluir vale-transporte, benefícios e outras deduções específicas do contrato.</p>
+    <h2>Exemplo completo: salário bruto de R$ 6.000,00</h2>
+    <p>Para enxergar como as duas tabelas trabalham juntas, considere um salário bruto mensal de R$ 6.000,00, sem dependentes, sem pensão alimentícia e sem outros descontos. O primeiro desconto é o INSS, calculado faixa a faixa: cada pedaço do salário paga a alíquota da sua faixa, e não a alíquota maior sobre o salário inteiro.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Faixa do salário</th><th>Valor na faixa</th><th>Alíquota</th><th>Desconto</th></tr></thead>
+        <tbody>
+          <tr><td>Até R$ 1.621,00</td><td>R$ 1.621,00</td><td>7,5%</td><td>R$ 121,58</td></tr>
+          <tr><td>R$ 1.621,01 a R$ 2.902,84</td><td>R$ 1.281,84</td><td>9%</td><td>R$ 115,37</td></tr>
+          <tr><td>R$ 2.902,85 a R$ 4.354,27</td><td>R$ 1.451,43</td><td>12%</td><td>R$ 174,17</td></tr>
+          <tr><td>R$ 4.354,28 a R$ 6.000,00</td><td>R$ 1.645,73</td><td>14%</td><td>R$ 230,40</td></tr>
+          <tr><td><strong>Total do INSS</strong></td><td></td><td></td><td><strong>R$ 641,51</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">A soma das parcelas arredondadas pode diferir em um centavo do total, calculado sem arredondamento intermediário.</p>
+    <p>Com o INSS de R$ 641,51, a base de cálculo do IRRF fica em R$ 6.000,00 − R$ 641,51 = R$ 5.358,49. Pela tabela progressiva tradicional, essa base cai na faixa de 27,5%, com parcela a deduzir de R$ 908,73: R$ 5.358,49 × 27,5% − R$ 908,73 = R$ 564,85. Como o salário bruto está entre R$ 5.000,01 e R$ 7.350,00, aplica-se ainda o redutor previsto na Lei 15.270/2025, que neste exemplo reduz o imposto em cerca de R$ 179,76. O IRRF final fica em aproximadamente R$ 385,09.</p>
+    <p>O salário líquido estimado é, portanto, R$ 6.000,00 − R$ 641,51 − R$ 385,09 = R$ 4.973,39. Os descontos somam R$ 1.026,60, equivalentes a 17,1% do bruto. Repare que ninguém pagou “27,5% de imposto sobre o salário”: a alíquota de 27,5% incide só sobre a parte da base acima da faixa anterior, a parcela a deduzir corrige as faixas menores e o redutor diminui ainda mais o valor. A alíquota efetiva do IRRF neste exemplo é de cerca de 6,4% do salário bruto — bem diferente da alíquota nominal da faixa.</p>
+
+    <h2>Comparando cenários: dependentes e faixas de salário</h2>
+    <p>Pequenas mudanças no bruto ou nas deduções alteram o líquido de forma nem sempre intuitiva. A tabela abaixo usa as mesmas regras da calculadora, sem pensão e sem outros descontos:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Salário bruto</th><th>Dependentes</th><th>INSS</th><th>IRRF</th><th>Líquido</th><th>Desconto total</th></tr></thead>
+        <tbody>
+          <tr><td>R$ 3.000,00</td><td>0</td><td>R$ 248,60</td><td>R$ 0,00</td><td>R$ 2.751,40</td><td>8,3%</td></tr>
+          <tr><td>R$ 4.500,00</td><td>0</td><td>R$ 431,51</td><td>R$ 0,00</td><td>R$ 4.068,49</td><td>9,6%</td></tr>
+          <tr><td>R$ 6.000,00</td><td>0</td><td>R$ 641,51</td><td>R$ 385,09</td><td>R$ 4.973,39</td><td>17,1%</td></tr>
+          <tr><td>R$ 6.000,00</td><td>2</td><td>R$ 641,51</td><td>R$ 280,82</td><td>R$ 5.077,67</td><td>15,4%</td></tr>
+          <tr><td>R$ 9.000,00</td><td>0</td><td>R$ 988,09</td><td>R$ 1.294,55</td><td>R$ 6.717,36</td><td>25,4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Três leituras importantes saem dessa comparação. Primeira: até R$ 5.000,00 de bruto, o redutor zera o IRRF nesta simulação, então o único desconto obrigatório é o INSS. Segunda: cada dependente reduz a base do IRRF em R$ 189,59 — no exemplo de R$ 6.000,00, dois dependentes aumentam o líquido em R$ 104,28 por mês, sem mudar o INSS. Terceira: acima do teto do INSS, a contribuição previdenciária para de crescer (fica em R$ 988,09), mas o IRRF continua subindo com o salário, porque a base de cálculo aumenta.</p>
+    <p>Isso também explica por que um aumento de salário não vira líquido na mesma proporção. Ao sair de R$ 4.500,00 para R$ 6.000,00 de bruto — alta de R$ 1.500,00 —, o líquido sobe de R$ 4.068,49 para R$ 4.973,39, ganho de R$ 904,90. O restante é absorvido pelo INSS maior e pelo IRRF que passa a existir. Antes de aceitar uma proposta ou negociar um reajuste, vale simular o líquido dos dois cenários em vez de comparar apenas os valores brutos anunciados.</p>
+
+    <h2>Como interpretar cada campo do resultado</h2>
+    <ul>
+      <li><strong>Desconto INSS:</strong> contribuição previdenciária do empregado, progressiva por faixa e limitada ao teto. É ela que financia benefícios como aposentadoria, auxílio-doença e salário-maternidade; não é um valor “perdido”, mas também não volta no mês.</li>
+      <li><strong>Desconto IRRF:</strong> Imposto de Renda retido na fonte, calculado sobre a base (bruto menos INSS, dependentes e pensão) e ajustado pelo redutor quando aplicável. É uma antecipação do imposto anual: na declaração de ajuste, pode gerar restituição ou imposto a pagar, conforme outras rendas e deduções.</li>
+      <li><strong>Pensão + outros descontos:</strong> soma do que você informar manualmente, como pensão alimentícia descontada em folha, vale-transporte, plano de saúde, contribuição sindical ou empréstimos consignados. A calculadora não estima esses itens: informe os valores do seu holerite ou da proposta.</li>
+      <li><strong>Salário líquido:</strong> o que sobra depois de todos os descontos informados. É o número que deve entrar no orçamento mensal — compromissos fixos, como aluguel e parcelas, precisam caber nele, não no bruto.</li>
+      <li><strong>Desconto total (% do bruto):</strong> resume a carga de descontos e facilita comparar propostas. Percentuais muito diferentes entre dois empregos com o mesmo bruto geralmente indicam benefícios, descontos ou dependentes distintos.</li>
+    </ul>
+
+    <h2>Erros comuns ao estimar o salário líquido</h2>
+    <ul>
+      <li><strong>Aplicar a alíquota maior sobre o salário inteiro.</strong> Tanto o INSS quanto o IRRF são progressivos por faixa; a alíquota da última faixa vale só para a parte que a ultrapassa.</li>
+      <li><strong>Esquecer que o INSS reduz a base do IRRF.</strong> O imposto não incide sobre o bruto cheio, e sim sobre o bruto menos INSS, dependentes e pensão.</li>
+      <li><strong>Confundir salário bruto com custo para a empresa ou com o valor do contrato PJ.</strong> No regime CLT há ainda FGTS e encargos patronais pagos pela empresa, que não aparecem como desconto do empregado. Comparar CLT com PJ exige somar benefícios, férias, 13º e FGTS de um lado e impostos e custos do outro.</li>
+      <li><strong>Ignorar o 13º salário e as férias.</strong> Esta calculadora simula um mês comum. O 13º tem tributação própria e as férias incluem o terço constitucional, com descontos calculados sobre o total recebido no período.</li>
+      <li><strong>Declarar dependentes sem critério.</strong> Dependente para fins de IRRF precisa atender às regras da Receita Federal e, em geral, não pode ser declarado por duas pessoas ao mesmo tempo. Declarar indevidamente gera imposto menor no mês, mas cobrança com multa depois.</li>
+      <li><strong>Usar tabela de outro ano.</strong> Faixas, teto e deduções mudam com reajustes do salário mínimo e alterações na legislação. Confira sempre o ano de referência da simulação.</li>
+    </ul>
+
+    <h2>Limitações e conferência em fontes oficiais</h2>
+    <p>As tabelas de INSS e IRRF mudam ao longo do tempo — por reajuste do salário mínimo, atualização do teto previdenciário ou mudança na lei do Imposto de Renda, como ocorreu com o redutor da Lei 15.270/2025. Por isso, trate esta página como simulação educativa com as tabelas de 2026 nela exibidas e confira os valores vigentes nas fontes oficiais antes de tomar decisões: a tabela de contribuição dos segurados empregados publicada pelo INSS/Ministério da Previdência Social e a tabela mensal do IRRF publicada pela Receita Federal. Se a empresa aplicar tabela diferente da vigente, o holerite pode divergir desta conta.</p>
+    <p>A calculadora também não inclui horas extras, adicional noturno, comissões, participação nos lucros, vale-transporte (que pode descontar até 6% do salário-base), coparticipação em plano de saúde, previdência complementar, descontos por faltas ou adiantamentos. Cada um desses itens altera o líquido real. Para planejar o que fazer com o valor que sobra, combine o resultado com a <a href="juros-compostos.html">calculadora de juros compostos</a> para metas de poupança, com a <a href="emprestimo-pessoal.html">calculadora de empréstimo pessoal e consignado</a> antes de assumir parcelas e com os guias da página de <a href="artigos.html">artigos e guias financeiros</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Por que meu holerite difere do resultado da calculadora?</h3>
+    <p>As causas mais frequentes são descontos que a calculadora não conhece (vale-transporte, plano de saúde, consignado), verbas variáveis no mês (horas extras, comissões), dependentes declarados de forma diferente e arredondamentos do sistema da folha. Compare item a item: INSS e IRRF devem ficar próximos; a diferença costuma estar nos “outros descontos”.</p>
+    <h3>Quem ganha até R$ 5.000,00 não paga Imposto de Renda?</h3>
+    <p>Nesta simulação mensal, o redutor zera o IRRF sobre salários brutos de até R$ 5.000,00. Isso vale para a retenção mensal sobre esse salário; outras rendas no ano — aluguéis, rendimentos, um segundo emprego — entram na declaração anual e podem gerar imposto a pagar. A regra pode mudar com novas leis, então confirme a vigência na Receita Federal.</p>
+    <h3>Dependente reduz o INSS também?</h3>
+    <p>Não. Dependentes reduzem apenas a base de cálculo do IRRF, em R$ 189,59 por dependente nesta tabela. O INSS depende somente do salário de contribuição, faixa a faixa, até o teto.</p>
+    <h3>O desconto de INSS tem limite mesmo para salários altos?</h3>
+    <p>Sim. A contribuição do empregado é calculada sobre o salário até o teto do INSS — nesta tabela, R$ 8.475,55 — e o desconto máximo fica em R$ 988,09. Ganhar acima do teto não aumenta o INSS, embora aumente o IRRF e também não eleve o benefício previdenciário futuro além do teto.</p>
   </article>
 
   <footer class="sitefoot">

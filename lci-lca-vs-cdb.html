@@ -434,6 +434,46 @@ footer.sitefoot .footer-bottom {
       <p>Tanto CDBs quanto LCIs e LCAs contam com a proteção do Fundo Garantidor de Créditos (FGC). A entidade garante a recuperação de até R$ 250.000,00 por CPF e por instituição financeira em caso de liquidação ou intervenção do banco emissor, respeitando o teto global de R$ 1.000.000,00 renovável a cada 4 anos.</p>
 
       <p class="muted">Os cálculos apresentados utilizam a taxa CDI informada de forma linear simplificada para prazos anuais. Variações na taxa Selic ao longo do período podem alterar os rendimentos finais projetados.</p>
+    
+      <h2>Como usar o comparador sem cair na armadilha do percentual</h2>
+      <p>Um CDB que paga 110% do CDI não é automaticamente melhor que uma LCI ou LCA de 90% do CDI, porque o rendimento do CDB sofre Imposto de Renda e o da letra, para pessoa física, é isento nas regras consideradas nesta página. Para comparar corretamente, informe o valor que pretende aplicar, o prazo em dias corridos até o resgate, uma estimativa de CDI anual e os percentuais oferecidos pelos dois produtos. O resultado mais importante não é o rendimento bruto, e sim o rendimento líquido de cada opção e o CDB equivalente, que traduz a isenção da LCI/LCA para a linguagem dos percentuais do CDI.</p>
+      <p>Antes de decidir, confira também as condições que a calculadora não enxerga: valor mínimo de aplicação, carência, possibilidade de resgate antecipado, liquidez diária ou apenas no vencimento, instituição emissora e limite de cobertura do FGC já utilizado em outros produtos do mesmo conglomerado. Duas aplicações com rendimento líquido parecido podem ter utilidades bem diferentes se uma permite resgate imediato e a outra prende o dinheiro até o vencimento. Para reserva de emergência, por exemplo, liquidez e previsibilidade costumam pesar mais que alguns reais adicionais de rendimento.</p>
+      <h2>Exemplo numérico: R$ 50 mil por 720 dias</h2>
+      <p>Suponha uma aplicação de R$ 50.000 por 720 dias, com CDI estimado e constante de 10,5% ao ano. A LCI ou LCA paga 90% do CDI e o CDB paga 110% do CDI. Como o prazo está na faixa de 361 a 720 dias, a alíquota de Imposto de Renda do CDB é de 17,5% sobre o rendimento. Seguindo o método simplificado desta calculadora, que distribui a taxa anual proporcionalmente pelos dias, o rendimento da letra é de R$ 9.320,55, já líquido por causa da isenção. O CDB rende R$ 11.391,78 brutos, paga R$ 1.993,56 de imposto e entrega R$ 9.398,22 líquidos.</p>
+      <div class="table-wrap">
+        <table class="mini">
+          <thead><tr><th>Item da comparação</th><th>LCI/LCA a 90% do CDI</th><th>CDB a 110% do CDI</th></tr></thead>
+          <tbody>
+            <tr><td>Valor aplicado</td><td>R$ 50.000,00</td><td>R$ 50.000,00</td></tr>
+            <tr><td>Rendimento bruto em 720 dias</td><td>R$ 9.320,55</td><td>R$ 11.391,78</td></tr>
+            <tr><td>Imposto de Renda</td><td>R$ 0,00</td><td>R$ 1.993,56</td></tr>
+            <tr><td>Rendimento líquido</td><td>R$ 9.320,55</td><td>R$ 9.398,22</td></tr>
+            <tr><td>Valor final aproximado</td><td>R$ 59.320,55</td><td>R$ 59.398,22</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Nesse cenário, o CDB vence por apenas R$ 77,67 em quase dois anos, apesar de anunciar 20 pontos percentuais de CDI a mais. Isso acontece porque o CDB equivalente da letra é de aproximadamente 109,09% do CDI: qualquer CDB abaixo desse percentual entregaria menos que a LCI/LCA de 90%, e qualquer um acima entregaria mais, mantidas as demais hipóteses. A diferença pequena também mostra que, perto do empate, fatores como liquidez, carência, solidez do emissor e conveniência podem ser mais relevantes que o vencedor aritmético da simulação.</p>
+      <p>O prazo muda esse ponto de equilíbrio porque a alíquota do CDB cai com o tempo. Para a mesma LCI/LCA de 90% do CDI, o CDB equivalente seria de cerca de 116,13% do CDI em prazos de até 180 dias, 112,50% entre 181 e 360 dias, 109,09% entre 361 e 720 dias e 105,88% acima de 720 dias. Em outras palavras, quanto maior o prazo, menor o percentual extra que o CDB precisa oferecer para compensar o imposto. É por isso que comparar produtos sem fixar a data de resgate costuma levar a conclusões erradas.</p>
+      <h2>Como interpretar o CDB equivalente</h2>
+      <p>O CDB equivalente é calculado dividindo o percentual da LCI/LCA por um menos a alíquota de imposto. Com 90% do CDI e alíquota de 17,5%, a conta é 90 dividido por 0,825, resultando em 109,09% do CDI. Se o banco oferece um CDB de 105% do CDI para o mesmo prazo, ele fica abaixo do equivalente e tende a render menos líquido que a letra. Se oferece 115%, fica acima e tende a render mais. Esse número funciona como uma régua rápida para avaliar propostas novas sem refazer toda a simulação, desde que prazo, CDI e condições de resgate sejam comparáveis.</p>
+      <p>Também observe o valor em reais, não apenas o percentual. Em aplicações pequenas ou prazos curtos, uma diferença de poucos pontos de CDI pode representar poucos reais, insuficientes para compensar perda de liquidez ou a abertura de conta em outra instituição. Em valores maiores, a mesma diferença percentual vira uma quantia relevante e pode justificar comparar emissores, sempre respeitando os limites de garantia. A calculadora de <a href="juros-compostos.html">juros compostos</a> ajuda a visualizar o efeito de reinvestir esses rendimentos por vários anos, mas lembre que ela não desconta o imposto do CDB.</p>
+      <h2>Erros comuns na comparação</h2>
+      <p>O primeiro erro é comparar percentuais do CDI como se fossem rentabilidade final, ignorando o Imposto de Renda do CDB. O segundo é esquecer que o imposto incide sobre o rendimento, e não sobre o valor total aplicado: no exemplo, os 17,5% foram calculados sobre R$ 11.391,78 de ganho, e não sobre os R$ 50.000 investidos. O terceiro é tratar o CDI estimado como certeza. Se a Selic e o CDI caírem durante o período, os dois rendimentos serão menores que o simulado; se subirem, serão maiores, e a diferença em reais entre os produtos também mudará.</p>
+      <p>Outro equívoco é ignorar carência e liquidez. LCI e LCA normalmente têm prazo mínimo antes do resgate, e CDBs podem ter liquidez diária ou apenas no vencimento, conforme a emissão. Resgatar antes do planejado pode ser impossível ou mudar a alíquota de imposto aplicável ao CDB, inclusive com incidência de IOF em prazos muito curtos. Também é preciso somar aplicações do mesmo conglomerado financeiro ao avaliar o limite do FGC, em vez de olhar cada produto isoladamente. Garantia não elimina o transtorno de um bloqueio temporário de recursos em caso de intervenção na instituição.</p>
+      <h2>Limitações desta simulação</h2>
+      <p>Este comparador usa uma aproximação linear: multiplica a taxa anual efetiva pelo prazo em anos, calculado como dias divididos por 365, sem capitalização composta diária do CDI. Na prática, a remuneração de CDB, LCI e LCA pós-fixados segue a variação acumulada do CDI no período, com convenções próprias de dias úteis. A ferramenta também não inclui IOF, taxas de custódia ou administração, eventuais custos de transferência, nem mudanças futuras na legislação tributária ou nas regras de isenção e carência. Use o resultado para ordenar propostas e identificar o ponto de empate, e confirme as condições na lâmina do produto antes de aplicar.</p>
+      <p>Por fim, rendimento líquido maior em uma simulação não é recomendação de investimento. O objetivo do dinheiro, o prazo em que ele será necessário, a reserva de emergência e a diversificação entre emissores continuam fazendo parte da decisão. Para uma meta de longo prazo, relacione essa escolha ao plano da calculadora de <a href="independencia-financeira.html">independência financeira</a> e compare também com a página de <a href="tesouro-vs-poupanca.html">Tesouro versus poupança</a>, que envolve outro tipo de emissor e de tributação.</p>
+      <h2>Perguntas frequentes</h2>
+      <dl class="faq">
+        <dt>Uma LCI de 90% do CDI equivale a qual CDB?</dt>
+        <dd>Depende do prazo. Com alíquota de 17,5%, equivale a cerca de 109,09% do CDI. Em prazos acima de 720 dias, com alíquota de 15%, o equivalente cai para aproximadamente 105,88% do CDI.</dd>
+        <dt>O Imposto de Renda do CDB incide sobre todo o valor resgatado?</dt>
+        <dd>Não. Ele incide sobre o rendimento obtido. O valor principal aplicado retorna integralmente, salvo perdas ou condições específicas do produto, e o imposto é retido sobre o ganho.</dd>
+        <dt>Se o CDB vencer por poucos reais, devo escolher o CDB?</dt>
+        <dd>Não necessariamente. Perto do empate, liquidez, carência, emissor, valor mínimo e facilidade de resgate podem pesar mais que uma diferença pequena de rendimento simulado.</dd>
+        <dt>O CDI usado na simulação é o que vou receber?</dt>
+        <dd>Não. O CDI futuro varia ao longo do período. A taxa informada é uma hipótese para comparar os produtos na mesma base, e o rendimento real acompanhará o CDI acumulado até o resgate.</dd>
+      </dl>
     </article>
   </main>
 

@@ -287,6 +287,16 @@ article p { margin: 0 0 14px; color: var(--ink); }
   color: var(--ink);
 }
 
+
+article h3 { font-size: 1.05rem; margin-top: 24px; margin-bottom: 8px; }
+article ul, article ol { margin: 0 0 16px; padding-left: 22px; }
+article li { margin-bottom: 8px; }
+.table-wrap { overflow-x: auto; margin: 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th { text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--ink-soft); padding: 8px 10px; border-bottom: 1.5px solid var(--ink); text-transform: uppercase; letter-spacing: 0.05em; }
+th:first-child, td:first-child { text-align: left; }
+td { text-align: right; padding: 8px 10px; font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--paper-line); }
+
 .muted { color: var(--ink-soft); font-size: 0.9rem; }
 
 /* Rodapé */
@@ -373,6 +383,60 @@ footer.sitefoot .footer-bottom {
     <h2>Preço médio não é o mesmo que ganho ou prejuízo</h2>
     <p>O preço médio, sozinho, não diz se o investimento está indo bem — ele só mostra o seu custo de entrada. Para saber se há lucro ou prejuízo na posição, é preciso comparar o preço médio com a cotação atual do ativo no mercado.</p>
     <p class="muted">Esta calculadora não considera taxas de corretagem, emolumentos ou custódia, que podem estar embutidos ou não no preço que você pagou por lote — inclua-os no preço unitário se quiser um preço médio mais preciso.</p>
+    <h2>Exemplo completo, compra a compra</h2>
+    <p>Imagine que você montou uma posição em um fundo imobiliário ou em uma ação em três momentos diferentes, sem vender nada no caminho. Na primeira compra, foram 100 cotas a R$ 32,50. Meses depois, com o preço mais baixo, você comprou outras 50 cotas a R$ 28,00. Mais tarde, já com o ativo em alta, comprou 200 cotas a R$ 35,20. A tabela abaixo mostra quanto saiu do bolso em cada lote e como a posição fica consolidada.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Compra</th><th>Quantidade</th><th>Preço por cota</th><th>Valor do lote</th></tr></thead>
+        <tbody>
+          <tr><td>1ª compra</td><td>100</td><td>R$ 32,50</td><td>R$ 3.250,00</td></tr>
+          <tr><td>2ª compra</td><td>50</td><td>R$ 28,00</td><td>R$ 1.400,00</td></tr>
+          <tr><td>3ª compra</td><td>200</td><td>R$ 35,20</td><td>R$ 7.040,00</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>350</strong></td><td><strong>R$ 33,40 (médio)</strong></td><td><strong>R$ 11.690,00</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A conta é direta: R$ 11.690,00 divididos por 350 cotas resultam em preço médio de R$ 33,40. Repare no que aconteceria se você fizesse a média simples dos três preços — (32,50 + 28,00 + 35,20) ÷ 3 = R$ 31,90. Esse número está errado para fins de custo, porque trata o lote pequeno de 50 cotas como se pesasse o mesmo que o lote de 200. Quem usa a média simples subestima o próprio custo e, numa venda, pode achar que lucrou mais do que realmente lucrou, inclusive na hora de apurar imposto.</p>
+    <p>Agora suponha que a cotação atual seja R$ 36,00. A posição vale 350 × R$ 36,00 = R$ 12.600,00. Como o custo total foi de R$ 11.690,00, o ganho não realizado é de R$ 910,00, ou cerca de 7,8% sobre o custo. Cada cota está R$ 2,60 acima do preço médio. Se a cotação caísse para R$ 30,00, a leitura seria inversa: prejuízo não realizado de R$ 3,40 por cota, totalizando R$ 1.190,00. O preço médio funciona, portanto, como o seu ponto de equilíbrio: acima dele há ganho em aberto; abaixo, prejuízo em aberto.</p>
+
+    <h2>O que acontece quando você compra mais ou vende uma parte</h2>
+    <p>Toda nova compra entra na média. Se, no exemplo acima, você comprasse mais 150 cotas a R$ 30,00, gastaria R$ 4.500,00 e passaria a ter 500 cotas com custo total de R$ 16.190,00. O novo preço médio seria R$ 16.190,00 ÷ 500 = R$ 32,38. Comprar abaixo do preço médio anterior puxa a média para baixo — é o efeito conhecido como “baixar o preço médio”. Isso só significa maior exposição ao ativo a preço menor que o custo anterior; aportar mais deve depender da qualidade do ativo e do seu plano.</p>
+    <p>Na venda parcial, a lógica é diferente: vender não muda o preço médio das cotas que sobram. Se você vender 100 das 350 cotas a R$ 36,00, recebe R$ 3.600,00 e realiza um ganho de 100 × (36,00 − 33,40) = R$ 260,00 antes de taxas e imposto. As 250 cotas restantes continuam com preço médio de R$ 33,40 e custo de R$ 8.350,00. Muita gente erra aqui e recalcula a média só com as compras “que sobraram”, como se a venda tivesse eliminado o lote mais caro ou o mais barato. Para fins fiscais no Brasil, o custo de aquisição é o custo médio ponderado da posição, e é ele que deve ser usado na apuração do ganho de capital.</p>
+    <p>Eventos corporativos também mexem na conta. Num desdobramento (split) de 2 para 1, a quantidade dobra e o preço médio cai pela metade, sem mudar o custo total. Num grupamento, ocorre o inverso. Bonificações em ações ou cotas aumentam a quantidade e reduzem o preço médio, mas o custo atribuído às novas unidades segue regras próprias de apuração. Dividendos e rendimentos de FII, por outro lado, não alteram o preço médio: são renda distribuída, não devolução do custo — embora devam ser registrados para a declaração anual.</p>
+
+    <h2>Como organizar os dados antes de calcular</h2>
+    <p>Um roteiro prático para dados confiáveis:</p>
+    <ol>
+      <li><strong>Separe por ativo.</strong> Preço médio é sempre de um único papel. Não misture cotas de FIIs diferentes nem ações de empresas diferentes na mesma conta, mesmo que sejam do mesmo setor.</li>
+      <li><strong>Use as notas de corretagem.</strong> O extrato da corretora pode divergir do seu controle se houve transferência de custódia ou compras em outra corretora.</li>
+      <li><strong>Decida como tratar os custos.</strong> Corretagem, emolumentos e taxa de liquidação fazem parte do custo de aquisição. Se você quer o preço médio “fiscal”, some esses custos ao valor de cada lote antes de dividir pela quantidade — ou, de forma equivalente, acrescente o custo por cota ao preço unitário informado.</li>
+      <li><strong>Confira a quantidade final.</strong> A soma das compras menos as vendas precisa bater com a posição atual na custódia (área do investidor da B3). Se não bater, provavelmente falta uma compra antiga, um desdobramento ou uma bonificação.</li>
+      <li><strong>Guarde o histórico.</strong> Salve notas e planilha por ano. Na declaração de Imposto de Renda, bens e direitos são informados pelo custo de aquisição, e você pode precisar comprovar a origem do número anos depois.</li>
+    </ol>
+
+    <h2>Erros comuns ao calcular o preço médio</h2>
+    <ul>
+      <li><strong>Fazer média simples dos preços.</strong> Como mostrado no exemplo, isso ignora o tamanho de cada lote e distorce o custo.</li>
+      <li><strong>Esquecer compras antigas ou de outra corretora.</strong> O preço médio da posição inteira inclui tudo o que você ainda detém, venha de onde vier. Transferir custódia não zera o custo.</li>
+      <li><strong>Recalcular a média depois de vender.</strong> A venda realiza ganho ou prejuízo usando a média vigente; as cotas restantes mantêm o mesmo preço médio.</li>
+      <li><strong>Confundir preço médio com preço “justo”.</strong> O preço médio diz quanto você pagou, não quanto o ativo vale. Um ativo pode estar abaixo do seu preço médio e continuar caro pelos fundamentos, ou acima e continuar barato.</li>
+      <li><strong>Ignorar taxas e arredondar cedo demais.</strong> Em operações frequentes, corretagem e emolumentos somam. Trabalhe com os valores completos e arredonde só no resultado final.</li>
+      <li><strong>Usar o preço médio para decidir sozinho.</strong> Ele é uma referência contábil e fiscal. A decisão de comprar, manter ou vender pede análise do ativo, diversificação e prazo — não apenas a distância até o seu custo.</li>
+    </ul>
+
+    <h2>Limitações desta calculadora</h2>
+    <p>Esta ferramenta soma os lotes que você informar e devolve quantidade, investimento total e preço médio ponderado. Ela não busca cotações, não importa notas de corretagem, não ajusta automaticamente desdobramentos, grupamentos ou bonificações e não apura imposto sobre ganho de capital. Também não separa day trade de operações comuns, que têm regras fiscais distintas, nem trata de ativos no exterior, cuja conversão cambial segue critérios próprios. Se a sua posição passou por eventos corporativos, ajuste quantidade e preço dos lotes antes de inserir os dados, ou confira o resultado com o informe da corretora e, em caso de dúvida fiscal, com um contador.</p>
+    <p>Vale lembrar ainda que o preço médio não mede rentabilidade completa: ele não inclui dividendos recebidos, juros sobre capital próprio nem o custo de oportunidade do dinheiro parado. Para avaliar o desempenho total de uma posição, some os proventos recebidos ao ganho de preço. E, para planejar novos aportes com disciplina, combine esta conta com a <a href="juros-compostos.html">calculadora de juros compostos</a>, que projeta o efeito de aportes mensais ao longo do tempo. Se o tema é imposto sobre ativos digitais, veja também a <a href="cripto-imposto.html">calculadora de imposto sobre criptoativos</a> e a lista completa na página de <a href="artigos.html">artigos e guias</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Preço médio serve para ações, FIIs e ETFs?</h3>
+    <p>Sim. A lógica da média ponderada pelo custo é a mesma para ações, cotas de fundos imobiliários, ETFs e BDRs: soma-se o custo de todas as compras da posição e divide-se pela quantidade total detida. O que muda entre os ativos são as regras de tributação na venda e o tratamento dos proventos, não a fórmula do preço médio.</p>
+    <h3>Se eu vender tudo e recomprar depois, o preço médio recomeça?</h3>
+    <p>Sim. Ao zerar a posição, o histórico de custo daquela posição se encerra — o ganho ou prejuízo da venda final é apurado com a média vigente. Uma recompra posterior forma uma nova posição, com preço médio igual ao novo custo de aquisição. Guarde os registros para a declaração do ano da venda.</p>
+    <h3>O preço médio da corretora pode estar diferente do meu cálculo?</h3>
+    <p>Pode. Divergências comuns vêm de transferência de custódia sem custo informado, eventos corporativos aplicados de forma diferente, taxas incluídas ou não no custo e compras feitas em outra instituição. Nesse caso, o controle próprio, baseado nas notas de corretagem, é a referência mais segura para fins fiscais.</p>
+    <h3>Baixar o preço médio comprando na queda é sempre uma boa estratégia?</h3>
+    <p>Não necessariamente. Comprar mais reduz a média, mas aumenta o valor total exposto ao mesmo ativo. Se a queda reflete piora dos fundamentos, você estará concentrando risco. A média menor só ajuda se o ativo se recuperar; a decisão deve partir da análise do investimento e do tamanho da posição na carteira.</p>
   </article>
 
   <footer class="sitefoot">

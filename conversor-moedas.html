@@ -563,6 +563,38 @@ footer.sitefoot .footer-bottom {
       <dt>Posso utilizar este conversor para calcular transações com Peso Argentino ou Iene?</dt>
       <dd>Sim! Nosso algoritmo está preparado para lidar com moedas de diferentes ordens de grandeza monetária, exibindo casas decimais adicionais quando necessário para garantir precisão absoluta nas conversões de moedas como o Peso Argentino (ARS) e o Iene Japonês (JPY).</dd>
     </dl>
+      <h2>Exemplo prático com números conferidos</h2>
+    <p>Para enxergar a mecânica sem depender da cotação do momento, imagine um dia hipotético em que o dólar comercial esteja com compra (bid) a R$ 5,10 e venda (ask) a R$ 5,13, e o euro com venda a R$ 5,55. Esses valores são apenas ilustrativos, escolhidos para facilitar a conta, e não representam a cotação atual. Com eles, três operações típicas ficam assim:</p>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead>
+          <tr><th>Operação hipotética</th><th>Conta</th><th>Resultado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Comprar US$ 1.000 pagando em reais</td><td>1.000 × 5,13 (venda)</td><td>R$ 5.130,00</td></tr>
+          <tr><td>Vender US$ 1.000 recebendo em reais</td><td>1.000 × 5,10 (compra)</td><td>R$ 5.100,00</td></tr>
+          <tr><td>Converter R$ 5.000 em dólares</td><td>5.000 ÷ 5,13 (venda)</td><td>US$ 974,66</td></tr>
+          <tr><td>Converter US$ 1.000 em euros</td><td>1.000 × 5,13 ÷ 5,55</td><td>€ 924,32</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Comprar e vender os mesmos US$ 1.000 no mesmo instante já produz diferença de R$ 30: é o spread de R$ 0,03 por dólar, cerca de 0,59% sobre a cotação de compra. Em uma operação de US$ 10.000, cada 1% de variação ou custo adicional representa cerca de R$ 513. Note a lógica das contas: moeda estrangeira para reais, multiplica-se; reais para moeda estrangeira, divide-se. Na conversão cruzada, o caminho passa pelo real: US$ 1.000 viram R$ 5.130 e, divididos pelos R$ 5,55 do euro, resultam em € 924,32.</p>
+
+    <h2>Como interpretar o resultado exibido</h2>
+    <p>Ao converter, observe o <strong>tipo de operação</strong> (compra ou venda), a <strong>taxa aplicada</strong> e o <strong>horário da cotação</strong>. Quem adquire moeda estrangeira usa a cotação de venda; quem se desfaz dela e recebe reais, a de compra. Usar o lado errado gera estimativa otimista justamente na direção de quem vende o câmbio. E como o mercado se move durante o dia, trate o resultado como fotografia do momento da consulta, útil para planejar e comparar, não como preço garantido de execução.</p>
+
+    <h2>Erros comuns ao usar um conversor de moedas</h2>
+    <p><strong>Confundir cotação comercial com o valor final da operação.</strong> O conversor mostra a referência comercial, sem spread da instituição, sem IOF e sem tarifas fixas de remessa. Em uma compra internacional de US$ 200, por exemplo, apenas um spread de emissor de 4% sobre a base de R$ 1.026 (200 × 5,13) já acrescentaria cerca de R$ 41, antes de qualquer imposto. Comparar o valor do conversor diretamente com a fatura do cartão, sem esses acréscimos, gera uma diferença que não é erro de nenhum dos dois lados.</p>
+
+    <h2>Limitações desta ferramenta</h2>
+    <p>As cotações exibidas são referências de mercado obtidas de fontes públicas de dados financeiros e podem ter defasagem de segundos ou minutos em relação às mesas de negociação, além de não representarem oferta firme de compra ou venda. A ferramenta não inclui spread de bancos e corretoras, IOF, tarifas de remessa, nem eventuais limites e exigências de documentação de operações de câmbio, que variam conforme o valor e a natureza da transação. Moedas pouco negociadas podem apresentar spreads reais bem maiores que os de moedas líquidas como dólar e euro. Para decisões que envolvam valores relevantes, confirme a cotação executável e o custo total diretamente com a instituição que fará a operação. Se a conversão envolve criptoativos ou investimentos no exterior, veja também a <a href="cripto-imposto.html">calculadora de imposto sobre cripto</a>, o <a href="preco-medio.html">simulador de preço médio</a> e o <a href="artigo-cripto-imposto.html">artigo sobre tributação de criptoativos</a>.</p>
+
+    <h2>Mais perguntas frequentes</h2>
+    <h3>Por que recebo menos reais ao vender dólares do que paguei ao comprá-los?</h3>
+    <p>Porque a compra usa a cotação de venda (ask) e a venda usa a cotação de compra (bid), que é menor. Essa diferença é o spread, a margem de quem opera o câmbio. Mesmo sem nenhuma variação de mercado entre as duas operações, o retorno imediato já nasce menor, como mostram os R$ 5.130 contra R$ 5.100 do exemplo.</p>
+    <h3>Para converter reais em dólares, multiplico ou divido pela cotação?</h3>
+    <p>Divide-se. A cotação indica quantos reais vale um dólar; logo, o valor em reais dividido pela cotação de venda resulta na quantidade de dólares. No exemplo, R$ 5.000 divididos por 5,13 resultam em aproximadamente US$ 974,66, antes de tarifas e impostos da operação real.</p>
+    <p class="muted">Conteúdo educativo, sem recomendação financeira pessoal. Cotações de referência não garantem o valor final de nenhuma operação de câmbio.</p>
   </article>
 
   <footer class="sitefoot">

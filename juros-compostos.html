@@ -116,6 +116,46 @@
         <dt>O aporte mensal é obrigatório?</dt>
         <dd>Não — deixe o campo em zero para simular um investimento de valor único, sem aportes recorrentes.</dd>
       </dl>
+    
+      <h2>Como usar a calculadora passo a passo</h2>
+      <p>Informe primeiro o capital inicial, que é o valor já disponível para começar. Depois, preencha o aporte mensal que você pretende repetir e a taxa de juros mensal do cenário que deseja testar. Por fim, escolha o período em meses: 12 para um ano, 60 para cinco anos e 120 para dez anos. Ao calcular, observe não apenas o montante final, mas também quanto dele veio dos seus depósitos e quanto veio dos juros. Essa separação evita a impressão de que todo o saldo final foi ganho pelo investimento, quando na verdade uma parte importante pode ter saído do seu bolso.</p>
+      <p>Um bom uso da ferramenta é comparar cenários mudando uma variável de cada vez. Primeiro, mantenha taxa e prazo e altere o aporte. Depois, volte ao aporte original e altere o prazo. Por último, teste taxas diferentes sem mudar o restante. Assim você percebe qual alavanca pesa mais na sua situação: depositar um pouco mais, começar antes ou buscar uma rentabilidade maior, geralmente associada a mais risco, prazo de resgate ou volatilidade. Registrar esses cenários ajuda a transformar uma simulação solta em uma meta com valor mensal e data definidos.</p>
+      <h2>Exemplo numérico: R$ 5 mil iniciais e R$ 300 por mês</h2>
+      <p>Com os valores padrão da página, capital inicial de R$ 5.000, aporte mensal de R$ 300, taxa hipotética de 0,8% ao mês e prazo de 60 meses, o total depositado é de R$ 23.000, sendo R$ 5.000 no início e R$ 18.000 em aportes. Aplicando mês a mês a regra de multiplicar o saldo anterior por 1,008 e somar o aporte de R$ 300, o montante ao fim de cinco anos é de aproximadamente R$ 31.052,11. Portanto, os juros acumulados são de R$ 8.052,11, diferença entre o montante final e tudo o que foi depositado.</p>
+      <div class="table-wrap">
+        <table class="mini">
+          <thead><tr><th>Momento</th><th>Total depositado</th><th>Juros acumulados</th><th>Saldo</th></tr></thead>
+          <tbody>
+            <tr><td>Após 12 meses</td><td>R$ 8.600,00</td><td>R$ 664,39</td><td>R$ 9.264,39</td></tr>
+            <tr><td>Após 24 meses</td><td>R$ 12.200,00</td><td>R$ 1.756,67</td><td>R$ 13.956,67</td></tr>
+            <tr><td>Após 36 meses</td><td>R$ 15.800,00</td><td>R$ 3.319,77</td><td>R$ 19.119,77</td></tr>
+            <tr><td>Após 48 meses</td><td>R$ 19.400,00</td><td>R$ 5.400,92</td><td>R$ 24.800,92</td></tr>
+            <tr><td>Após 60 meses</td><td>R$ 23.000,00</td><td>R$ 8.052,11</td><td>R$ 31.052,11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A tabela mostra a aceleração típica dos juros compostos. No primeiro ano, os juros somam R$ 664,39. Entre o quarto e o quinto ano, eles aumentam R$ 2.651,19, mesmo com o mesmo aporte mensal e a mesma taxa, porque a base sobre a qual os juros incidem ficou maior. Se o prazo fosse estendido para 120 meses, mantendo capital, aporte e taxa, o total depositado seria de R$ 41.000 e o saldo chegaria a aproximadamente R$ 73.073,94, com R$ 32.073,94 de juros. O dobro do tempo mais que dobra os juros, embora os depósitos adicionais sejam apenas R$ 18.000.</p>
+      <p>Também vale separar o papel de cada componente. Sem aportes, apenas os R$ 5.000 iniciais a 0,8% ao mês por 60 meses chegariam a cerca de R$ 8.064,95. Com aportes de R$ 600, em vez de R$ 300, o saldo final seria de aproximadamente R$ 54.039,27, com R$ 41.000 depositados. Nenhum desses números é uma promessa de rentabilidade: eles são o resultado aritmético de manter uma taxa constante durante todo o período, condição que investimentos reais nem sempre oferecem.</p>
+      <h2>Convertendo taxa anual para mensal</h2>
+      <p>Como o campo da calculadora pede taxa ao mês, uma taxa anual não deve ser simplesmente dividida por 12. A conversão correta usa a raiz décima segunda: taxa mensal igual a (1 mais taxa anual) elevado a 1/12, menos 1. Assim, 10% ao ano correspondem a aproximadamente 0,7974% ao mês, e não a 0,8333% ao mês. No sentido contrário, 0,8% ao mês equivalem a cerca de 10,03% ao ano, porque os juros de cada mês passam a render nos meses seguintes. Usar a divisão simples superestima o resultado e é um dos motivos pelos quais simulações feitas às pressas parecem melhores do que o extrato real.</p>
+      <p>Quando um produto é anunciado como percentual do CDI, a taxa efetiva depende do CDI do período e, no caso de CDB, do Imposto de Renda sobre o rendimento. Para esse tipo de comparação, a página de <a href="lci-lca-vs-cdb.html">LCI/LCA versus CDB</a> já considera a tributação regressiva. Já para uma meta de longo prazo expressa em poder de compra, a calculadora de <a href="independencia-financeira.html">independência financeira</a> trabalha com rendimento real, acima da inflação, o que evita confundir crescimento nominal do saldo com aumento real de patrimônio.</p>
+      <h2>Erros comuns ao simular juros compostos</h2>
+      <p>O erro mais comum é olhar só para o montante final e esquecer quanto foi depositado. Outro é supor que a taxa mensal de um mês excepcional se repetirá por anos, especialmente em investimentos variáveis. Também é frequente ignorar Imposto de Renda, taxas de administração, corretagem, custódia e a inflação: um saldo que cresce 8% em um ano com inflação de 5% aumentou o poder de compra bem menos que 8%. Por fim, muita gente esquece a ordem dos aportes. Nesta calculadora, o juro do mês é aplicado sobre o saldo anterior e o aporte entra depois, de modo que o depósito mais recente só começa a render no mês seguinte.</p>
+      <p>Do lado das dívidas, o mesmo mecanismo trabalha contra você. Saldos rotativos e financiamentos longos acumulam juros sobre juros, e pequenas reduções no saldo devedor podem economizar valores relevantes ao longo do contrato. Se a dúvida é entre investir um valor extra ou reduzir uma dívida, compare a taxa líquida esperada do investimento com o custo efetivo da dívida e veja a página de <a href="amortizacao-extra.html">amortização extra</a> para entender o efeito de antecipar principal em um financiamento.</p>
+      <h2>Limitações desta simulação</h2>
+      <p>A calculadora supõe taxa constante, aportes regulares no mesmo valor e nenhum saque durante o período. Ela não desconta impostos, taxas, inflação nem oscilações de mercado, e não avalia risco, liquidez ou garantia do produto escolhido. Em investimentos pós-fixados, a taxa mensal varia com o CDI; em produtos prefixados, o resgate antecipado pode ter marcação a mercado; em renda variável, meses negativos fazem parte do caminho. Portanto, trate o resultado como um cenário de referência para planejar aportes e prazos, e não como previsão do saldo que estará disponível na data final.</p>
+      <h2>Perguntas frequentes</h2>
+      <dl class="faq">
+        <dt>Por que os juros crescem mais rápido nos anos finais?</dt>
+        <dd>Porque eles incidem sobre um saldo maior, formado por depósitos anteriores e juros já acumulados. A taxa é a mesma, mas a base de cálculo aumenta a cada mês.</dd>
+        <dt>Posso simular um objetivo sem capital inicial?</dt>
+        <dd>Sim. Informe zero no capital inicial e preencha apenas o aporte mensal, a taxa e o período. O total investido mostrará a soma dos depósitos feitos ao longo do prazo.</dd>
+        <dt>A taxa de 0,8% ao mês é garantida em algum investimento?</dt>
+        <dd>Não. É apenas o valor padrão de exemplo da página. Rentabilidades reais variam conforme produto, prazo, tributação, taxas e condições de mercado, e podem ser menores ou negativas em alguns casos.</dd>
+        <dt>Devo comparar o montante final ou os juros?</dt>
+        <dd>Compare os três números juntos: total depositado, juros e montante. Só assim você sabe quanto do resultado veio do seu esforço de poupança e quanto veio do rendimento simulado.</dd>
+      </dl>
+      <p>Para ver o mesmo raciocínio aplicado a uma reserva de longo prazo, compare este resultado com a simulação de <a href="tesouro-vs-poupanca.html">Tesouro versus poupança</a> e observe como tributação e indexador alteram o saldo final.</p>
     </article>
   </main>
 
