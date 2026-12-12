@@ -53,22 +53,34 @@ a {
 }
 
 /* ---------- Header / Navegação ---------- */
+/* Cabeçalho único para todas as páginas: marca sempre à esquerda,
+   menu abaixo dela, sem salto de layout entre páginas. */
 .site-header {
   padding: 26px 0 22px;
   border-bottom: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  text-align: left;
 }
 
 .site-header .top {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 16px;
+  width: 100%;
 }
 
 .brand {
   display: flex;
   align-items: baseline;
+  justify-content: flex-start;
+  align-self: flex-start;
+  margin: 0;
   gap: 12px;
   text-decoration: none;
   color: var(--ink);
@@ -93,8 +105,11 @@ a {
 
 nav.sitenav {
   display: flex;
+  justify-content: flex-start;
+  align-items: center;
   gap: 6px;
   flex-wrap: wrap;
+  width: 100%;
 }
 
 nav.sitenav a {
@@ -492,6 +507,7 @@ footer {
 }
 
 footer.sitefoot {
+  margin-top: 40px;
   flex-direction: column;
   gap: 14px;
 }
@@ -510,6 +526,12 @@ footer.sitefoot .footer-links a {
 footer.sitefoot .footer-links a:hover {
   color: var(--brass-dark);
   text-decoration: underline;
+}
+
+footer.sitefoot .footer-links a.current,
+footer.sitefoot .footer-links a.active {
+  color: var(--nav-active);
+  font-weight: 600;
 }
 
 footer.sitefoot .footer-bottom {
