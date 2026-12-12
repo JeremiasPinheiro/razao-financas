@@ -256,6 +256,11 @@
       gap: 8px;
       width: 100%;
     }
+  
+    article.copy table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.92rem; background: var(--card); }
+    article.copy th, article.copy td { border: 1px solid var(--paper-line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    article.copy th { background: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+    @media (max-width: 640px) { article.copy table { display: block; overflow-x: auto; } }
   </style>
 </head>
 <body>
@@ -338,6 +343,60 @@
 
       <h2>Quando a poupança ainda pode fazer sentido</h2>
       <p>Apesar da desvantagem de rentabilidade no cenário atual, a poupança ainda tem espaço em situações específicas: para reservas de emergência muito pequenas, onde a diferença de rendimento em termos absolutos é irrelevante; para quem prioriza a simplicidade extrema, sem qualquer cálculo de imposto envolvido; ou como reserva complementar de curtíssimo prazo, quando o valor pode precisar ser resgatado a qualquer momento antes de completar 30 dias, evitando o IOF regressivo que incide sobre Tesouro Selic e CDBs nesse período.</p>
+
+
+      <h2>Exemplo numérico: R$ 20 mil em quatro prazos</h2>
+      <p>Para transformar as regras em reais, considere uma aplicação hipotética de R$ 20.000, com Selic constante e ilustrativa de 12% ao ano. Nesse cenário, o Tesouro Selic renderia aproximadamente a Selic antes do imposto, e a poupança renderia 0,5% ao mês mais TR, aqui suposta igual a zero para simplificar. Os prazos abaixo são anos completos, de modo que a alíquota de Imposto de Renda do Tesouro já está na faixa de 17,5% no primeiro ano e de 15% a partir do segundo.</p>
+      <table>
+        <thead><tr><th>Prazo</th><th>Tesouro Selic bruto</th><th>Tesouro Selic líquido de IR</th><th>Poupança</th><th>Diferença líquida</th></tr></thead>
+        <tbody>
+          <tr><td>1 ano</td><td>R$ 22.400,00</td><td>R$ 21.980,00</td><td>R$ 21.233,56</td><td>R$ 746,44</td></tr>
+          <tr><td>2 anos</td><td>R$ 25.088,00</td><td>R$ 24.324,80</td><td>R$ 22.543,20</td><td>R$ 1.781,60</td></tr>
+          <tr><td>3 anos</td><td>R$ 28.098,56</td><td>R$ 26.883,78</td><td>R$ 23.933,61</td><td>R$ 2.950,17</td></tr>
+          <tr><td>5 anos</td><td>R$ 35.246,83</td><td>R$ 32.959,81</td><td>R$ 26.977,00</td><td>R$ 5.982,81</td></tr>
+        </tbody>
+      </table>
+      <p>Em cinco anos, a diferença acumulada neste cenário chega a quase R$ 6 mil sobre um capital inicial de R$ 20 mil. Note que a vantagem não vem de uma taxa extraordinária, mas da repetição anual de uma diferença de rendimento: a poupança rende cerca de 6,17% ao ano na premissa adotada, enquanto o Tesouro, mesmo depois do imposto, fica acima de 9% ao ano no primeiro ano e melhora quando a alíquota cai para 15%. Se a Selic caísse para um patamar bem menor, essa distância encolheria, porque o Tesouro acompanha a Selic e a fórmula da poupança muda quando a Selic fica em 8,5% ao ano ou menos.</p>
+      <p>Um segundo efeito prático é o aniversário da poupança. Sobre R$ 20.000 a 0,5% ao mês, completar doze meses rende até R$ 21.233,56; resgatar pouco antes do aniversário do décimo segundo mês significa receber o rendimento de onze meses, cerca de R$ 21.127,92, perdendo aproximadamente R$ 106 daquele mês incompleto. No Tesouro Selic, o rendimento é diário, embora resgates com menos de 30 dias sofram IOF regressivo e o título tenha as regras próprias de custódia.</p>
+
+      <p>Em termos percentuais acumulados, o cenário de cinco anos equivale a um ganho líquido de aproximadamente 64,8% no Tesouro Selic contra cerca de 34,9% na poupança. Percentuais acumulados não devem ser confundidos com taxa anual: eles resumem o efeito de vários anos de capitalização e só fazem sentido junto do prazo informado.</p>
+
+      <h2>Erros comuns ao comparar Tesouro e poupança</h2>
+      <ul>
+        <li><strong>Comparar taxa bruta com taxa isenta:</strong> o Tesouro precisa ser comparado depois do Imposto de Renda e de eventuais custos, não pela Selic cheia.</li>
+        <li><strong>Esquecer o aniversário da poupança:</strong> resgatar dias antes da data mensal pode apagar o rendimento do período incompleto.</li>
+        <li><strong>Supor que a Selic de hoje dura para sempre:</strong> os dois rendimentos mudam com a política monetária; projeções longas são cenários, não promessas.</li>
+        <li><strong>Ignorar o IOF de curtíssimo prazo:</strong> em resgates do Tesouro com menos de 30 dias, o IOF regressivo consome parte relevante do rendimento.</li>
+        <li><strong>Tratar os dois como idênticos em garantia:</strong> a poupança conta com a cobertura do FGC dentro dos limites vigentes; títulos do Tesouro são dívida do governo federal, com risco e regras próprios.</li>
+      </ul>
+
+      <h2>Passo a passo para fazer a comparação no seu prazo</h2>
+      <ol>
+        <li>Defina valor e prazo provável, incluindo a chance de precisar do dinheiro antes.</li>
+        <li>Identifique a regra da poupança conforme o patamar da Selic e some a TR do período, se houver.</li>
+        <li>Calcule o rendimento bruto do Tesouro Selic e desconte a alíquota de IR da faixa do prazo.</li>
+        <li>Considere IOF, se o resgate puder ocorrer em menos de 30 dias, e eventuais custos de custódia.</li>
+        <li>Repita a conta com uma Selic menor na nossa <a href="tesouro-vs-poupanca.html">Calculadora Tesouro vs Poupança</a> para ver quando a diferença encolhe.</li>
+        <li>Decida também pela liquidez e pela simplicidade, não apenas pelo maior número da tabela.</li>
+      </ol>
+
+      <h2>Limitações deste exemplo</h2>
+      <p>A Selic constante de 12% ao ano e a TR igual a zero são premissas ilustrativas. Na prática, a Selic muda ao longo do tempo, o preço do título oscila levemente, a TR pode ser diferente de zero e regras de imposto e custódia podem ser alteradas. O exemplo também não considera inflação: render mais que a poupança não significa, necessariamente, ganhar poder de compra. Este conteúdo é educativo e não constitui recomendação pessoal de investimento.</p>
+
+      <h2>Perguntas frequentes</h2>
+      <h3>Mesmo pagando Imposto de Renda, o Tesouro pode render mais?</h3>
+      <p>Pode, como mostra a tabela: o imposto incide só sobre o rendimento, e a taxa bruta próxima da Selic pode compensar a alíquota. O resultado depende do patamar da Selic e do prazo.</p>
+      <h3>Para reserva de emergência, qual dos dois faz sentido?</h3>
+      <p>Ambos têm liquidez alta, mas com regras diferentes de rendimento, IOF e aniversário. A escolha deve considerar prazo provável de uso, valor da reserva e familiaridade com a plataforma de investimento, sem tratar nenhum deles como recomendação universal.</p>
+      <h3>Se a Selic cair muito, a poupança volta a competir?</h3>
+      <p>A distância tende a diminuir, porque o Tesouro acompanha a queda da Selic e a poupança passa a render 70% da Selic mais TR quando ela está em 8,5% ao ano ou menos. A comparação deve ser refeita com as taxas do momento.</p>
+
+      <h2>Fontes</h2>
+      <ul>
+        <li><a href="https://www.bcb.gov.br">Banco Central do Brasil</a>: regra de remuneração da poupança e taxa Selic.</li>
+        <li>Tesouro Direto e B3: características, custódia e resgate do Tesouro Selic.</li>
+        <li>Receita Federal do Brasil: tabela regressiva do Imposto de Renda e IOF sobre aplicações financeiras.</li>
+      </ul>
 
       <div class="card" style="margin-top: 30px;">
         <h2>Simule seu Rendimento</h2>

@@ -349,16 +349,58 @@ footer.sitefoot .footer-bottom {
     </div>
   </div>
 
-  <article>
+  <article class="copy">
     <h2>A regra dos 4%</h2>
     <p>A regra dos 4% vem de um estudo americano (Trinity Study) que analisou por quanto tempo uma carteira de investimentos sobrevive quando você retira uma fatia fixa dela todo ano, corrigida pela inflação. A conclusão prática: retirando cerca de 4% ao ano do patrimônio, ele tende a durar décadas sem se esgotar, porque o rendimento dos investimentos repõe boa parte do que foi retirado.</p>
     <div class="formula">Patrimônio necessário = (Renda mensal desejada × 12) / 0,04<br>ou, de forma equivalente: Patrimônio necessário = Renda mensal desejada × 300</div>
-    <h2>Como o aporte mensal é calculated</h2>
+    <h2>Como o aporte mensal é calculado</h2>
     <p>Primeiro, projetamos quanto seu patrimônio atual vai valer no futuro, aplicado à taxa de retorno real estimada, até a idade-alvo — isso já é uma parte do caminho percorrida sem nenhum aporte novo. A diferença entre o patrimônio necessário e esse valor futuro é o que falta acumular, e o aporte mensal é calculado para preencher exatamente essa diferença, com os próprios aportes também rendendo juros compostos ao longo do tempo.</p>
     <div class="formula">Valor futuro do patrimônio atual = Patrimônio atual × (1 + taxa mensal)ⁿ<br>Aporte mensal = (Patrimônio necessário − Valor futuro do patrimônio atual) / [ ((1+taxa)ⁿ − 1) / taxa ]</div>
     <h2>Por que usamos "rendimento real" e não a taxa nominal</h2>
     <p>A taxa de rendimento pedida aqui é a taxa <strong>acima da inflação</strong> (rendimento real), não a taxa nominal de um investimento. Isso simplifica a simulação: o resultado já mostra o patrimônio necessário e o aporte mensal em valores de hoje, sem que você precise projetar a inflação separadamente. Uma taxa real de 4% a 6% ao ano é uma referência comum para carteiras diversificadas de longo prazo, mas o retorno real de qualquer investimento varia e não é garantido.</p>
     <p class="muted">Simulação educativa que assume uma taxa de retorno constante e não considera impostos sobre os investimentos nem mudanças na renda desejada ao longo do tempo.</p>
+  
+      <h2>Como usar a calculadora na prática</h2>
+      <p>Comece pela renda mensal que você realmente gastaria na fase em que pretende viver do patrimônio, e não pelo salário bruto atual. Some moradia, alimentação, transporte, saúde, lazer, impostos e uma margem para despesas irregulares, como manutenção da casa e troca de veículo. Se parte desses gastos será coberta por aposentadoria pública, pensão ou aluguel, uma forma de usar a ferramenta é informar apenas a parcela que faltaria cobrir com investimentos. Assim, o patrimônio calculado representa a reserva necessária para complementar essas outras fontes, e não necessariamente todo o custo de vida.</p>
+      <p>Depois, informe a idade atual, a idade em que deseja atingir a meta e o patrimônio que já está destinado a esse objetivo. Evite incluir bens que você não pretende vender, como a casa onde mora, ou uma reserva de emergência que precisa continuar disponível para imprevistos. Por fim, escolha um rendimento real estimado, isto é, acima da inflação, e rode cenários diferentes. Se uma pequena mudança na taxa transforma um aporte impossível em um aporte confortável, o plano está apoiado demais em uma hipótese otimista e merece ser revisto com mais cautela.</p>
+      <h2>Exemplo numérico conferido</h2>
+      <p>Imagine uma pessoa de 30 anos que deseja, aos 55, uma renda de R$ 8.000 por mês em valores de hoje. Já possui R$ 30.000 investidos para esse objetivo e trabalha com a hipótese de rendimento real de 5% ao ano. Pela regra dos 4%, o patrimônio necessário é R$ 8.000 multiplicados por 300, ou seja, R$ 2.400.000. Os R$ 30.000 atuais, crescendo a 5% reais ao ano por 25 anos, chegariam a aproximadamente R$ 101.590,65. Restariam R$ 2.298.409,35 para acumular com aportes mensais, o que exige cerca de R$ 3.923,98 por mês durante 300 meses, também em valores de hoje.</p>
+      <p>Repare que os aportes somam aproximadamente R$ 1.177.193,39 ao longo do período, valor menor que a diferença de R$ 2.298.409,35 porque cada depósito também rende ao longo do caminho. É o efeito dos <a href="juros-compostos.html">juros compostos</a> trabalhando dentro da meta: quanto mais cedo o aporte entra, mais tempo ele tem para crescer. Por isso, atrasar o início costuma exigir um aumento proporcionalmente maior no valor mensal, como mostra a comparação a seguir, mantendo renda desejada, patrimônio inicial e rendimento real.</p>
+      <div class="table-wrap">
+        <table class="mini">
+          <thead><tr><th>Idade ao começar</th><th>Anos até os 55</th><th>Valor futuro dos R$ 30 mil</th><th>Aporte mensal estimado</th></tr></thead>
+          <tbody>
+            <tr><td>25 anos</td><td>30</td><td>R$ 129.658,27</td><td>R$ 2.784,41</td></tr>
+            <tr><td>30 anos</td><td>25</td><td>R$ 101.590,65</td><td>R$ 3.923,98</td></tr>
+            <tr><td>35 anos</td><td>20</td><td>R$ 79.598,93</td><td>R$ 5.718,03</td></tr>
+            <tr><td>40 anos</td><td>15</td><td>R$ 62.367,85</td><td>R$ 8.827,10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A leitura da tabela é direta: começar aos 35, em vez de aos 30, eleva o aporte estimado de R$ 3.923,98 para R$ 5.718,03, um aumento de quase 46%, embora o prazo tenha caído apenas cinco anos. Isso não é uma promessa de que investir cedo garanta a meta, porque o rendimento real pode ser menor, mas mostra por que o tempo é uma variável tão importante quanto o valor depositado. Se o aporte calculado não cabe no orçamento, as alavancas disponíveis são reduzir a renda desejada, adiar a idade-alvo, aumentar a renda para aportar mais ou rever gastos, e não simplesmente elevar a taxa até o resultado ficar agradável.</p>
+      <h2>Sensibilidade: renda desejada e rendimento real</h2>
+      <p>A renda desejada tem efeito proporcional sobre a meta. Mantendo os demais dados do exemplo, desejar R$ 4.000 por mês pede patrimônio de R$ 1.200.000 e aporte aproximado de R$ 1.875,27. Para R$ 6.000, a meta sobe para R$ 1.800.000 e o aporte para R$ 2.899,62. Para R$ 10.000, seriam R$ 3.000.000 de patrimônio e cerca de R$ 4.948,33 mensais. Pequenas diferenças no padrão de vida pretendido, repetidas por décadas, representam centenas de milhares de reais na meta final, por isso vale separar gastos essenciais de gastos flexíveis ao preencher o campo.</p>
+      <p>A taxa real também muda muito o resultado. No mesmo exemplo, com rendimento real de 3% ao ano, o aporte estimado seria de R$ 5.269,93; com 4%, de R$ 4.559,37; com 5%, de R$ 3.923,98; e com 6%, de R$ 3.358,39. Essa variação mostra o risco de escolher a taxa pelo desejo. O rendimento real depende da composição da carteira, de custos, impostos e do comportamento da inflação, e não segue uma linha reta. Uma prática saudável é planejar com uma hipótese conservadora e tratar um resultado melhor como folga, não como obrigação para a meta fechar.</p>
+      <h2>Como interpretar o aporte mensal</h2>
+      <p>O aporte exibido está expresso em poder de compra de hoje. Na prática, isso significa que ele deve ser corrigido ao longo dos anos para acompanhar a inflação: depositar nominalmente o mesmo valor por 25 anos representaria um esforço real cada vez menor e provavelmente deixaria a meta para trás. Uma maneira simples de acompanhar é reajustar o aporte anualmente e refazer a simulação com idade, patrimônio e renda desejada atualizados. Se a renda do trabalho aumentar, elevar o aporte antes de elevar o padrão de consumo costuma encurtar o caminho com menos sacrifício percebido.</p>
+      <p>Também é importante entender que atingir o patrimônio calculado não significa gastar exatamente 4% dele todos os anos sem olhar o contexto. Em anos de retorno fraco, reduzir retiradas flexíveis pode preservar a reserva; em anos fortes, pode haver espaço para gastos extras. A regra dos 4% é um ponto de partida para dimensionar a meta, não uma instrução automática de saque. Longevidade, saúde, dependentes, moradia e outras fontes de renda continuam influenciando quanto é prudente retirar em cada fase da vida.</p>
+      <h2>Erros comuns no planejamento</h2>
+      <p>Um erro frequente é informar a taxa nominal de um investimento como se fosse rendimento real. Se uma aplicação rende 10% ao ano e a inflação do período é de 5%, o ganho de poder de compra é bem menor que 10%. Outro erro é contar duas vezes o mesmo dinheiro: usar a reserva de emergência como patrimônio inicial e, ao mesmo tempo, imaginar que ela continuará disponível para qualquer imprevisto. Também é comum esquecer impostos e taxas, supor que a renda desejada nunca mudará e ignorar que despesas de saúde tendem a pesar mais em idades avançadas.</p>
+      <p>Há ainda o erro oposto: adiar qualquer aporte porque a meta final parece distante. A calculadora pode ser usada para metas intermediárias, como acumular o equivalente a um ano de gastos ou reduzir a dependência do salário aos poucos. Independência financeira não precisa ser um salto único entre trabalhar e nunca mais trabalhar; para muitas pessoas, ela começa como liberdade para recusar um trabalho ruim, reduzir a jornada ou mudar de área com menos pressão. Medir o progresso por anos de despesas cobertas pode tornar o plano mais concreto do que olhar apenas para o valor final.</p>
+      <h2>Limitações da simulação</h2>
+      <p>Esta ferramenta supõe rendimento real constante, aportes mensais regulares e renda desejada estável em termos reais. Ela não modela impostos sobre investimentos, taxas de administração, volatilidade, sequência de retornos, mudanças na legislação previdenciária, herança, venda de imóveis nem variações de gasto ao longo da aposentadoria. Também não recomenda nenhuma carteira específica. Para comparar produtos de renda fixa dentro de um plano mais amplo, você pode consultar o comparador de <a href="lci-lca-vs-cdb.html">LCI/LCA versus CDB</a> e a página de <a href="tesouro-vs-poupanca.html">Tesouro versus poupança</a>, lembrando que rentabilidade passada ou simulada não garante resultado futuro.</p>
+      <h2>Perguntas frequentes</h2>
+      <dl class="faq">
+        <dt>Por que a meta é a renda mensal multiplicada por 300?</dt>
+        <dd>Porque retirar 4% ao ano equivale a dividir a renda anual por 0,04. Como a renda anual é a mensal multiplicada por 12, o cálculo se simplifica para renda mensal vezes 300.</dd>
+        <dt>O aporte precisa ser corrigido pela inflação?</dt>
+        <dd>Sim, se a intenção é manter o esforço real calculado. O resultado está em valores de hoje, então reajustes periódicos ajudam a preservar o poder de compra dos depósitos.</dd>
+        <dt>Posso incluir aposentadoria do INSS na conta?</dt>
+        <dd>Você pode informar apenas a renda mensal que faltaria além da aposentadoria esperada. Como regras e valores podem mudar, trate essa parcela com cautela e revise o plano ao longo do tempo.</dd>
+        <dt>E se o aporte calculado for maior que minha renda?</dt>
+        <dd>Teste uma idade-alvo maior, uma renda desejada menor ou uma meta intermediária. Aumentar artificialmente a taxa de rendimento apenas esconde o problema em vez de resolvê-lo.</dd>
+      </dl>
+      <p>Se quiser relacionar o aporte ao seu orçamento, compare o valor com o resultado da calculadora de <a href="salario-liquido.html">salário líquido</a> e veja qual percentual da renda mensal ele representaria hoje.</p>
   </article>
 
   <footer class="sitefoot">

@@ -391,6 +391,58 @@ footer.sitefoot .footer-bottom {
     <h2>Como e quando pagar</h2>
     <p>O imposto sobre operações em corretora nacional é apurado no programa GCAP e pago via DARF com o código de receita <strong>4600</strong>, até o último dia útil do mês seguinte ao da venda com lucro.</p>
 
+    <h2>Antes de calcular: os três números que importam</h2>
+    <p>A apuração do imposto sobre criptomoedas depende de três informações diferentes, e confundir uma com outra é a origem da maioria dos erros. A primeira é o <strong>total vendido no mês</strong>: a soma, em reais, de todas as alienações de criptoativos feitas naquele mês-calendário. É esse total — e não o lucro — que deve ser comparado ao limite de isenção de R$ 35.000 nas operações em corretoras nacionais. A segunda é o <strong>valor de venda da operação</strong> que você está apurando, ou seja, quanto entrou pela porção vendida. A terceira é o <strong>custo de aquisição dessa mesma porção</strong>, que nem sempre é o preço da última compra: quando houve compras em momentos e preços diferentes, o custo relevante é o custo médio ponderado da posição.</p>
+    <p>Repare que o limite de isenção olha para o volume vendido, enquanto o imposto, quando devido, incide sobre o ganho. Uma pessoa pode vender R$ 60.000 em um mês e ter ganho pequeno, se o custo da porção vendida era próximo desse valor; outra pode vender R$ 20.000 e ter ganho proporcionalmente alto, mas ainda assim ficar dentro da faixa de isenção nas operações nacionais, se o total do mês não passar de R$ 35.000. Por isso a calculadora pede o total do mês separadamente do valor da operação: são perguntas distintas, com funções distintas no cálculo.</p>
+
+    <h2>Exemplo numérico: custo médio, ganho e os dois cenários</h2>
+    <p>Considere uma situação hipotética, criada apenas para ilustrar a conta. Uma pessoa comprou 0,10 BTC por R$ 300.000 a unidade, desembolsando R$ 30.000, e depois comprou outros 0,10 BTC por R$ 400.000 a unidade, desembolsando R$ 40.000. A posição total passou a ser de 0,20 BTC, com custo total de R$ 70.000. O custo médio ponderado, portanto, é de R$ 70.000 ÷ 0,20 = <strong>R$ 350.000 por BTC</strong>. É esse valor — e não o preço da primeira nem da segunda compra isoladamente — que serve de base quando parte da posição é vendida.</p>
+    <p>Suponha agora que essa pessoa venda 0,08 BTC ao preço de R$ 500.000 a unidade. O valor de venda é 0,08 × R$ 500.000 = R$ 40.000. O custo da porção vendida é 0,08 × R$ 350.000 = R$ 28.000. O ganho de capital é a diferença: R$ 40.000 − R$ 28.000 = <strong>R$ 12.000</strong>. Até aqui, a conta é apenas aritmética. O que muda o resultado tributário é o contexto do mês e o tipo de corretora, como mostra a tabela abaixo, sempre com ressalva de conferir as regras vigentes na Receita Federal antes de apurar um caso real.</p>
+    <table>
+      <thead><tr><th>Cenário hipotético</th><th>Total vendido no mês</th><th>Ganho apurado</th><th>Resultado ilustrativo</th></tr></thead>
+      <tbody>
+        <tr><td>A — Corretora nacional, mês abaixo do limite</td><td>R$ 32.000</td><td>R$ 12.000</td><td>Isento pela regra dos R$ 35.000; imposto de R$ 0</td></tr>
+        <tr><td>B — Corretora nacional, mês acima do limite</td><td>R$ 40.000</td><td>R$ 12.000</td><td>15% sobre R$ 12.000 = R$ 1.800 de imposto</td></tr>
+        <tr><td>C — Corretora estrangeira, mesmo ganho</td><td>R$ 40.000</td><td>R$ 12.000</td><td>Sem a isenção mensal; 15% sobre R$ 12.000 = R$ 1.800</td></tr>
+        <tr><td>D — Venda com prejuízo</td><td>R$ 40.000</td><td>− R$ 4.000</td><td>Sem ganho, não há imposto sobre essa operação isolada</td></tr>
+      </tbody>
+    </table>
+    <p>Observe o contraste entre os cenários A e B: o ganho é exatamente o mesmo, R$ 12.000, mas o desfecho muda porque o total vendido no mês cruzou o limite. No cenário B, a alíquota de 15% corresponde à primeira faixa da tabela progressiva do ganho de capital, aplicável a ganhos de até R$ 5 milhões; ganhos maiores têm faixas superiores, que esta página não detalha porque fogem ao uso típico da calculadora. No cenário D, vender por menos do que o custo médio gera prejuízo na operação; o tratamento desse prejuízo — inclusive qualquer possibilidade de compensação — deve ser confirmado nas regras oficiais vigentes, pois não é automático em qualquer situação.</p>
+
+    <h2>Como interpretar o resultado da calculadora</h2>
+    <p>O campo <strong>ganho de capital apurado</strong> mostra a diferença entre venda e custo da porção vendida; se ele for negativo, a operação foi realizada com prejuízo. O campo <strong>situação</strong> indica se, pelos dados informados, a operação cai na faixa de isenção ou na faixa tributável. A <strong>alíquota efetiva</strong> é a porcentagem aplicada sobre o ganho — zero quando isento. O <strong>imposto devido</strong> é o valor estimado a recolher, e o <strong>vencimento estimado</strong> aponta o prazo de referência para o recolhimento nas operações nacionais, em geral até o último dia útil do mês seguinte ao da venda com ganho tributável.</p>
+    <p>Um resultado isento não significa que a operação desaparece da vida fiscal: a posse de criptoativos e as operações podem precisar ser informadas na declaração anual de Imposto de Renda, conforme os limites e as fichas exigidos para o ano-calendário. Da mesma forma, um resultado tributável nesta calculadora é uma estimativa para conferência; a apuração oficial das operações nacionais é feita no programa de Ganhos de Capital (GCAP) da Receita Federal, que gera o DARF correspondente. Guarde os comprovantes de compra e venda, extratos das corretoras e registros de taxas, porque é deles que saem o custo médio e os valores declarados.</p>
+
+    <h2>Erros comuns na apuração</h2>
+    <ul>
+      <li><strong>Comparar o lucro com o limite de R$ 35.000.</strong> O limite se refere ao total vendido no mês, não ao ganho. Vender R$ 40.000 com lucro de R$ 2.000 já ultrapassa a faixa de isenção nacional.</li>
+      <li><strong>Olhar só uma corretora ou só uma moeda.</strong> O total mensal soma as alienações de criptoativos do mês; esquecer uma venda pequena em outra plataforma pode mudar a situação de isento para tributável.</li>
+      <li><strong>Usar o preço da última compra como custo.</strong> Com compras em preços diferentes, o custo da porção vendida é o custo médio ponderado, como no exemplo acima.</li>
+      <li><strong>Ignorar taxas da operação.</strong> Taxas de compra e de venda afetam custo e valor líquido recebido; confira nos extratos como elas foram cobradas e como devem entrar na apuração oficial.</li>
+      <li><strong>Aplicar a isenção nacional a corretora estrangeira.</strong> Desde a Lei nº 14.754/2023, o tratamento das aplicações no exterior mudou e a isenção mensal de R$ 35.000 não se aplica da mesma forma; confira a regra vigente para o seu caso.</li>
+      <li><strong>Esperar a declaração anual para pagar imposto de operação nacional.</strong> Nas operações nacionais tributáveis, o recolhimento costuma ser mensal, via DARF, e o atraso gera multa e juros.</li>
+      <li><strong>Esquecer permutas e outras alienações.</strong> Trocar um criptoativo por outro também pode ser uma alienação para fins de apuração; não é só a venda por reais que conta.</li>
+    </ul>
+
+    <h2>Limitações e premissas desta simulação</h2>
+    <p>Esta calculadora trabalha com os valores que você digita e com premissas simplificadas: um único ganho, uma alíquota de referência e a distinção básica entre corretora nacional e estrangeira. Ela não conhece seu histórico completo de compras, não calcula o custo médio a partir dos seus lotes, não trata de operações em carteiras próprias sem corretora, de rendimentos como staking, de airdrops, de mineração nem de situações de residência fiscal em outro país. Também não substitui as obrigações acessórias, como a declaração de criptoativos prevista em normas da Receita Federal para determinadas operações fora de corretoras brasileiras.</p>
+    <p>Regras tributárias mudam por lei, instrução normativa e entendimento administrativo. Limites, alíquotas, códigos de receita e prazos citados nesta página devem ser conferidos na fonte oficial — a Receita Federal — e, em caso de dúvida ou de valores relevantes, com um contador. Trate o resultado como uma primeira conferência aritmética, não como uma apuração fiscal definitiva, e não tome decisões de compra ou venda apenas com base nesta simulação.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Vendi menos de R$ 35.000 no mês, mas tive lucro alto. Pago imposto?</h3>
+    <p>Nas operações em corretoras nacionais, se o total de alienações de criptoativos no mês não ultrapassar R$ 35.000, o ganho fica na faixa de isenção descrita nesta página, ainda que o lucro seja proporcionalmente alto. A operação e a posse podem, mesmo assim, precisar ser informadas na declaração anual, conforme as regras do ano.</p>
+    <h3>O limite de R$ 35.000 é por corretora?</h3>
+    <p>Não. A referência é o total vendido no mês pela pessoa física, somando as alienações de criptoativos. Dividir vendas entre plataformas não multiplica o limite.</p>
+    <h3>Preciso declarar mesmo quando o ganho é isento?</h3>
+    <p>Possivelmente sim. Isenção do imposto sobre o ganho não é o mesmo que dispensa de declarar. A ficha de bens e direitos e outras obrigações têm critérios próprios, que devem ser conferidos nas instruções da Receita Federal para o ano-calendário.</p>
+    <h3>Como fica o prejuízo em uma venda?</h3>
+    <p>Se o valor de venda for menor que o custo médio da porção vendida, não há ganho a tributar naquela operação. Qualquer aproveitamento desse prejuízo em outras apurações depende das regras vigentes e deve ser confirmado antes de ser aplicado.</p>
+    <h3>Esta calculadora serve para corretora estrangeira?</h3>
+    <p>Ela oferece uma estimativa simplificada, sem a isenção mensal, mas a apuração de ativos no exterior tem regras próprias de declaração e de compensação. Use o resultado apenas como referência inicial e confirme o procedimento oficial.</p>
+
+    <h2>Continue explorando</h2>
+    <p>Para aprofundar o tema, leia o <a href="artigo-cripto-imposto.html">artigo sobre imposto em criptomoedas</a>. Para organizar o custo das suas posições, use a calculadora de <a href="preco-medio.html">preço médio</a>, e para converter valores cotados em dólar, o <a href="conversor-moedas.html">conversor de moedas</a>. Conteúdo educativo, sem recomendação de investimento ou de conduta fiscal para casos individuais.</p>
+
     <p class="muted">Esta calculadora é uma ferramenta educativa e não substitui orientação de um contador ou o preenchimento oficial do programa GCAP da Receita Federal.</p>
   </article>
 

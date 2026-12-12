@@ -266,6 +266,11 @@
       gap: 8px;
       width: 100%;
     }
+  
+    article.copy table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.92rem; background: var(--card); }
+    article.copy th, article.copy td { border: 1px solid var(--paper-line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    article.copy th { background: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+    @media (max-width: 640px) { article.copy table { display: block; overflow-x: auto; } }
   </style>
 </head>
 <body>
@@ -367,6 +372,60 @@
         <li>Em alguns contratos, correção monetária pela TR ou outro índice, que pode alterar o saldo devedor além dos juros contratuais.</li>
       </ul>
       <p>Por isso, ao comparar propostas de bancos diferentes, vale sempre observar o Custo Efetivo Total (CET) divulgado no contrato, e não apenas a taxa de juros anunciada — é o CET que reflete o custo real do financiamento, incluindo todos esses componentes adicionais.</p>
+
+
+      <h2>Exemplo numérico: imóvel de R$ 400 mil com entrada de 20%</h2>
+      <p>Para sair da teoria, considere uma compra hipotética de um imóvel de R$ 400.000, com entrada de R$ 80.000 e financiamento de R$ 320.000 em 360 meses, a uma taxa fixa ilustrativa de 0,8% ao mês. Seguros, taxa de administração, correção monetária e demais encargos ficaram fora da conta de propósito: assim, a diferença observada vem apenas do sistema de amortização. No SAC, a amortização mensal é de R$ 888,89 (R$ 320.000 divididos por 360). A primeira parcela soma essa amortização aos juros de R$ 2.560 sobre o saldo inicial, totalizando R$ 3.448,89. Na Price, a parcela calculada pela fórmula é de R$ 2.714,11 do início ao fim.</p>
+      <table>
+        <thead><tr><th>Indicador no exemplo</th><th>SAC</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Primeira parcela</td><td>R$ 3.448,89</td><td>R$ 2.714,11</td></tr>
+          <tr><td>Saldo devedor após 5 anos</td><td>R$ 266.666,67</td><td>R$ 308.191,35</td></tr>
+          <tr><td>Saldo devedor após 10 anos</td><td>R$ 213.333,33</td><td>R$ 289.144,10</td></tr>
+          <tr><td>Última parcela</td><td>R$ 896,00</td><td>R$ 2.714,11</td></tr>
+          <tr><td>Total de juros em 360 meses</td><td>R$ 462.080,00</td><td>R$ 657.080,29</td></tr>
+          <tr><td>Total pago pelo financiamento</td><td>R$ 782.080,00</td><td>R$ 977.080,29</td></tr>
+        </tbody>
+      </table>
+      <p>Neste cenário, a diferença de juros é de aproximadamente R$ 195 mil ao longo de 30 anos. Em compensação, a parcela do SAC só fica menor que a da Price a partir do mês 105, ou seja, depois de quase nove anos pagando um valor mensal maior. Outro efeito prático aparece na análise de renda: apenas como ilustração aritmética, se uma instituição limitasse a parcela a 30% da renda comprovada, a primeira parcela do SAC corresponderia a uma renda de cerca de R$ 11.496, enquanto a da Price corresponderia a cerca de R$ 9.047. Cada banco define seus próprios critérios, mas o cálculo mostra por que o SAC pode ser recusado mesmo quando, no total, ele custa menos.</p>
+
+      <p>A entrada também muda a escala do problema. Se, no mesmo imóvel, a entrada fosse de R$ 120.000 e o financiamento de R$ 280.000, mantidos prazo e taxa, a primeira parcela do SAC cairia para cerca de R$ 3.017,78 e a da Price para cerca de R$ 2.374,85. A diferença total de juros entre os sistemas diminuiria proporcionalmente, para aproximadamente R$ 170.625. Ou seja, entrada maior não muda a lógica de cada sistema, mas reduz o valor sobre o qual os juros incidem e alivia o esforço mensal inicial, ao custo de comprometer mais caixa na compra.</p>
+
+      <h2>Erros comuns ao comparar SAC e Price</h2>
+      <ul>
+        <li><strong>Comparar só a primeira parcela:</strong> ela mostra o esforço inicial, mas não revela o saldo devedor depois de cinco ou dez anos nem o total de juros.</li>
+        <li><strong>Esquecer os custos fora da taxa:</strong> seguros habitacionais, taxa de administração e eventual correção do saldo por TR ou outro índice alteram a parcela real e podem mudar a comparação entre bancos.</li>
+        <li><strong>Achar que parcela Price é custo fixo garantido:</strong> a prestação de amortização e juros é constante no modelo, mas seguros e encargos previstos em contrato podem variar.</li>
+        <li><strong>Usar toda a reserva na entrada:</strong> ITBI, registro, avaliação, mudança e imprevistos também precisam de caixa; entrada maior reduz o financiamento, mas ficar sem reserva aumenta o risco de atraso.</li>
+        <li><strong>Confundir taxa anual com mensal:</strong> dividir a taxa anual por 12 é apenas uma aproximação. Para comparar propostas, peça a taxa efetiva e o Custo Efetivo Total (CET) nas mesmas condições.</li>
+      </ul>
+
+      <h2>Passo a passo para comparar duas propostas</h2>
+      <ol>
+        <li>Fixe o mesmo valor financiado, prazo e data de início nas duas simulações.</li>
+        <li>Anote taxa de juros, indexador, seguros, tarifas e CET de cada proposta.</li>
+        <li>Compare primeira parcela, saldo após cinco e dez anos e total pago, não apenas a prestação inicial.</li>
+        <li>Some condomínio, IPTU e manutenção ao orçamento mensal para testar se a parcela cabe com folga.</li>
+        <li>Refaça as contas na nossa <a href="financiamento-imobiliario.html">Calculadora de Financiamento Imobiliário</a> mudando entrada e prazo, e veja como cada variável altera o resultado.</li>
+        <li>Antes de assinar, confirme por escrito as regras de amortização extraordinária e de liquidação antecipada.</li>
+      </ol>
+
+      <h2>Limitações deste exemplo</h2>
+      <p>O exemplo usa taxa fixa hipotética e ignora correção monetária, seguros, tarifas, atrasos, amortizações extras e renegociações. Em contratos reais, esses itens podem reduzir ou ampliar a diferença entre os sistemas. Além disso, pagar menos juros no total não significa, automaticamente, que o SAC seja a melhor escolha para uma família específica: liquidez, estabilidade da renda e prazo pretendido no imóvel também fazem parte da decisão. Este conteúdo é educativo e não é recomendação pessoal de contratação.</p>
+
+      <h2>Perguntas frequentes</h2>
+      <h3>No mesmo prazo e na mesma taxa, o SAC sempre paga menos juros?</h3>
+      <p>Neste modelo matemático, sim, porque o saldo devedor cai mais rápido desde o começo. Se as taxas oferecidas forem diferentes entre os sistemas, porém, a comparação precisa ser refeita com as condições reais.</p>
+      <h3>Posso trocar de sistema depois de assinar?</h3>
+      <p>Depende do contrato e da instituição. Alterações podem envolver renegociação ou portabilidade para outro banco, com nova análise de crédito e possíveis custos. Confirme as condições antes de contar com essa possibilidade.</p>
+      <h3>Amortizar um valor extra muda a comparação?</h3>
+      <p>Muda, porque reduz o saldo sobre o qual os juros incidem. Você pode estimar esse efeito na página de <a href="amortizacao-extra.html">Amortização Extra</a> e comparar reduzir prazo ou reduzir parcela.</p>
+
+      <h2>Fontes</h2>
+      <ul>
+        <li><a href="https://www.bcb.gov.br/cidadaniafinanceira">Banco Central do Brasil — Cidadania Financeira</a>: materiais oficiais de educação financeira sobre crédito e financiamento.</li>
+        <li>Código de Defesa do Consumidor (Lei nº 8.078/1990): regras de informação ao consumidor em operações de crédito e liquidação antecipada.</li>
+      </ul>
 
       <div class="card" style="margin-top: 30px;">
         <h2>Simule seu Financiamento</h2>

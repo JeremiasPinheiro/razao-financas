@@ -266,6 +266,11 @@
       gap: 8px;
       width: 100%;
     }
+  
+    article.copy table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.92rem; background: var(--card); }
+    article.copy th, article.copy td { border: 1px solid var(--paper-line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    article.copy th { background: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+    @media (max-width: 640px) { article.copy table { display: block; overflow-x: auto; } }
   </style>
 </head>
 <body>
@@ -356,6 +361,58 @@
 
       <h2>O tempo não perdoa procrastinação</h2>
       <p>Se há uma conclusão prática sobre juros compostos, é que o tempo perdido no começo é o único componente da equação que nunca pode ser recuperado depois. É possível aumentar aportes, buscar taxas melhores ou reduzir despesas mais adiante — mas os anos que já passaram sem capital investido não voltam. Por isso, entender esse mecanismo cedo, e agir de acordo com ele, é uma das decisões financeiras que mais separa resultados de longo prazo bem diferentes entre pessoas com renda parecida.</p>
+
+
+      <h2>Exemplo numérico: R$ 500 por mês a uma taxa hipotética de 8% ao ano</h2>
+      <p>Suponha aportes de R$ 500 ao fim de cada mês, sem valor inicial, rendendo a uma taxa constante e hipotética de 8% ao ano, equivalente a cerca de 0,6434% ao mês. A taxa é apenas uma premissa de cálculo, não uma promessa de retorno: investimentos reais variam, podem render menos e, dependendo do produto, sofrem impostos e taxas. Com essa premissa, o resultado em três horizontes é o seguinte:</p>
+      <table>
+        <thead><tr><th>Tempo de aportes</th><th>Total aportado</th><th>Valor acumulado</th><th>Parcela vinda dos juros</th></tr></thead>
+        <tbody>
+          <tr><td>10 anos</td><td>R$ 60.000,00</td><td>R$ 90.062,14</td><td>R$ 30.062,14</td></tr>
+          <tr><td>20 anos</td><td>R$ 120.000,00</td><td>R$ 284.499,53</td><td>R$ 164.499,53</td></tr>
+          <tr><td>30 anos</td><td>R$ 180.000,00</td><td>R$ 704.275,29</td><td>R$ 524.275,29</td></tr>
+        </tbody>
+      </table>
+      <p>Repare na mudança de proporção. Nos primeiros dez anos, os juros respondem por cerca de um terço do valor acumulado. Em trinta anos, eles respondem por quase três quartos. É por isso que começar dez anos depois custa tão caro: para alcançar os mesmos R$ 704.275,29 em apenas vinte anos, mantida a taxa hipotética, o aporte mensal teria de subir de R$ 500 para aproximadamente R$ 1.237,74. O tempo perdido não é compensado por um pequeno aumento de esforço; ele exige mais que o dobro do aporte.</p>
+      <p>A sensibilidade à taxa também merece atenção. Com os mesmos R$ 500 mensais por trinta anos, uma taxa constante de 6% ao ano acumularia cerca de R$ 487.256, enquanto 10% ao ano acumularia cerca de R$ 1.031.422. Essa distância explica a tentação de buscar taxas maiores, mas taxas maiores normalmente vêm acompanhadas de mais risco, volatilidade ou menor liquidez. A tabela mostra o efeito matemático da premissa, não uma garantia de que qualquer produto entregará esses números.</p>
+
+      <p>Uma forma rápida de sentir essa aceleração é a regra dos 72: dividindo 72 pela taxa anual, obtém-se uma estimativa dos anos necessários para dobrar um capital sem aportes. A 8% ao ano, são cerca de nove anos; a 6%, cerca de doze. A regra é aproximada, mas ajuda a perceber por que pequenas diferenças de taxa, repetidas por muitos anos, produzem resultados tão distantes.</p>
+
+      <h2>Erros comuns ao usar a fórmula dos juros compostos</h2>
+      <ul>
+        <li><strong>Multiplicar a taxa mensal por 12:</strong> 0,8% ao mês não equivale a 9,6% ao ano; a taxa efetiva é (1,008)¹² − 1, aproximadamente 10,03% ao ano.</li>
+        <li><strong>Ignorar a inflação:</strong> R$ 704.275 daqui a trinta anos não compram o mesmo que hoje. Com inflação hipotética de 4,5% ao ano, esse valor equivaleria a cerca de R$ 188.042 em poder de compra atual.</li>
+        <li><strong>Esquecer impostos e taxas:</strong> Imposto de Renda, taxa de administração e custos de custódia reduzem a taxa líquida que realmente compõe.</li>
+        <li><strong>Tratar taxa variável como fixa:</strong> produtos atrelados à Selic ou ao CDI rendem conforme o indicador do período; projetar a taxa de hoje por décadas é só um cenário.</li>
+        <li><strong>Contar o aporte no momento errado:</strong> aportar no início ou no fim do mês muda levemente o resultado; em comparações, use sempre a mesma convenção.</li>
+      </ul>
+
+      <h2>Passo a passo para montar a sua simulação</h2>
+      <ol>
+        <li>Defina objetivo, prazo e aporte mensal que caiba no orçamento sem depender de renda incerta.</li>
+        <li>Escolha uma taxa de cenário e converta corretamente entre mês e ano usando capitalização composta.</li>
+        <li>Desconte, quando aplicável, impostos e taxas para trabalhar com uma taxa líquida aproximada.</li>
+        <li>Repita a conta com uma taxa menor e com início alguns anos depois, para enxergar a sensibilidade do plano.</li>
+        <li>Compare os cenários na nossa <a href="juros-compostos.html">Calculadora de Juros Compostos</a> e registre as premissas usadas.</li>
+        <li>Revise o plano periodicamente: aporte, prazo e objetivo mudam ao longo da vida.</li>
+      </ol>
+
+      <h2>Limitações das projeções</h2>
+      <p>Nenhuma projeção de juros compostos prevê o futuro. A fórmula supõe taxa constante, aportes regulares e nenhum resgate no caminho, condições que raramente se mantêm por décadas. Crises, mudanças de juros, inflação, impostos e imprevistos pessoais alteram a trajetória. Por isso, o uso correto da simulação é comparar cenários e entender ordens de grandeza, não tratar o valor final como promessa. Este conteúdo é educativo e não constitui recomendação pessoal de investimento.</p>
+
+      <h2>Perguntas frequentes</h2>
+      <h3>Vale a pena começar com pouco?</h3>
+      <p>Matematicamente, começar cedo com um aporte pequeno costuma ser mais eficiente do que esperar para aportar muito mais depois, como mostra o exemplo dos dez anos de atraso. A decisão prática também depende de dívidas caras e de reserva de emergência.</p>
+      <h3>Juros compostos funcionam igual em qualquer investimento?</h3>
+      <p>O mecanismo é o mesmo, mas a taxa que entra na conta muda: pode ser fixa, atrelada a um índice, variável com o mercado e reduzida por impostos e taxas. É a taxa líquida e o prazo que determinam o resultado.</p>
+      <h3>Como relacionar isso com independência financeira?</h3>
+      <p>A lógica de acumulação é a base de metas de longo prazo. A página de <a href="independencia-financeira.html">Independência Financeira</a> permite explorar quanto tempo diferentes aportes levariam para atingir um patrimônio-alvo, sempre como cenário hipotético.</p>
+
+      <h2>Fontes</h2>
+      <ul>
+        <li><a href="https://www.bcb.gov.br/cidadaniafinanceira">Banco Central do Brasil — Cidadania Financeira</a>: materiais oficiais sobre juros, poupança e planejamento.</li>
+        <li>Comissão de Valores Mobiliários (CVM): materiais de educação ao investidor sobre risco, rentabilidade e custos.</li>
+      </ul>
 
       <div class="card" style="margin-top: 30px;">
         <h2>Simule Seus Investimentos</h2>

@@ -231,6 +231,19 @@
       gap: 4px;
     }
 
+
+    /* ---------- Guia do hub (abaixo dos cards) ---------- */
+    .hub-guide { max-width: 680px; margin: 0 auto 50px; }
+    .hub-guide h2 { font-size: 1.4rem; margin-top: 40px; margin-bottom: 12px; }
+    .hub-guide h3 { font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; }
+    .hub-guide p { margin: 0 0 14px; line-height: 1.6; }
+    .hub-guide ul { margin: 0 0 16px; padding-left: 22px; }
+    .hub-guide li { margin-bottom: 8px; line-height: 1.55; }
+    .hub-guide .table-wrap { overflow-x: auto; margin: 14px 0; }
+    .hub-guide table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .hub-guide th { text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--ink-soft); padding: 8px 10px; border-bottom: 1.5px solid var(--ink); text-transform: uppercase; letter-spacing: 0.05em; }
+    .hub-guide td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--paper-line); vertical-align: top; }
+
     /* ---------- Rodapé ---------- */
     footer.sitefoot {
       border-top: 2px solid var(--ink);
@@ -306,7 +319,8 @@
       <p class="lede">Explore nossas análises detalhadas e entenda a matemática por trás dos seus investimentos, tributos e financiamentos.</p>
     </section>
 
-    <main class="articles-grid">
+    <main>
+      <div class="articles-grid">
 
       <!-- 1. CET Crédito Rural -->
       <article class="article-card">
@@ -453,6 +467,56 @@
         <a href="artigo-score-credito-financiamento.html" class="read-more">Ler artigo completo →</a>
       </article>
 
+      </div>
+
+    <section class="hub-guide">
+      <h2>Como escolher o que ler: comece pelo seu objetivo</h2>
+      <p>Esta página reúne guias de temas bem diferentes — financiamento de imóvel, renda fixa, crédito rural, impostos, MEI — e ler tudo em ordem não é o melhor uso do seu tempo. O caminho mais curto é partir da decisão que você precisa tomar agora. Identifique o objetivo na tabela abaixo, leia o guia indicado para entender as regras e as armadilhas, e em seguida abra a calculadora correspondente para testar os seus próprios números. Artigo sem simulação vira teoria esquecida; simulação sem entender as regras vira número em que você não sabe se pode confiar.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Seu objetivo agora</th><th>Leia primeiro</th><th>Depois, simule</th></tr></thead>
+          <tbody>
+            <tr><td>Comprar imóvel ou carro financiado</td><td>Guias de financiamento e entrada</td><td><a href="financiamento-imobiliario.html">Financiamento imobiliário</a></td></tr>
+            <tr><td>Reduzir o custo de uma dívida que já tenho</td><td>Amortização extra e portabilidade</td><td><a href="amortizacao-extra.html">Amortização extra</a></td></tr>
+            <tr><td>Fazer o dinheiro render mais que a poupança</td><td>Tesouro x poupança e LCI/LCA x CDB</td><td><a href="tesouro-vs-poupanca.html">Tesouro/CDB x poupança</a></td></tr>
+            <tr><td>Entender quanto sobra do salário</td><td>Guias de tributos e planejamento</td><td><a href="salario-liquido.html">Salário líquido CLT</a></td></tr>
+            <tr><td>Pegar crédito sem pagar caro demais</td><td>Consignado x pessoal e score</td><td><a href="emprestimo-pessoal.html">Empréstimo pessoal/consignado</a></td></tr>
+            <tr><td>Organizar impostos e limites do negócio</td><td>Cripto, MEI e reforma tributária</td><td><a href="reforma-tributaria.html">Reforma tributária (IBS/CBS)</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Se dois objetivos competem — por exemplo, amortizar o financiamento ou investir o dinheiro que sobrou —, leia os guias dos dois lados antes de decidir. A comparação honesta exige o custo efetivo da dívida de um lado e o rendimento líquido, depois do imposto, do outro. É exatamente esse tipo de conta que as calculadoras ligadas a cada artigo foram feitas para mostrar.</p>
+
+      <h2>Trilhas de leitura por tema</h2>
+      <h3>Trilha 1 — Financiamento: da entrada à quitação</h3>
+      <p>Para quem vai financiar ou já financia. Comece por <a href="artigo-entrada-financiamento.html">quanto dar de entrada</a>, porque a entrada define o tamanho da dívida e da parcela. Siga para <a href="artigo-financiamento-imobiliario.html">SAC e Price no financiamento imobiliário</a> para escolher o sistema de amortização, e para <a href="artigo-financiamento-veiculo.html">financiamento de veículo</a> se a compra for um carro — incluindo a comparação com <a href="artigo-carro-assinatura-vs-financiamento.html">carro por assinatura</a>. Com o contrato assinado, leia <a href="artigo-amortizacao-extra.html">amortização extra</a> para decidir entre reduzir prazo ou parcela e <a href="artigo-portabilidade-financiamento.html">portabilidade de financiamento</a> para saber quando trocar de banco compensa. Feche com <a href="artigo-score-credito-financiamento.html">como o score afeta a taxa</a>, que explica por que propostas para a mesma pessoa variam tanto entre instituições.</p>
+      <h3>Trilha 2 — Investir melhor: juros, renda fixa e custo</h3>
+      <p>Para quem está montando reserva ou carteira. O ponto de partida é <a href="artigo-juros-compostos.html">o poder dos juros compostos</a>, que mostra por que prazo pesa mais que taxa. Depois compare as opções de renda fixa em <a href="artigo-tesouro-vs-poupanca.html">Tesouro Direto x poupança</a> e <a href="artigo-lci-lca-vs-cbd.html">LCI/LCA x CDB considerando o Imposto de Renda</a>, prestando atenção à diferença entre rendimento bruto e líquido. Quem já investe em ações e fundos imobiliários deve dominar o custo de aquisição na <a href="preco-medio.html">calculadora de preço médio</a> e projetar aportes na de <a href="juros-compostos.html">juros compostos</a> antes de aumentar posições.</p>
+      <h3>Trilha 3 — Crédito e campo: custo efetivo de verdade</h3>
+      <p>Para quem toma crédito pessoal, consignado ou rural. Leia <a href="artigo-consignado-vs-pessoal.html">consignado x pessoal</a> para entender garantia, desconto em folha e riscos de prazo longo. No agronegócio, <a href="artigo-cet-credito-rural.html">como calcular o CET do crédito rural</a> ensina a somar taxas, seguros e encargos além dos juros anunciados, e <a href="artigo-financiamento-trator.html">financiamento de tratores e máquinas</a> detalha linhas, prazos e carências. A regra que atravessa toda a trilha: nunca compare propostas só pela parcela ou só pela taxa nominal; compare o custo efetivo total pelo mesmo prazo.</p>
+      <h3>Trilha 4 — Tributos e negócio: regras que mudam</h3>
+      <p>Para quem precisa lidar com imposto e limites legais. <a href="artigo-cripto-imposto.html">Imposto sobre criptomoedas</a> cobre apuração pelo custo médio, isenções e prazos; <a href="artigo-faturamento-mei.html">limite de faturamento do MEI</a> explica a proporcionalidade no ano de abertura e o desenquadramento. Para o consumo, a <a href="reforma-tributaria.html">calculadora da reforma tributária</a> permite testar cenários de IBS, CBS e Imposto Seletivo — lembrando que alíquotas de referência são hipóteses de simulação durante a transição, não valores definitivos para cada setor. Como regras tributárias mudam, confira sempre a data e as fontes oficiais citadas antes de aplicar um guia à sua situação.</p>
+
+      <h2>Como aproveitar cada guia sem cair em armadilhas</h2>
+      <ul>
+        <li><strong>Leia o exemplo numérico com calculadora na mão.</strong> Reproduza a conta do artigo e depois troque os valores pelos seus; se o resultado não fizer sentido, você provavelmente entendeu uma premissa errada — melhor descobrir aqui que no contrato.</li>
+        <li><strong>Separe regra geral de caso particular.</strong> Tabelas de imposto, limites de MEI e condições de linhas de crédito têm exceções por renda, setor e região. O guia mostra a regra; o seu enquadramento pode ser outro.</li>
+        <li><strong>Desconfie de conclusão sem custo total.</strong> Se um texto — aqui ou fora daqui — recomenda um produto só pela parcela, pela taxa bruta ou pelo rendimento passado, falta a parte mais importante da conta.</li>
+        <li><strong>Anote as premissas da sua simulação.</strong> Taxa, prazo, entrada e impostos usados hoje podem não valer daqui a seis meses. Guardar as premissas permite refazer a conta e entender o que mudou.</li>
+        <li><strong>Volte quando a vida mudar.</strong> Salário novo, filho, troca de emprego ou queda da Selic alteram qual trilha importa. O hub foi feito para ser revisitado, não lido uma única vez.</li>
+      </ul>
+      <p>Um exemplo de uso combinado: quem recebe um aumento pode simular o novo líquido na <a href="salario-liquido.html">calculadora de salário líquido</a>, decidir quanto do aumento vira aporte, projetar o efeito na de <a href="juros-compostos.html">juros compostos</a> e só então escolher entre poupança, Tesouro e CDB com os guias da trilha de investimentos. Em quinze minutos, a decisão sai do achismo e vira um plano com números que você consegue defender — e revisar depois.</p>
+
+      <p>Por fim, trate esta página como mapa, não como lista de tarefas. Você não precisa dominar financiamento, renda fixa e tributos ao mesmo tempo; precisa resolver bem a decisão que está na sua frente e saber onde voltar quando a próxima aparecer. Um guia lido com atenção, uma simulação refeita com os seus números e uma premissa anotada valem mais que dez artigos passados na diagonal. Quando a situação mudar — e ela muda —, o caminho de volta é curto: objetivo, guia, calculadora, revisão.</p>
+
+      <h2>Perguntas frequentes sobre os guias</h2>
+      <h3>Os artigos substituem orientação de contador, advogado ou assessor?</h3>
+      <p>Não. São materiais educativos com exemplos e simulações. Decisões fiscais, contratuais ou de investimento com impacto relevante pedem validação profissional e conferência nas fontes oficiais, como Receita Federal, Banco Central e INSS.</p>
+      <h3>Por que alguns guias citam tabelas de um ano específico?</h3>
+      <p>Porque faixas de INSS e IRRF, limites do MEI e regras de programas são atualizados periodicamente. Quando um guia usa tabela datada, ele está sendo transparente sobre a premissa; antes de usar o número, confirme se a tabela continua vigente.</p>
+      <h3>Não achei meu tema. O que faço?</h3>
+      <p>Comece pela calculadora mais próxima do seu objetivo na página inicial e pela trilha correspondente acima — a maioria das dúvidas é combinação de temas já cobertos, como entrada, taxa e prazo. Novos guias são adicionados a esta página conforme os temas mais procurados.</p>
+    </section>
     </main>
 
     <footer class="sitefoot">

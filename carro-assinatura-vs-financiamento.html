@@ -450,7 +450,55 @@ footer.sitefoot .footer-bottom {
       <p>A assinatura de veículo torna-se altamente atrativa quando o motorista não deseja imobilizar capital em uma entrada, quer evitar a burocracia de revenda de seminovos, possui alto custo de oportunidade para aplicar o dinheiro no mercado financeiro ou necessita deduzir despesas no Imposto de Renda (no caso de pessoas jurídicas sob o regime de Lucro Real).</p>
 
       <p class="muted">Os valores de seguros e manutenção fornecidos no simulador são estimativas médias de mercado. Cotações reais dependem do perfil de risco e endereço do condutor.</p>
-    </article>
+          <h2>Como preencher a comparação com dados comparáveis</h2>
+      <p>A comparação só é justa se os dois lados descreverem o mesmo carro, pelo mesmo período e com o mesmo padrão de uso. Comece pelo <strong>valor do veículo zero km</strong> na versão que você realmente compraria ou assinaria, já com os opcionais que fazem parte da proposta. Em <strong>prazo do contrato</strong>, use exatamente a duração da oferta de assinatura que você tem em mãos, em meses, e simule o financiamento nesse mesmo prazo, ainda que na prática você pudesse financiar por mais tempo. Comparar 36 meses de assinatura com 60 meses de financiamento mistura horizontes diferentes e esconde juros e depreciação dos anos extras.</p>
+      <p>Na <strong>mensalidade da assinatura</strong>, informe o valor final da proposta, e observe o que ela inclui: franquia de quilometragem, valor da franquia do seguro em caso de sinistro, cobertura para terceiros, carro reserva e regras de devolução. Duas mensalidades parecidas podem esconder condições bem diferentes. No lado do financiamento, informe a <strong>entrada</strong> que você de fato daria, a <strong>taxa de juros mensal</strong> de uma proposta real (não a taxa anunciada genericamente), a alíquota de <strong>IPVA</strong> do seu estado, o <strong>seguro anual</strong> como percentual do valor do bem a partir de uma cotação com o seu perfil, a <strong>manutenção anual</strong> estimada pelas revisões do manual e a <strong>depreciação total</strong> esperada no período, que pode ser estimada comparando o preço do modelo zero km com o de seminovos equivalentes da idade que o carro terá ao fim do contrato.</p>
+
+      <h2>Exemplo numérico: carro de R$ 120.000 por 36 meses</h2>
+      <p>Suponha um veículo de R$ 120.000, contrato de 36 meses, assinatura de R$ 3.200 por mês e, no financiamento, entrada de 20% (R$ 24.000), taxa de 1,49% ao mês sobre os R$ 96.000 financiados, IPVA de 4% ao ano, seguro de 5% ao ano sobre o valor do bem, manutenção de R$ 4.000 por ano e depreciação total de 30% no período. Os valores abaixo seguem exatamente a lógica desta calculadora, com arredondamentos.</p>
+      <div class="table-wrap">
+        <table class="mini">
+          <thead>
+            <tr><th>Item em 36 meses</th><th>Assinatura</th><th>Financiamento</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mensalidade ou parcela</td><td>R$ 3.200,00/mês</td><td>R$ 3.464,85/mês</td></tr>
+            <tr><td>Entrada</td><td>R$ 0</td><td>R$ 24.000</td></tr>
+            <tr><td>Total de mensalidades/parcelas</td><td>R$ 115.200</td><td>R$ 124.735</td></tr>
+            <tr><td>IPVA acumulado</td><td>incluído</td><td>R$ 14.400</td></tr>
+            <tr><td>Seguro + manutenção acumulados</td><td>incluídos</td><td>R$ 30.000</td></tr>
+            <tr><td>Valor de revenda ao fim</td><td>—</td><td>− R$ 84.000</td></tr>
+            <tr><td><strong>Custo líquido no período</strong></td><td><strong>R$ 115.200</strong></td><td><strong>R$ 109.135</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Nesse cenário, o financiamento custa cerca de R$ 6.065 a menos que a assinatura ao longo dos três anos, o equivalente a um custo médio de aproximadamente R$ 3.032 por mês contra os R$ 3.200 da mensalidade. Esse valor médio funciona como ponto de equilíbrio: se a mesma assinatura fosse oferecida abaixo de cerca de R$ 3.032 mensais, mantidas todas as outras premissas, ela passaria a ser a opção de menor custo líquido. Repare também no fluxo de caixa, que a tabela de totais não mostra: quem financia desembolsa R$ 24.000 de entrada logo no início e ainda arca com IPVA e seguro em datas concentradas, enquanto quem assina distribui tudo em mensalidades iguais. Custo total menor não significa necessariamente mês mais leve.</p>
+
+      <h2>Como interpretar o resultado</h2>
+      <p>O <strong>total da assinatura</strong> é simplesmente a mensalidade multiplicada pelos meses. Já o <strong>custo líquido do financiamento</strong> soma entrada, parcelas, IPVA, seguro e manutenção, e subtrai o valor estimado de revenda do carro ao fim do período. Essa subtração é o coração da comparação: quem financia termina o período com um bem vendável, e ignorar esse valor faria o financiamento parecer artificialmente caro. A <strong>depreciação</strong> exibida no resultado é a diferença entre o preço de compra e o valor residual; ela já está refletida na subtração da revenda, portanto não deve ser somada de novo como se fosse um gasto adicional em dinheiro.</p>
+      <p>Leia também a diferença em termos mensais, dividindo o custo líquido pelos meses do contrato. Isso transforma um total de três anos em um valor comparável à mensalidade da assinatura e ajuda a perceber se a vantagem de um lado é folgada ou está dentro da margem de erro das estimativas de seguro, manutenção e revenda. Diferenças pequenas diante de premissas incertas devem ser tratadas como empate técnico, e a decisão passa a depender de fatores como previsibilidade, burocracia e vontade de trocar de carro com frequência.</p>
+
+      <h2>Erros comuns nessa comparação</h2>
+      <p><strong>Comparar mensalidade com parcela.</strong> É o erro clássico: a parcela do financiamento não inclui IPVA, seguro nem manutenção, e ainda deixa um carro quitado ao final. A mensalidade da assinatura embute esses itens e não deixa bem algum. Só o custo líquido dos dois lados, no mesmo prazo, é comparável.</p>
+      <p><strong>Contar a depreciação duas vezes.</strong> Somar a depreciação como custo e ainda subtrair o valor de revenda penaliza o financiamento em dobro. Ou se trabalha com desembolsos menos revenda, como faz esta calculadora, ou com depreciação mais custos de uso; misturar os dois métodos distorce o resultado.</p>
+      <p><strong>Ignorar franquia, quilometragem e devolução.</strong> Contratos de assinatura costumam ter limite de quilômetros, cobrança por quilômetro excedente, franquia de seguro e critérios de avaliação do carro na entrega, com possíveis cobranças por avarias e desgaste além do normal. Quem roda muito ou usa o carro em estradas ruins precisa ler essas cláusulas antes de comparar só a mensalidade.</p>
+      <p><strong>Esquecer o custo de oportunidade da entrada.</strong> Os R$ 24.000 de entrada do exemplo poderiam estar investidos durante os 36 meses. Esta calculadora não remunera esse valor, o que favorece levemente o financiamento na comparação. Quem tem o dinheiro aplicado deve considerar o rendimento líquido que deixaria de ganhar.</p>
+      <p><strong>Usar seguro e IPVA genéricos.</strong> Seguro varia muito com idade, região, histórico e uso do veículo; IPVA varia por estado e por combustível. Cotações reais do seu perfil mudam o resultado mais do que pequenas diferenças de taxa de juros.</p>
+
+      <h2>Limitações e premissas do comparador</h2>
+      <p>O cálculo pressupõe mensalidade de assinatura fixa durante todo o contrato, sem reajustes, e IPVA e seguro calculados todos os anos sobre o valor inicial do carro, embora na prática a base de cálculo tenda a cair com a desvalorização do bem. Não entram combustível, pedágio, estacionamento e multas, porque em geral incidem de forma parecida nos dois modelos; se o seu uso mudar entre um modelo e outro, esses itens precisam entrar na conta separadamente. Também não há correção pela inflação, custo de oportunidade da entrada, impostos sobre a revenda, nem eventuais efeitos tributários para empresas, que dependem do regime de cada negócio. O valor residual é uma estimativa: o preço real de venda dependerá do estado do carro, da quilometragem e do mercado na época. Para continuar a análise, leia o <a href="artigo-carro-assinatura-vs-financiamento.html">artigo sobre assinatura versus financiamento</a>, veja o <a href="artigo-financiamento-veiculo.html">guia de financiamento de veículo</a> e, se já tiver um contrato em andamento, teste aportes no <a href="amortizacao-extra.html">simulador de amortização extra</a>.</p>
+
+      <h2>Perguntas frequentes</h2>
+      <h3>Assinatura compensa para quem troca de carro a cada dois ou três anos?</h3>
+      <p>É o perfil em que ela costuma ficar mais competitiva, porque a depreciação dos primeiros anos e os custos de compra e venda se repetem a cada troca de quem compra. Ainda assim, a resposta depende dos números: rode a simulação com o prazo exato da oferta e com uma depreciação realista para esse período curto.</p>
+      <h3>O que acontece se eu rodar mais que a franquia de quilômetros?</h3>
+      <p>Normalmente há cobrança por quilômetro excedente prevista em contrato, o que pode encarecer bastante o custo final. Antes de assinar, estime sua quilometragem mensal real, incluindo viagens, e compare com a franquia da proposta; se estiver perto do limite, peça cotação da franquia maior e simule com essa mensalidade.</p>
+      <h3>Posso comprar o carro ao fim da assinatura?</h3>
+      <p>Depende do contrato: algumas empresas oferecem opção de compra pelo valor de mercado ou por valor previamente definido, outras exigem a devolução. Essa condição muda a natureza da comparação, porque passaria a existir um bem ao final também no lado da assinatura. Verifique a cláusula antes de decidir.</p>
+      <h3>Por que o financiamento pode sair mais barato mesmo pagando juros?</h3>
+      <p>Porque a mensalidade da assinatura precisa cobrir, além da depreciação e dos custos de uso, a margem e os riscos da empresa locadora. Se a taxa de juros do financiamento for moderada e o carro mantiver bom valor de revenda, o custo líquido de comprar pode ficar abaixo da soma das mensalidades, como no exemplo desta página.</p>
+      <p class="muted">Conteúdo educativo, sem recomendação financeira pessoal. Confira mensalidade, franquias, taxas e condições nas propostas reais de assinatura e de financiamento antes de contratar.</p>
+  </article>
   </main>
 
   <footer class="sitefoot">

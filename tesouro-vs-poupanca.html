@@ -279,6 +279,16 @@ article p { margin: 0 0 14px; color: var(--ink); }
   line-height: 1.6;
 }
 
+
+article h3 { font-size: 1.05rem; margin-top: 24px; margin-bottom: 8px; }
+article ul, article ol { margin: 0 0 16px; padding-left: 22px; }
+article li { margin-bottom: 8px; }
+.table-wrap { overflow-x: auto; margin: 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th { text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--ink-soft); padding: 8px 10px; border-bottom: 1.5px solid var(--ink); text-transform: uppercase; letter-spacing: 0.05em; }
+th:first-child, td:first-child { text-align: left; }
+td { text-align: right; padding: 8px 10px; font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--paper-line); }
+
 .muted { color: var(--ink-soft); font-size: 0.9rem; }
 
 /* Rodapé */
@@ -382,6 +392,62 @@ footer.sitefoot .footer-bottom {
     <h2>Quando a poupança pode competir</h2>
     <p>Em cenários de Selic muito baixa (abaixo de 8,5% ao ano), a diferença entre os dois investimentos diminui, porque a fórmula da poupança passa a acompanhar parte da Selic, e o Tesouro Selic rende proporcionalmente menos em termos absolutos.</p>
     <p class="muted">Simulação educativa com taxa constante durante todo o período. CDBs de bancos diferentes pagam percentuais diferentes do CDI — confirme a taxa exata antes de investir.</p>
+    <h2>Exemplo com números: R$ 10.000,00 por 12 meses</h2>
+    <p>Considere um aporte único de R$ 10.000,00, sem depósitos mensais, por 12 meses, com Selic hipotética de 11% ao ano durante todo o período. Como a Selic está acima de 8,5% ao ano, a poupança rende 0,5% ao mês (sem TR, como nesta calculadora), o que equivale a cerca de 6,17% ao ano. O Tesouro Selic ou um CDB a 100% da taxa informada rende os 11% brutos no ano, mas paga Imposto de Renda de 20% sobre o rendimento, pois o prazo fica na faixa de 181 a 360 dias.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item (12 meses)</th><th>Poupança</th><th>Tesouro Selic / CDB</th></tr></thead>
+        <tbody>
+          <tr><td>Valor aplicado</td><td>R$ 10.000,00</td><td>R$ 10.000,00</td></tr>
+          <tr><td>Rendimento bruto</td><td>R$ 616,78</td><td>R$ 1.100,00</td></tr>
+          <tr><td>Imposto de Renda</td><td>R$ 0,00 (isento)</td><td>R$ 220,00 (20%)</td></tr>
+          <tr><td><strong>Valor final líquido</strong></td><td><strong>R$ 10.616,78</strong></td><td><strong>R$ 10.880,00</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Mesmo pagando imposto, o Tesouro Selic/CDB termina R$ 263,22 à frente. O motivo é aritmético: a poupança rende 6,17% líquidos no ano, enquanto o investimento tributado rende 11% brutos e, depois dos 20% de IR sobre o ganho, entrega 8,8% líquidos. Compare sempre rendimento líquido com rendimento líquido — nunca a taxa bruta de um com a líquida do outro.</p>
+    <p>Agora veja o cenário que já vem preenchido na calculadora: R$ 5.000,00 iniciais mais R$ 500,00 por mês durante 24 meses, Selic de 11% ao ano. O total investido é R$ 17.000,00. A poupança chega a R$ 18.415,36, com rendimento de R$ 1.415,36. O Tesouro Selic/CDB acumula R$ 19.562,80 brutos; descontado o IR de 17,5% sobre o rendimento de R$ 2.562,80 (R$ 448,49), o valor final líquido é R$ 19.114,31 — diferença de R$ 698,95 a favor do investimento tributado. Aportes mensais ampliam a diferença em reais porque cada depósito novo também rende à taxa maior.</p>
+
+    <h2>Como o prazo muda o resultado</h2>
+    <p>O prazo atua por dois canais. O primeiro é a tabela regressiva do IR: sair da faixa de 22,5% (até 180 dias) para 15% (acima de 720 dias) aumenta o rendimento líquido sem mudar a taxa bruta. O segundo é o tempo de capitalização: quanto mais meses, maior a distância acumulada entre uma taxa mensal de 0,5% e outra de aproximadamente 0,87% (equivalente a 11% ao ano). No exemplo dos R$ 10.000,00, em 6 meses a vantagem líquida do Tesouro Selic/CDB seria de cerca de R$ 111,36; em 25 meses, já com IR de 15%, ela subiria para aproximadamente R$ 736,37, com valor final de R$ 12.064,33 contra R$ 11.327,96 da poupança.</p>
+    <p>Isso não significa “travar” o dinheiro sem pensar. Tesouro Selic tem liquidez diária em dias úteis, mas o preço de venda antecipada pode variar levemente com as condições de mercado. CDBs podem ter liquidez diária ou vencimento fixo, conforme o banco — um CDB com resgate só no vencimento não serve para reserva de emergência, por melhor que seja a taxa. Antes de comparar rentabilidade, confirme prazo, liquidez e garantia: CDBs contam com cobertura do FGC dentro dos limites vigentes por instituição e CPF, enquanto títulos do Tesouro são garantidos pelo governo federal.</p>
+
+    <h2>E se a Selic cair? O cenário de juros baixos</h2>
+    <p>Com Selic hipotética de 6% ao ano, a regra da poupança muda: ela passa a render 70% da Selic, cerca de 0,34% ao mês nesta simulação. Os mesmos R$ 10.000,00 por 12 meses renderiam R$ 416,62 na poupança, terminando em R$ 10.416,62. O Tesouro Selic/CDB renderia R$ 600,00 brutos, pagaria R$ 120,00 de IR e terminaria em R$ 10.480,00. A vantagem cai para R$ 63,38 — continua existindo neste exemplo, mas fica pequena o bastante para que fatores práticos pesem: um CDB que pague apenas 80% ou 90% do CDI, taxas de custódia ou a conveniência de já ter conta no banco podem virar o jogo.</p>
+    <p>É por isso que a calculadora pede a taxa: ela não prevê a Selic futura, apenas mostra o que aconteceria se a taxa informada valesse durante todo o prazo. Faça o teste com pelo menos dois cenários — um com a Selic atual e outro alguns pontos abaixo — e veja se a decisão continua fazendo sentido. Se a diferença ficar marginal nos dois, liquidez, garantia e simplicidade podem decidir melhor que alguns reais de rentabilidade.</p>
+
+    <h2>Como usar o resultado na prática</h2>
+    <ol>
+      <li><strong>Defina o objetivo e o prazo.</strong> Reserva de emergência pede liquidez imediata; dinheiro de uma meta em dois anos tolera vencimento mais longo e IR menor.</li>
+      <li><strong>Informe aportes realistas.</strong> Use o valor inicial que você realmente tem e o aporte mensal que cabe no orçamento, não o idealizado. A comparação continua válida mesmo com valores menores.</li>
+      <li><strong>Ajuste a taxa ao produto real.</strong> Para CDB, multiplique o percentual do CDI oferecido pela taxa do CDI: um CDB de 90% do CDI com CDI de 11% rende cerca de 9,9% brutos ao ano, e é esse número que deve entrar no campo da taxa.</li>
+      <li><strong>Leia a diferença em reais e em percentual.</strong> R$ 263,22 em um ano sobre R$ 10.000,00 representam 2,63% do aplicado — compare essa ordem de grandeza com taxas, spreads e esforço de trocar de instituição.</li>
+      <li><strong>Reavalie quando a Selic mudar de patamar.</strong> Se ela cruzar os 8,5% ao ano, a fórmula da poupança muda e a comparação merece ser refeita.</li>
+    </ol>
+
+    <h2>Erros comuns nessa comparação</h2>
+    <ul>
+      <li><strong>Comparar taxa bruta com taxa líquida.</strong> “11% contra 6,17%” exagera a diferença; o correto é 8,8% líquidos contra 6,17% no exemplo de 12 meses.</li>
+      <li><strong>Esquecer o aniversário da poupança.</strong> A poupança credita rendimento na data de aniversário mensal do depósito; sacar antes pode significar perder o rendimento do mês em curso. Tesouro Selic e CDB de liquidez diária rendem dia a dia.</li>
+      <li><strong>Assumir que todo CDB paga 100% do CDI.</strong> Bancos grandes costumam pagar menos; bancos menores, mais. O percentual do CDI é tão importante quanto a Selic na conta.</li>
+      <li><strong>Ignorar IOF em resgates muito curtos.</strong> Aplicações tributadas resgatadas em menos de 30 dias pagam IOF regressivo sobre o rendimento, além do IR. Esta calculadora não inclui IOF, então prazos de poucos dias ficam otimistas.</li>
+      <li><strong>Tratar a taxa como garantida.</strong> Selic e CDI variam ao longo do tempo; a simulação congela a taxa informada. Rentabilidade passada ou simulada não é promessa de rentabilidade futura.</li>
+      <li><strong>Esquecer a inflação.</strong> Ganhar da poupança não basta se ambos perderem para a inflação. Para metas longas, compare também o ganho real, descontando a inflação esperada.</li>
+    </ul>
+
+    <h2>Limitações desta calculadora</h2>
+    <p>Esta é uma simulação simplificada e educativa. Ela considera TR igual a zero, taxa constante durante todo o período, aportes mensais rendendo desde o início de cada mês e uma única alíquota de IR aplicada sobre todo o rendimento conforme o prazo total — na prática, cada aporte tem seu próprio prazo de tributação, o que pode mudar alguns reais no resultado. Não estão incluídos IOF de resgates em menos de 30 dias, taxa de custódia da B3 sobre títulos do Tesouro Direto, spreads de venda antecipada, nem diferenças entre Selic e CDI. Confirme taxas, liquidez e garantias no banco ou na corretora antes de investir, e consulte as regras oficiais da poupança e da tabela regressiva em fontes como o Banco Central e a Receita Federal.</p>
+    <p>Para aprofundar, leia o artigo <a href="artigo-tesouro-vs-poupanca.html">Tesouro Direto vs poupança: rentabilidade, taxas e imposto</a>, compare títulos isentos na <a href="lci-lca-vs-cdb.html">calculadora de LCI/LCA vs CDB</a> e projete aportes de longo prazo na <a href="juros-compostos.html">calculadora de juros compostos</a>. Outros guias estão na página de <a href="artigos.html">artigos e guias financeiros</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>A poupança é isenta de Imposto de Renda para qualquer valor?</h3>
+    <p>Para pessoa física, sim: o rendimento da poupança é isento de IR, independentemente do valor aplicado. A isenção não significa rendimento maior — significa apenas que não há desconto sobre um rendimento que, em cenários de Selic alta, costuma ser bem menor que o de títulos atrelados à Selic ou ao CDI.</p>
+    <h3>Tesouro Selic e CDB a 100% do CDI rendem exatamente igual?</h3>
+    <p>Quase, mas não exatamente. O Tesouro Selic acompanha a taxa Selic, com pequena variação de preço de mercado e taxa de custódia da B3; o CDB acompanha o percentual do CDI contratado, e o CDI fica ligeiramente abaixo da Selic. Nesta calculadora os dois são tratados pela mesma taxa informada para simplificar a comparação com a poupança.</p>
+    <h3>Vale a pena sair da poupança por uma diferença pequena?</h3>
+    <p>Depende do valor e do objetivo. Sobre R$ 1.000,00, a diferença anual do exemplo seria de cerca de R$ 26,00; sobre R$ 100.000,00, seria de cerca de R$ 2.632,00. Considere também liquidez, garantia do FGC ou do Tesouro, e o trabalho de abrir conta em outra instituição.</p>
+    <h3>O que acontece se eu resgatar antes do prazo simulado?</h3>
+    <p>Na poupança, você pode perder o rendimento do mês se sacar antes do aniversário do depósito. No Tesouro Selic e em CDB de liquidez diária, o rendimento é proporcional aos dias aplicados, com IR pela faixa do prazo efetivo — e IOF se o resgate ocorrer em menos de 30 dias. Refaça a simulação com o prazo real para comparar.</p>
   </article>
 
   <footer class="sitefoot">
