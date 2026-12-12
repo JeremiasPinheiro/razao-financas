@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="style.css">
 <style>
 /* Estilos Oficiais do Sistema Razão */
 :root {
@@ -99,35 +100,7 @@ a:hover { text-decoration: underline; }
   color: var(--ink-soft);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-nav.sitenav {
-  display: flex;
-  gap: 10px 18px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-nav.sitenav a {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.82rem;
-  text-decoration: none;
-  color: var(--ink-soft);
-  padding: 4px 0;
-  border-bottom: 2px solid transparent;
-  transition: all 0.15s ease;
-}
-
-nav.sitenav a:hover { color: var(--ink); }
-
-nav.sitenav a.active, nav.sitenav a.current {
-  color: var(--alert) !important;
-  font-weight: 600 !important;
-  border-bottom: 2px solid var(--alert) !important;
-  background: transparent !important;
-}
-
-/* Page Hero */
+}/* Page Hero */
 .page-hero { padding: 36px 0 20px; }
 
 .eyebrow {
@@ -325,7 +298,7 @@ footer.sitefoot .footer-bottom {
         <a href="juros-compostos.html">Juros compostos</a>
         <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
         <a href="financiamento-trator.html">Financiamento Trator</a>
-        <a href="cet-credito-rural.html" class="active">CET Crédito Rural</a>
+        <a href="cet-credito-rural.html" class="active" aria-current="page">CET Crédito Rural</a>
         <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
         <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
         <a href="amortizacao-extra.html">Amortização Extra</a>
@@ -337,6 +310,7 @@ footer.sitefoot .footer-bottom {
         <a href="conversor-moedas.html">Conversor de Moedas</a>
         <a href="cripto-imposto.html">Cripto Imposto</a>
         <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html">Reforma Tributária</a>
         <a href="artigos.html">Artigos</a>
       </nav>
     </div>
