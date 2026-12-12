@@ -7,6 +7,7 @@
   --brass: #A8792E;
   --brass-dark: #8A5F1F;
   --alert: #A6503A;
+  --nav-active: #A6503A;
   --good: #3E6B4F;
   --shadow: 0 1px 0 rgba(30, 42, 24, 0.06);
 }
@@ -107,23 +108,29 @@ nav.sitenav a {
   transition: all 0.15s ease;
 }
 
+nav.sitenav a:visited {
+  color: var(--ink-soft);
+}
+
 nav.sitenav a:hover {
   color: var(--ink);
 }
 
-nav.sitenav a.current {
-  color: var(--ink);
-  border-color: var(--paper-line);
-  background: var(--card);
+nav.sitenav a:focus-visible {
+  outline: 2px solid var(--nav-active);
+  outline-offset: 2px;
 }
 
-/* Efeito do link ativo do menu principal (Vermelho com traço) */
-nav.sitenav a.active {
-  color: var(--alert) !important;
+/* Item ativo do menu: um único vermelho para todo o site */
+nav.sitenav a.active,
+nav.sitenav a.active:visited {
+  color: var(--nav-active) !important;
   font-weight: 600 !important;
-  border-bottom: 2px solid var(--alert) !important;
+  border: 1.5px solid transparent !important;
+  border-bottom: 2px solid var(--nav-active) !important;
   border-radius: 4px 4px 0 0 !important;
   background: transparent !important;
+  padding: 8px 12px !important;
 }
 
 /* ---------- Hero & Artigos ---------- */
