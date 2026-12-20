@@ -3,7 +3,7 @@
   <!-- Página Inicial -->
   <url>
     <loc>https://razaofinancas.com.br/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>1.00</priority>
   </url>
 
@@ -171,6 +171,12 @@
   <url>
     <loc>https://razaofinancas.com.br/reforma-tributaria.html</loc>
     <lastmod>2026-12-12</lastmod>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://razaofinancas.com.br/rescisao-trabalhista.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.80</priority>
   </url>
 

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+<title>Calculadora de Rescisão Trabalhista CLT 2026 — Razão</title>
+<link rel="canonical" href="https://razaofinancas.com.br/rescisao-trabalhista.html">
+<meta name="description" content="Calcule a rescisão trabalhista CLT: saldo de salário, aviso prévio, 13º proporcional, férias + 1/3 e multa do FGTS, com INSS e IRRF separados por verba.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Código do Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="top">
+      <a href="/" class="brand">
+      <span class="mark">R</span>
+      <span class="tag">Razão · ferramentas financeiras</span>
+    </a>
+    <nav class="sitenav">
+        <a href="/">Início</a>
+        <a href="juros-compostos.html">Juros compostos</a>
+        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+        <a href="financiamento-trator.html">Financiamento Trator</a>
+        <a href="cet-credito-rural.html">CET Crédito Rural</a>
+        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+        <a href="amortizacao-extra.html">Amortização Extra</a>
+        <a href="emprestimo-pessoal.html">Empréstimo</a>
+        <a href="independencia-financeira.html">Independência Financeira</a>
+        <a href="preco-medio.html">Preço Médio</a>
+        <a href="salario-liquido.html">Salário Líquido</a>
+        <a href="rescisao-trabalhista.html" class="active" aria-current="page">Rescisão Trabalhista</a>
+        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+        <a href="conversor-moedas.html">Conversor de Moedas</a>
+        <a href="cripto-imposto.html">Cripto Imposto</a>
+        <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <a href="artigos.html">Artigos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Calculadora</div>
+    <h1>Rescisão trabalhista CLT</h1>
+    <p class="lede">Estime quanto você recebe ao sair do emprego: saldo de salário, aviso prévio, 13º proporcional, férias com o terço constitucional e multa do FGTS, com os descontos de INSS e IRRF mostrados separadamente em cada verba.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Dados do contrato</h2>
+      <p class="sub">Preencha com os dados do seu contrato. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
+
+      <label for="rt-salario">Salário bruto mensal (R$)</label>
+      <input type="number" id="rt-salario" value="3000" min="0" step="50">
+
+      <label for="rt-tipo">Tipo de desligamento</label>
+      <select id="rt-tipo">
+        <option value="sem-justa-causa" selected>Demissão sem justa causa</option>
+        <option value="pedido">Pedido de demissão</option>
+        <option value="justa-causa">Demissão por justa causa</option>
+        <option value="acordo">Acordo entre as partes (art. 484-A da CLT)</option>
+      </select>
+
+      <label for="rt-anos">Anos completos de serviço na empresa</label>
+      <input type="number" id="rt-anos" value="5" min="0" step="1">
+
+      <label for="rt-dias">Dias trabalhados no mês da rescisão</label>
+      <input type="number" id="rt-dias" value="15" min="0" max="30" step="1">
+
+      <label for="rt-aviso">Aviso prévio</label>
+      <select id="rt-aviso">
+        <option value="indenizado" selected>Indenizado (empresa paga sem você trabalhar)</option>
+        <option value="trabalhado">Trabalhado / cumprido</option>
+        <option value="nao-cumprido">Não cumprido no pedido de demissão (desconto)</option>
+        <option value="dispensado">Dispensado pela empresa, sem desconto</option>
+      </select>
+
+      <label for="rt-meses13">Meses de 13º no ano (avos, de 0 a 12)</label>
+      <input type="number" id="rt-meses13" value="6" min="0" max="12" step="1">
+
+      <label for="rt-meses-ferias">Meses de férias proporcionais (avos, de 0 a 12)</label>
+      <input type="number" id="rt-meses-ferias" value="6" min="0" max="12" step="1">
+
+      <label for="rt-ferias-vencidas">Períodos de férias vencidas não gozadas</label>
+      <input type="number" id="rt-ferias-vencidas" value="0" min="0" step="1">
+
+      <label for="rt-fgts">Saldo do FGTS para fins rescisórios (R$)</label>
+      <input type="number" id="rt-fgts" value="10000" min="0" step="100">
+
+      <label for="rt-dependentes">Número de dependentes (para o IRRF)</label>
+      <input type="number" id="rt-dependentes" value="0" min="0" step="1">
+
+      <label for="rt-projecao">Projeção do aviso indenizado</label>
+      <select id="rt-projecao">
+        <option value="nao" selected>Não somar (avos já incluem a projeção)</option>
+        <option value="sim">Somar +1/12 de 13º e de férias pela projeção</option>
+      </select>
+
+      <button type="button" class="primary" id="rt-calc">Calcular rescisão</button>
+    </div>
+
+    <div class="ledger">
+      <h2>Resultado estimado</h2>
+      <div class="ledger-row"><span class="label">Saldo de salário</span><span class="fill"></span><span class="val" id="rt-r-saldo">—</span></div>
+      <div class="ledger-row"><span class="label">Aviso prévio indenizado</span><span class="fill"></span><span class="val" id="rt-r-aviso">—</span></div>
+      <div class="ledger-row"><span class="label">13º proporcional</span><span class="fill"></span><span class="val" id="rt-r-decimo">—</span></div>
+      <div class="ledger-row"><span class="label">Férias proporcionais + 1/3</span><span class="fill"></span><span class="val" id="rt-r-ferias">—</span></div>
+      <div class="ledger-row"><span class="label">Férias vencidas + 1/3</span><span class="fill"></span><span class="val" id="rt-r-vencidas">—</span></div>
+      <div class="ledger-row cost"><span class="label">INSS sobre saldo de salário</span><span class="fill"></span><span class="val" id="rt-r-inss-saldo">—</span></div>
+      <div class="ledger-row cost"><span class="label">IRRF sobre saldo de salário</span><span class="fill"></span><span class="val" id="rt-r-irrf-saldo">—</span></div>
+      <div class="ledger-row cost"><span class="label">INSS sobre o 13º</span><span class="fill"></span><span class="val" id="rt-r-inss-decimo">—</span></div>
+      <div class="ledger-row cost"><span class="label">IRRF sobre o 13º</span><span class="fill"></span><span class="val" id="rt-r-irrf-decimo">—</span></div>
+      <div class="ledger-row cost"><span class="label">Desconto de aviso não cumprido</span><span class="fill"></span><span class="val" id="rt-r-desconto-aviso">—</span></div>
+      <div class="ledger-row total"><span class="label">Total líquido da rescisão</span><span class="fill"></span><span class="val" id="rt-r-total">—</span></div>
+      <div class="ledger-row"><span class="label">Multa do FGTS</span><span class="fill"></span><span class="val" id="rt-r-multa">—</span></div>
+      <div class="ledger-row"><span class="label">FGTS liberado para saque</span><span class="fill"></span><span class="val" id="rt-r-saque">—</span></div>
+      <div class="ledger-row total"><span class="label">Rescisão + FGTS liberado</span><span class="fill"></span><span class="val" id="rt-r-geral">—</span></div>
+      <p class="muted" id="rt-r-nota"></p>
+    </div>
+  </div>
+
+  <article class="copy">
+    <h2>O que entra no cálculo da rescisão trabalhista</h2>
+    <p>Quando um contrato de trabalho CLT termina, a empresa precisa pagar as chamadas verbas rescisórias: os valores que o trabalhador já adquiriu e ainda não recebeu, mais as indenizações previstas em lei conforme o motivo da saída. As verbas mais comuns são o saldo de salário dos dias trabalhados no mês do desligamento, o aviso prévio indenizado quando ele não é trabalhado, o décimo terceiro salário proporcional aos meses trabalhados no ano, as férias proporcionais acrescidas do terço constitucional, as férias vencidas que não foram gozadas e, nos casos previstos, a multa sobre o saldo do FGTS. Nem toda verba aparece em todo desligamento: quem pede demissão, por exemplo, não recebe multa do FGTS nem pode sacar o fundo de imediato, e quem é demitido por justa causa perde o 13º proporcional e as férias proporcionais.</p>
+    <p>É justamente essa diferença entre os tipos de desligamento que torna a conta confusa para quem recebe o Termo de Rescisão do Contrato de Trabalho, o TRCT. Esta calculadora separa os quatro cenários mais frequentes — demissão sem justa causa, pedido de demissão, demissão por justa causa e acordo entre as partes previsto no artigo 484-A da CLT — e mostra cada verba em uma linha própria, com os descontos de INSS e Imposto de Renda Retido na Fonte (IRRF) também separados por verba, em vez de escondidos dentro de um total único. Assim você consegue comparar a estimativa com o documento oficial linha a linha e identificar onde está uma eventual diferença.</p>
+    <p class="muted">Por Equipe Razão Finanças · Atualizado em 20 de dezembro de 2026 · Simulação educativa: não substitui o TRCT oficial nem a orientação de um contador ou advogado trabalhista.</p>
+
+    <h2>Como usar a calculadora, campo a campo</h2>
+    <p><strong>Salário bruto mensal.</strong> Informe o salário registrado em carteira, antes de qualquer desconto. Se você recebe adicionais fixos todo mês, como adicional de insalubridade, periculosidade ou adicional noturno habitual, some esses valores ao salário, porque eles integram a remuneração que serve de base para aviso prévio, 13º e férias. Horas extras habituais também entram pela média, mas esta calculadora usa um único valor mensal; nesse caso, informe a média mensal da remuneração dos últimos meses.</p>
+    <p><strong>Tipo de desligamento.</strong> Escolha o motivo real da saída, porque ele muda quase tudo: na demissão sem justa causa há aviso indenizado, multa de 40% do FGTS, saque integral do fundo e possibilidade de seguro-desemprego; no pedido de demissão não há multa nem saque imediato; na justa causa restam basicamente o saldo de salário e as férias vencidas; no acordo do artigo 484-A, o aviso indenizado é pago pela metade, a multa cai para 20%, o saque do FGTS é limitado a 80% do saldo e não há seguro-desemprego.</p>
+    <p><strong>Anos completos de serviço.</strong> Conte apenas os anos inteiros trabalhados na mesma empresa. Esse número define o tamanho do aviso prévio indenizado: são 30 dias mais 3 dias por ano completo, até o limite de 90 dias, conforme a Lei 12.506/2011. Quem tem 5 anos completos, por exemplo, tem direito a 45 dias de aviso.</p>
+    <p><strong>Dias trabalhados no mês da rescisão.</strong> É o número de dias do mês do desligamento em que o contrato esteve ativo, usado para o saldo de salário. Se o desligamento ocorreu no dia 15, informe 15.</p>
+    <p><strong>Aviso prévio.</strong> Selecione como o aviso foi tratado. Indenizado significa que a empresa dispensou o trabalho no período e paga o valor correspondente. Trabalhado ou cumprido significa que o salário do período já foi ou será pago normalmente, sem verba extra na rescisão. No pedido de demissão, se você não cumprir os 30 dias e a empresa não dispensar, ela pode descontar um salário; escolha a opção de não cumprido para ver esse desconto. Se a empresa dispensar o cumprimento sem desconto, escolha a última opção.</p>
+    <p><strong>Meses de 13º e meses de férias proporcionais.</strong> São os chamados avos: cada mês trabalhado com 15 dias ou mais conta como 1/12. Para o 13º, conte os meses trabalhados no ano do desligamento. Para as férias proporcionais, conte os meses do período aquisitivo atual, isto é, desde o último aniversário de admissão ou desde o fim do último período de férias. Informe valores de 0 a 12.</p>
+    <p><strong>Férias vencidas.</strong> Informe quantos períodos completos de férias você acumulou sem gozar. Cada período vencido é pago em dobro apenas quando o prazo legal de concessão é descumprido durante o contrato; na rescisão, esta calculadora paga cada período vencido de forma simples, acrescido do terço, que é o tratamento mais comum no TRCT. Se houver dobra devida, o valor real será maior.</p>
+    <p><strong>Saldo do FGTS.</strong> Consulte o extrato do FGTS no aplicativo oficial e informe o saldo para fins rescisórios, que inclui os depósitos de todo o contrato. É sobre esse saldo que incide a multa de 40% ou de 20%. Se você já sacou parte do fundo, por exemplo pelo saque-aniversário, a base da multa continua sendo o saldo rescisório informado no extrato, e não apenas o que restou na conta.</p>
+    <p><strong>Dependentes e projeção do aviso.</strong> O número de dependentes reduz a base de cálculo do IRRF. A projeção do aviso indenizado existe porque o período do aviso, mesmo indenizado, conta como tempo de serviço: ele pode gerar mais 1/12 de 13º e de férias quando empurra o contrato para dentro de um novo mês. Se os avos que você informou já consideram essa projeção, deixe a opção desligada; se não consideram e o aviso projetado completa um novo avo, ligue a opção para somar 1/12 em cada verba.</p>
+
+    <h2>As fórmulas matemáticas usadas</h2>
+    <p><strong>Saldo de salário = salário mensal ÷ 30 × dias trabalhados no mês.</strong> A CLT trata o mês como tendo 30 dias para esse rateio. Com salário de R$ 3.000,00 e 15 dias trabalhados, o saldo é R$ 3.000,00 ÷ 30 × 15 = R$ 1.500,00.</p>
+    <p><strong>Aviso prévio indenizado = salário mensal ÷ 30 × dias de aviso</strong>, em que dias de aviso = 30 + 3 × anos completos de serviço, limitado a 90 dias. Com 5 anos completos, são 30 + 15 = 45 dias, e o valor é R$ 3.000,00 ÷ 30 × 45 = R$ 4.500,00. No acordo entre as partes, paga-se metade desse valor. No pedido de demissão com aviso não cumprido e não dispensado, o desconto é de um salário mensal, correspondente aos 30 dias que o empregado deveria cumprir.</p>
+    <p><strong>13º proporcional = salário mensal × meses trabalhados no ano ÷ 12.</strong> Com 6 meses, são R$ 3.000,00 × 6 ÷ 12 = R$ 1.500,00. Mês com 15 dias ou mais de trabalho conta como mês inteiro para esse fim.</p>
+    <p><strong>Férias proporcionais = salário mensal × meses do período aquisitivo ÷ 12, mais o terço constitucional</strong>, ou seja, multiplica-se o resultado por 4/3. Com 6 meses: R$ 3.000,00 × 6 ÷ 12 = R$ 1.500,00, mais um terço de R$ 500,00, totalizando R$ 2.000,00. As férias vencidas seguem a mesma lógica, com um salário inteiro mais o terço para cada período completo não gozado.</p>
+    <p><strong>Multa do FGTS = saldo do FGTS × 40%</strong> na demissão sem justa causa, ou <strong>× 20%</strong> no acordo. Sobre um saldo de R$ 10.000,00, a multa é de R$ 4.000,00 no primeiro caso e de R$ 2.000,00 no acordo. No pedido de demissão e na justa causa, não há multa.</p>
+    <p><strong>Descontos.</strong> O INSS incide sobre o saldo de salário e sobre o 13º proporcional, calculado faixa a faixa pela tabela progressiva de 2026, a mesma usada na nossa <a href="salario-liquido.html">calculadora de salário líquido</a>: 7,5% até R$ 1.621,00, 9% na faixa seguinte até R$ 2.902,84, 12% até R$ 4.354,27 e 14% até o teto de R$ 8.475,55. O IRRF do saldo usa a tabela mensal progressiva com o redutor da Lei 15.270/2025, e o IRRF do 13º é calculado de forma exclusiva na fonte, sobre o 13º menos o INSS do próprio 13º e a dedução por dependentes. Já o aviso prévio indenizado, as férias indenizadas (proporcionais e vencidas pagas na rescisão) e a multa do FGTS são verbas indenizatórias e, em regra, não sofrem desconto de INSS nem de IRRF. É por isso que a calculadora mostra os descontos separados: eles recaem só sobre parte das verbas, e não sobre o total.</p>
+
+    <h2>Exemplo completo resolvido passo a passo</h2>
+    <p>Considere uma demissão sem justa causa com salário bruto de R$ 3.000,00, 5 anos completos de serviço, desligamento no dia 15 do mês, aviso prévio indenizado, 6 meses de 13º no ano, 6 meses de férias proporcionais, nenhuma férias vencida, saldo de FGTS de R$ 10.000,00 e nenhum dependente. Os avos informados já consideram a projeção do aviso, então não somamos 1/12 adicional.</p>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Verba</th><th>Conta</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Saldo de salário (15 dias)</td><td>3.000 ÷ 30 × 15</td><td>R$ 1.500,00</td></tr>
+          <tr><td>Aviso prévio indenizado (45 dias)</td><td>3.000 ÷ 30 × 45</td><td>R$ 4.500,00</td></tr>
+          <tr><td>13º proporcional (6/12)</td><td>3.000 × 6 ÷ 12</td><td>R$ 1.500,00</td></tr>
+          <tr><td>Férias proporcionais + 1/3 (6/12)</td><td>1.500 + 500</td><td>R$ 2.000,00</td></tr>
+          <tr><td><strong>Total de verbas</strong></td><td></td><td><strong>R$ 9.500,00</strong></td></tr>
+          <tr><td>INSS sobre o saldo</td><td>1.500 × 7,5%</td><td>− R$ 112,50</td></tr>
+          <tr><td>IRRF sobre o saldo</td><td>base isenta</td><td>R$ 0,00</td></tr>
+          <tr><td>INSS sobre o 13º</td><td>1.500 × 7,5%</td><td>− R$ 112,50</td></tr>
+          <tr><td>IRRF sobre o 13º</td><td>base isenta</td><td>R$ 0,00</td></tr>
+          <tr><td><strong>Total líquido da rescisão</strong></td><td></td><td><strong>R$ 9.275,00</strong></td></tr>
+          <tr><td>Multa do FGTS (40%)</td><td>10.000 × 40%</td><td>R$ 4.000,00</td></tr>
+          <tr><td>FGTS liberado (saldo + multa)</td><td>10.000 + 4.000</td><td>R$ 14.000,00</td></tr>
+          <tr><td><strong>Rescisão + FGTS liberado</strong></td><td>9.275 + 14.000</td><td><strong>R$ 23.275,00</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Repare em três pontos do exemplo. Primeiro, o aviso de 45 dias é a maior verba individual, maior até que o saldo de salário e o 13º somados, o que mostra o peso do tempo de serviço. Segundo, os descontos somam apenas R$ 225,00, porque incidem só sobre o saldo e sobre o 13º; o aviso e as férias indenizadas entram líquidos. Terceiro, a multa do FGTS e o saque do fundo não fazem parte do total pago pela empresa no TRCT da mesma forma que as outras verbas: a multa é depositada na conta vinculada e liberada junto com o saldo, por isso a calculadora mostra o FGTS em linhas separadas e só soma no total geral.</p>
+    <p>Se o mesmo trabalhador pedisse demissão, sem cumprir o aviso e sem dispensa da empresa, o quadro mudaria bastante: saldo de R$ 1.500,00, 13º de R$ 1.500,00 e férias de R$ 2.000,00, menos INSS de R$ 225,00 e menos o desconto de um salário pelo aviso não cumprido, R$ 3.000,00, resultariam em apenas R$ 1.775,00 líquidos, sem multa e sem saque do FGTS. No acordo entre as partes, com aviso indenizado pela metade, seriam R$ 2.250,00 de aviso, multa de 20% igual a R$ 2.000,00 e saque limitado a 80% do saldo, ou seja, R$ 8.000,00 do fundo mais a multa. Testar os quatro cenários com os mesmos dados é a forma mais rápida de entender quanto o tipo de desligamento pesa no bolso.</p>
+
+    <h2>Comparativo dos tipos de desligamento</h2>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Verba ou direito</th><th>Sem justa causa</th><th>Pedido de demissão</th><th>Justa causa</th><th>Acordo (484-A)</th></tr></thead>
+        <tbody>
+          <tr><td>Saldo de salário</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+          <tr><td>Aviso prévio indenizado</td><td>Integral</td><td>Não; pode haver desconto</td><td>Não</td><td>Metade</td></tr>
+          <tr><td>13º proporcional</td><td>Sim</td><td>Sim</td><td>Não</td><td>Sim</td></tr>
+          <tr><td>Férias proporcionais + 1/3</td><td>Sim</td><td>Sim</td><td>Não</td><td>Sim</td></tr>
+          <tr><td>Férias vencidas + 1/3</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+          <tr><td>Multa do FGTS</td><td>40%</td><td>Não</td><td>Não</td><td>20%</td></tr>
+          <tr><td>Saque do FGTS</td><td>Integral</td><td>Não imediato</td><td>Não imediato</td><td>Até 80% do saldo</td></tr>
+          <tr><td>Seguro-desemprego</td><td>Pode ter direito</td><td>Não</td><td>Não</td><td>Não</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>O prazo legal para a empresa pagar as verbas rescisórias é de até 10 dias corridos contados do término do contrato, conforme o artigo 477 da CLT, incluindo a entrega dos documentos para saque do FGTS e para o seguro-desemprego quando cabível. Atraso nesse pagamento gera multa equivalente a um salário em favor do trabalhador, salvo quando o atraso é causado pelo próprio empregado. Guarde o TRCT, o extrato do FGTS e os últimos holerites: são os documentos que permitem conferir cada linha desta estimativa.</p>
+
+    <h2>Erros comuns ao estimar a rescisão</h2>
+    <ul>
+      <li><strong>Usar o salário líquido como base.</strong> Todas as verbas são calculadas sobre o salário bruto e a remuneração habitual. Partir do líquido subestima aviso, 13º e férias.</li>
+      <li><strong>Esquecer os 3 dias por ano no aviso.</strong> Muita gente calcula só os 30 dias básicos. Com 10 anos de empresa, o aviso indenizado chega a 60 dias, o dobro do básico.</li>
+      <li><strong>Confundir avos de 13º com avos de férias.</strong> O 13º conta os meses do ano civil; as férias contam os meses desde o último período aquisitivo. Os dois números frequentemente são diferentes.</li>
+      <li><strong>Achar que a multa do FGTS é 40% do salário.</strong> A multa incide sobre o saldo acumulado do fundo durante todo o contrato, não sobre o salário mensal. Saldo pequeno gera multa pequena, mesmo com salário alto.</li>
+      <li><strong>Descontar INSS e IRRF de tudo.</strong> Aviso indenizado, férias indenizadas e multa do FGTS são indenizatórios e não sofrem esses descontos. Aplicar desconto sobre o total reduz a estimativa sem motivo.</li>
+      <li><strong>Ignorar a projeção do aviso indenizado.</strong> O período do aviso conta como tempo de serviço e pode acrescentar 1/12 de 13º e de férias, além de empurrar a data de baixa na carteira.</li>
+      <li><strong>Esquecer verbas variáveis e adicionais.</strong> Horas extras habituais, comissões, adicional noturno e insalubridade integram a base de cálculo pela média. Quem só informa o salário-base recebe uma estimativa menor que o TRCT.</li>
+      <li><strong>Não conferir o saldo do FGTS.</strong> Depósitos em atraso ou faltantes reduzem a multa e o saque. Confira o extrato antes de assinar a rescisão; diferenças podem ser cobradas.</li>
+    </ul>
+
+    <h2>Limitações desta calculadora</h2>
+    <p>Esta é uma estimativa educativa baseada nas regras gerais da CLT e nas tabelas de INSS e IRRF de 2026 exibidas nesta página e na calculadora de salário líquido. Ela não inclui horas extras e seus reflexos detalhados, adicional noturno variável, comissões, participação nos lucros, banco de horas, vale-transporte e outros descontos de folha, pensão alimentícia, empréstimos consignados, faltas não justificadas, adiantamentos já pagos, estabilidade provisória (gestante, acidente de trabalho, dirigente sindical), contratos por prazo determinado, trabalho intermitente, doméstico ou rural, nem acordos e convenções coletivas que prevejam regras próprias. Férias vencidas são pagas de forma simples, sem a dobra por concessão fora do prazo. O IRRF do saldo usa o redutor mensal da Lei 15.270/2025 de forma simplificada, e o do 13º usa a tabela tradicional exclusiva na fonte; sistemas de folha podem apurar centavos diferentes por arredondamento e pela ordem das verbas no mês.</p>
+    <p>As tabelas de INSS e IRRF mudam com reajustes do salário mínimo e alterações na legislação, e as regras de saque do FGTS e do seguro-desemprego dependem de requisitos próprios, como tempo mínimo de trabalho e número de solicitações anteriores. Antes de assinar qualquer documento ou tomar uma decisão, confira os valores no TRCT, no extrato oficial do FGTS e, em caso de divergência relevante, procure o sindicato da categoria, um contador ou um advogado trabalhista. Para planejar o uso do valor recebido, combine o resultado com a <a href="salario-liquido.html">calculadora de salário líquido</a> para comparar um novo emprego, com a <a href="juros-compostos.html">calculadora de juros compostos</a> para fazer a reserva render e com a <a href="emprestimo-pessoal.html">calculadora de empréstimo pessoal</a> antes de usar a rescisão para quitar ou assumir dívidas. Outros guias estão na página de <a href="artigos.html">artigos e guias financeiros</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Em quanto tempo a empresa deve pagar a rescisão?</h3>
+    <p>O prazo é de até 10 dias corridos após o término do contrato, para pagamento das verbas e entrega dos documentos. Se a empresa atrasar sem justificativa do trabalhador, deve pagar multa equivalente a um salário, além das verbas devidas.</p>
+    <h3>Quem pede demissão perde o FGTS?</h3>
+    <p>Não perde o saldo, mas não pode sacá-lo de imediato nem recebe a multa de 40%. O valor continua na conta vinculada e pode ser sacado nas hipóteses previstas em lei, como aposentadoria, compra de imóvel, doenças graves ou pelo saque-aniversário, se houver adesão. Em um novo emprego com demissão sem justa causa, o saldo antigo também pode ser liberado conforme as regras vigentes.</p>
+    <h3>O aviso prévio indenizado conta para 13º e férias?</h3>
+    <p>Sim. O período do aviso, mesmo indenizado, projeta o contrato e conta como tempo de serviço. Se essa projeção fizer o contrato alcançar um novo mês com 15 dias ou mais, surge mais 1/12 de 13º e de férias proporcionais. Use a opção de projeção da calculadora quando os avos informados ainda não incluírem esse efeito.</p>
+    <h3>Por que o INSS da rescisão parece menor que o do holerite?</h3>
+    <p>Porque na rescisão o INSS incide apenas sobre o saldo de salário e sobre o 13º proporcional, que costumam ser menores que um salário mensal inteiro, e não incide sobre aviso indenizado, férias indenizadas e multa do FGTS. No exemplo desta página, os descontos somaram R$ 225,00 sobre verbas de R$ 9.500,00.</p>
+    <h3>Vale a pena aceitar o acordo do artigo 484-A?</h3>
+    <p>Depende do caso. No acordo, você recebe metade do aviso indenizado, multa de 20% em vez de 40%, saque de até 80% do FGTS e perde o seguro-desemprego. Ele costuma fazer sentido quando a saída já é desejada pelos dois lados e o trabalhador quer liberar parte do fundo sem esperar. Compare os cenários nesta calculadora com os seus números antes de assinar, e nunca assine acordo sob pressão sem entender a diferença para a demissão sem justa causa e para o pedido de demissão.</p>
+    <h3>A calculadora serve para contrato PJ ou MEI?</h3>
+    <p>Não. As verbas rescisórias descritas aqui são do regime CLT. Prestador de serviço PJ ou MEI não tem aviso prévio, 13º, férias nem FGTS pela CLT; o encerramento segue o contrato firmado entre as partes. Para renda de MEI, veja a <a href="faturamento-mei.html">calculadora de faturamento MEI</a>.</p>
+  </article>
+
+  <footer class="sitefoot">
+    <div class="footer-links">
+      <a href="sobre.html">Quem Somos</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Razão — feito com HTML, CSS e JS puro.</span>
+      <span id="footYear"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const footYearEl = document.getElementById('footYear');
+  if (footYearEl) {
+    footYearEl.textContent = new Date().getFullYear();
+  }
+
+  function formatarBRL(valor) {
+    return (valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  // Tabelas de 2026, as mesmas da calculadora de salário líquido
+  function calcularINSS(base) {
+    const faixas = [
+      { ate: 1621.00, taxa: 0.075 },
+      { ate: 2902.84, taxa: 0.09 },
+      { ate: 4354.27, taxa: 0.12 },
+      { ate: 8475.55, taxa: 0.14 }
+    ];
+    let restante = Math.min(Math.max(base, 0), 8475.55);
+    let anterior = 0;
+    let total = 0;
+    for (const f of faixas) {
+      if (restante <= anterior) break;
+      const larguraFaixa = f.ate - anterior;
+      const valorFaixa = Math.min(restante - anterior, larguraFaixa);
+      if (valorFaixa > 0) total += valorFaixa * f.taxa;
+      anterior = f.ate;
+    }
+    return Math.min(total, 988.09);
+  }
+
+  function calcularIRRFTabela(base) {
+    if (base <= 2428.80) return 0;
+    if (base <= 2826.65) return base * 0.075 - 182.16;
+    if (base <= 3751.05) return base * 0.15 - 394.16;
+    if (base <= 4664.68) return base * 0.225 - 675.49;
+    return base * 0.275 - 908.73;
+  }
+
+  function calcularIRRFSaldo(salarioMensal, base) {
+    let irrf = Math.max(0, calcularIRRFTabela(base));
+    if (salarioMensal <= 5000) {
+      return 0;
+    } else if (salarioMensal <= 7350) {
+      const reducao = Math.max(0, 978.62 - salarioMensal * 0.133143);
+      return Math.max(0, irrf - reducao);
+    }
+    return irrf;
+  }
+
+  function numero(id) {
+    const el = document.getElementById(id);
+    return el ? (parseFloat(el.value) || 0) : 0;
+  }
+
+  function calcular() {
+    const salario = Math.max(0, numero('rt-salario'));
+    const tipo = document.getElementById('rt-tipo').value;
+    const anos = Math.max(0, Math.floor(numero('rt-anos')));
+    const dias = Math.min(30, Math.max(0, numero('rt-dias')));
+    const avisoTipo = document.getElementById('rt-aviso').value;
+    const dependentes = Math.max(0, Math.floor(numero('rt-dependentes')));
+    const saldoFgts = Math.max(0, numero('rt-fgts'));
+    const feriasVencidasQtd = Math.max(0, Math.floor(numero('rt-ferias-vencidas')));
+    const projecao = document.getElementById('rt-projecao').value === 'sim';
+
+    let meses13 = Math.min(12, Math.max(0, numero('rt-meses13')));
+    let mesesFerias = Math.min(12, Math.max(0, numero('rt-meses-ferias')));
+
+    const diasAviso = Math.min(90, 30 + 3 * anos);
+    const avisoIndenizado = avisoTipo === 'indenizado' &&
+      (tipo === 'sem-justa-causa' || tipo === 'acordo');
+
+    if (projecao && avisoIndenizado) {
+      meses13 = Math.min(12, meses13 + 1);
+      mesesFerias = Math.min(12, mesesFerias + 1);
+    }
+
+    const saldo = salario / 30 * dias;
+
+    let aviso = 0;
+    if (avisoIndenizado) {
+      aviso = salario / 30 * diasAviso;
+      if (tipo === 'acordo') aviso = aviso / 2;
+    }
+
+    let decimo = 0;
+    let ferias = 0;
+    if (tipo !== 'justa-causa') {
+      decimo = salario * meses13 / 12;
+      ferias = salario * mesesFerias / 12 * 4 / 3;
+    }
+
+    const vencidas = salario * feriasVencidasQtd * 4 / 3;
+
+    let descontoAviso = 0;
+    if (tipo === 'pedido' && avisoTipo === 'nao-cumprido') {
+      descontoAviso = salario;
+    }
+
+    const inssSaldo = calcularINSS(saldo);
+    const baseIrrfSaldo = Math.max(0, saldo - inssSaldo - dependentes * 189.59);
+    const irrfSaldo = calcularIRRFSaldo(salario, baseIrrfSaldo);
+
+    const inssDecimo = calcularINSS(decimo);
+    const baseIrrfDecimo = Math.max(0, decimo - inssDecimo - dependentes * 189.59);
+    const irrfDecimo = Math.max(0, calcularIRRFTabela(baseIrrfDecimo));
+
+    const total = saldo + aviso + decimo + ferias + vencidas
+      - inssSaldo - irrfSaldo - inssDecimo - irrfDecimo - descontoAviso;
+
+    let multa = 0;
+    let saque = 0;
+    if (tipo === 'sem-justa-causa') {
+      multa = saldoFgts * 0.40;
+      saque = saldoFgts + multa;
+    } else if (tipo === 'acordo') {
+      multa = saldoFgts * 0.20;
+      saque = saldoFgts * 0.80 + multa;
+    }
+
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set('rt-r-saldo', formatarBRL(saldo));
+    set('rt-r-aviso', formatarBRL(aviso));
+    set('rt-r-decimo', formatarBRL(decimo));
+    set('rt-r-ferias', formatarBRL(ferias));
+    set('rt-r-vencidas', formatarBRL(vencidas));
+    set('rt-r-inss-saldo', '− ' + formatarBRL(inssSaldo));
+    set('rt-r-irrf-saldo', '− ' + formatarBRL(irrfSaldo));
+    set('rt-r-inss-decimo', '− ' + formatarBRL(inssDecimo));
+    set('rt-r-irrf-decimo', '− ' + formatarBRL(irrfDecimo));
+    set('rt-r-desconto-aviso', '− ' + formatarBRL(descontoAviso));
+    set('rt-r-total', formatarBRL(total));
+    set('rt-r-multa', formatarBRL(multa));
+    set('rt-r-saque', formatarBRL(saque));
+    set('rt-r-geral', formatarBRL(total + saque));
+
+    let nota = '';
+    if (tipo === 'sem-justa-causa') {
+      nota = 'Aviso de ' + diasAviso + ' dias. Além das verbas, pode haver direito ao seguro-desemprego, conforme os requisitos legais. Prazo de pagamento: até 10 dias corridos do término do contrato.';
+    } else if (tipo === 'pedido') {
+      nota = 'Sem multa do FGTS, sem saque imediato do fundo e sem seguro-desemprego. Prazo de pagamento: até 10 dias corridos do término do contrato.';
+    } else if (tipo === 'justa-causa') {
+      nota = 'Na justa causa restam o saldo de salário e as férias vencidas, sem 13º proporcional, sem férias proporcionais, sem multa e sem saque imediato do FGTS.';
+    } else if (tipo === 'acordo') {
+      nota = 'Acordo do art. 484-A: aviso indenizado pela metade (' + diasAviso + ' dias de aviso), multa de 20%, saque de até 80% do saldo do FGTS e sem seguro-desemprego.';
+    }
+    set('rt-r-nota', nota);
+  }
+
+  const campos = document.querySelectorAll('#rt-salario, #rt-tipo, #rt-anos, #rt-dias, #rt-aviso, #rt-meses13, #rt-meses-ferias, #rt-ferias-vencidas, #rt-fgts, #rt-dependentes, #rt-projecao');
+  campos.forEach(campo => {
+    campo.addEventListener('input', calcular);
+    campo.addEventListener('change', calcular);
+  });
+
+  const btn = document.getElementById('rt-calc');
+  if (btn) btn.addEventListener('click', calcular);
+
+  calcular();
+});
+</script>
+</body>
+</html>
