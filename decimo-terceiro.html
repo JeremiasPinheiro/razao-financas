@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+<title>Calculadora de Décimo Terceiro Salário 2026 — 1ª e 2ª Parcelas — Razão</title>
+<link rel="canonical" href="https://razaofinancas.com.br/decimo-terceiro.html">
+<meta name="description" content="Calcule o décimo terceiro salário: valor bruto, primeira parcela sem desconto, INSS, IRRF e segunda parcela líquida, com as tabelas de 2026 e a redução do imposto de renda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Código do Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="top">
+      <a href="/" class="brand">
+      <span class="mark">R</span>
+      <span class="tag">Razão · ferramentas financeiras</span>
+    </a>
+    <nav class="sitenav">
+        <a href="/">Início</a>
+        <a href="juros-compostos.html">Juros compostos</a>
+        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+        <a href="financiamento-trator.html">Financiamento Trator</a>
+        <a href="cet-credito-rural.html">CET Crédito Rural</a>
+        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+        <a href="amortizacao-extra.html">Amortização Extra</a>
+        <a href="emprestimo-pessoal.html">Empréstimo</a>
+        <a href="independencia-financeira.html">Independência Financeira</a>
+        <a href="preco-medio.html">Preço Médio</a>
+        <a href="salario-liquido.html">Salário Líquido</a>
+        <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
+        <a href="decimo-terceiro.html" class="active" aria-current="page">Décimo Terceiro</a>
+        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+        <a href="conversor-moedas.html">Conversor de Moedas</a>
+        <a href="cripto-imposto.html">Cripto Imposto</a>
+        <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <a href="artigos.html">Artigos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Calculadora</div>
+    <h1>Décimo terceiro salário</h1>
+    <p class="lede">Calcule quanto você recebe em cada parcela do 13º: a primeira, paga sem desconto, e a segunda, de onde saem o INSS e o Imposto de Renda de todo o benefício. É por isso que a segunda parcela quase sempre vem menor que a primeira.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Dados do contrato</h2>
+      <p class="sub">Preencha com os dados do seu contrato. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
+
+      <label for="dt-salario">Salário bruto mensal de dezembro (R$)</label>
+      <input type="number" id="dt-salario" value="3000" min="0" step="50">
+
+      <label for="dt-variaveis">Média mensal de variáveis habituais (R$)</label>
+      <input type="number" id="dt-variaveis" value="0" min="0" step="50">
+
+      <label for="dt-meses">Meses trabalhados no ano (de 0 a 12)</label>
+      <input type="number" id="dt-meses" value="12" min="0" max="12" step="1">
+
+      <label for="dt-dependentes">Número de dependentes (para o IRRF)</label>
+      <input type="number" id="dt-dependentes" value="0" min="0" step="1">
+
+      <button type="button" class="primary" id="dt-calc">Calcular décimo terceiro</button>
+    </div>
+
+    <div class="ledger">
+      <h2>Resultado estimado</h2>
+      <div class="ledger-row"><span class="label">13º bruto</span><span class="fill"></span><span class="val" id="dt-r-bruto">—</span></div>
+      <div class="ledger-row"><span class="label">1ª parcela (sem desconto)</span><span class="fill"></span><span class="val" id="dt-r-primeira">—</span></div>
+      <div class="ledger-row cost"><span class="label">INSS sobre o 13º inteiro</span><span class="fill"></span><span class="val" id="dt-r-inss">—</span></div>
+      <div class="ledger-row cost"><span class="label">IRRF sobre o 13º inteiro</span><span class="fill"></span><span class="val" id="dt-r-irrf">—</span></div>
+      <div class="ledger-row"><span class="label">2ª parcela líquida</span><span class="fill"></span><span class="val" id="dt-r-segunda">—</span></div>
+      <div class="ledger-row total"><span class="label">Total líquido recebido</span><span class="fill"></span><span class="val" id="dt-r-total">—</span></div>
+      <div class="ledger-row"><span class="label">Depósito de FGTS da empresa (8%)</span><span class="fill"></span><span class="val" id="dt-r-fgts">—</span></div>
+      <p class="muted" id="dt-r-nota"></p>
+    </div>
+  </div>
+
+  <article class="copy">
+    <h2>O que é o décimo terceiro e como ele é pago</h2>
+    <p>O décimo terceiro salário, também chamado de gratificação natalina, é um direito de todo trabalhador com carteira assinada, previsto na Lei 4.090/1962 e na Constituição. Na prática, ele corresponde a um salário mensal a mais por ano trabalhado: quem trabalhou o ano inteiro recebe o equivalente a um mês de remuneração, e quem foi admitido no meio do ano recebe a parte proporcional aos meses trabalhados. Cada mês com 15 dias ou mais de trabalho conta como mês inteiro para esse cálculo, os chamados avos do décimo terceiro.</p>
+    <p>O pagamento é feito em duas parcelas. A primeira parcela corresponde à metade do valor bruto estimado e deve ser paga entre fevereiro e 30 de novembro, sem nenhum desconto de INSS ou de Imposto de Renda. Quem sai de férias pode pedir, ainda em janeiro, para receber essa primeira parcela junto com as férias. A segunda parcela é o acerto final: dela são descontados o INSS e o IRRF calculados sobre o décimo terceiro inteiro, e o prazo legal é 20 de dezembro. Em 2026, o dia 20 de dezembro cai em um domingo, então o pagamento deve ser antecipado para a sexta-feira anterior, 18 de dezembro. É justamente esse desconto concentrado na segunda parcela que faz ela vir menor que a primeira na maioria dos casos, mesmo as duas representando, em tese, a mesma metade do benefício.</p>
+    <p>Esta calculadora mostra cada etapa separadamente: o valor bruto do benefício, a primeira parcela integral, os descontos de INSS e IRRF com as tabelas de 2026, a segunda parcela líquida e o total que efetivamente cai na conta. Assim você pode conferir o holerite de dezembro linha a linha e entender de onde vem cada diferença. Para comparar com o salário mensal, use também a nossa <a href="salario-liquido.html">calculadora de salário líquido</a>, que usa as mesmas tabelas.</p>
+    <p class="muted">Por Equipe Razão Finanças · Atualizado em 21 de dezembro de 2026 · Simulação educativa: não substitui o holerite oficial da empresa nem a orientação de um contador.</p>
+
+    <h2>Como usar a calculadora, campo a campo</h2>
+    <p><strong>Salário bruto mensal de dezembro.</strong> Informe o salário registrado em carteira, antes de qualquer desconto, usando o valor vigente em dezembro. A lei manda calcular o décimo terceiro sobre a remuneração de dezembro, então, se você teve reajuste durante o ano, é o salário novo que vale para o benefício inteiro, e não a média dos salários do ano. Se recebe adicionais fixos todo mês, como insalubridade, periculosidade ou adicional noturno habitual, some esses valores ao salário, porque eles fazem parte da remuneração.</p>
+    <p><strong>Média mensal de variáveis habituais.</strong> Horas extras, comissões, gorjetas e adicional noturno variável entram no décimo terceiro pela média do que foi recebido no ano. Some os valores variáveis recebidos de janeiro até novembro, divida pelo número de meses trabalhados e informe essa média mensal neste campo. Se o seu salário é totalmente fixo, deixe o campo em zero. Empresas costumam fazer um acerto dessa média em janeiro do ano seguinte, quando fecham os valores de dezembro, então uma pequena diferença em relação ao holerite é normal para quem tem remuneração variável.</p>
+    <p><strong>Meses trabalhados no ano.</strong> Conte os meses em que você trabalhou 15 dias ou mais, de janeiro a dezembro. Quem foi admitido em 20 de junho, por exemplo, trabalhou menos de 15 dias em junho, então conta de julho a dezembro: 6 meses, ou seja, metade do benefício. Quem trabalhou o ano todo informa 12. Meses de afastamento pelo INSS por doença ou acidente têm regra própria: a empresa paga a parte proporcional ao tempo trabalhado e o INSS paga a parte do período de afastamento junto com o benefício; esta calculadora considera apenas os meses informados, então informe os meses efetivamente trabalhados.</p>
+    <p><strong>Número de dependentes.</strong> Cada dependente declarado para fins de Imposto de Renda reduz a base de cálculo do IRRF em R$ 189,59 nas tabelas de 2026. Informe o mesmo número que consta na sua ficha de registro na empresa. Dependentes não alteram o desconto de INSS, apenas o do Imposto de Renda.</p>
+
+    <h2>As fórmulas matemáticas usadas</h2>
+    <p><strong>Décimo terceiro bruto = (salário de dezembro + média mensal de variáveis) ÷ 12 × meses trabalhados.</strong> Com salário de R$ 3.000,00, sem variáveis e 12 meses trabalhados, o bruto é R$ 3.000,00 ÷ 12 × 12 = R$ 3.000,00. Com apenas 6 meses, seria R$ 3.000,00 ÷ 12 × 6 = R$ 1.500,00.</p>
+    <p><strong>Primeira parcela = 50% do décimo terceiro bruto</strong>, paga sem desconto de INSS nem de IRRF. No exemplo, são R$ 1.500,00 líquidos, que é metade do benefício.</p>
+    <p><strong>INSS</strong> é calculado sobre o décimo terceiro bruto inteiro, separado do salário de dezembro, pela tabela progressiva de 2026: 7,5% sobre a parte até R$ 1.621,00, 9% sobre a parte entre R$ 1.621,01 e R$ 2.902,84, 12% sobre a parte entre R$ 2.902,85 e R$ 4.354,27 e 14% sobre a parte entre R$ 4.354,28 e o teto de R$ 8.475,55. Cada alíquota incide só sobre a fatia do valor dentro da faixa, e o desconto máximo é de R$ 988,09. Sobre R$ 3.000,00, a conta é: R$ 1.621,00 × 7,5% = R$ 121,58, mais R$ 1.281,84 × 9% = R$ 115,37, mais R$ 97,16 × 12% = R$ 11,66, totalizando R$ 248,60 com os arredondamentos de cada faixa.</p>
+    <p><strong>IRRF</strong> tem tributação exclusiva na fonte: ele é calculado sobre o décimo terceiro inteiro, sem somar com o salário de dezembro, e não entra no ajuste anual como rendimento tributável comum. A base de cálculo é o bruto menos o INSS e menos R$ 189,59 por dependente. A calculadora compara esse resultado com o desconto simplificado mensal de R$ 607,20 e usa o que gerar o menor imposto, o mesmo critério da nossa calculadora de salário líquido. Sobre a base aplica-se a tabela mensal de 2026: isenção até R$ 2.428,80, 7,5% até R$ 2.826,65 com dedução de R$ 182,16, 15% até R$ 3.751,05 com dedução de R$ 394,16, 22,5% até R$ 4.664,68 com dedução de R$ 675,49 e 27,5% acima disso com dedução de R$ 908,73. Depois entra a redução do Imposto de Renda da Lei 15.270/2025: para rendimento tributável de até R$ 5.000,00, o imposto é zerado; entre R$ 5.000,01 e R$ 7.350,00, aplica-se uma redução parcial calculada por R$ 978,62 − 0,133145 × rendimento. É essa redução que faz, em 2026, quem ganha até R$ 5.000,00 não pagar IRRF sobre o décimo terceiro.</p>
+    <p><strong>Segunda parcela líquida = décimo terceiro bruto − primeira parcela − INSS − IRRF.</strong> E o <strong>total líquido recebido</strong> é a soma das duas parcelas. Além disso, a empresa deposita 8% de FGTS sobre cada parcela na conta vinculada do trabalhador; esse depósito não é desconto do funcionário e não reduz o valor recebido, mas aparece no extrato do FGTS. A calculadora mostra esse depósito em linha separada justamente para você não confundir o valor com um desconto no holerite.</p>
+
+    <h2>Exemplo completo resolvido passo a passo</h2>
+    <p>Considere um salário bruto de R$ 3.000,00, sem remuneração variável, 12 meses trabalhados no ano e nenhum dependente. O décimo terceiro bruto é de R$ 3.000,00. A primeira parcela, paga até 30 de novembro, é de R$ 1.500,00, sem desconto algum. Na segunda parcela, a empresa desconta o INSS de todo o benefício, R$ 248,60, calculado faixa a faixa como mostrado acima. O IRRF seria calculado sobre a base de R$ 3.000,00 − R$ 248,60 = R$ 2.751,40, que pela tabela geraria imposto, mas a redução da Lei 15.270/2025 zera o imposto para rendimentos de até R$ 5.000,00, então o IRRF é zero. A segunda parcela fica R$ 3.000,00 − R$ 1.500,00 − R$ 248,60 = R$ 1.251,40, e o total líquido do ano é R$ 1.500,00 + R$ 1.251,40 = R$ 2.751,40. Repare: a segunda parcela é R$ 248,60 menor que a primeira, exatamente o valor do INSS, porque todos os descontos se concentram nela.</p>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Salário</th><th>Meses</th><th>13º bruto</th><th>1ª parcela</th><th>INSS</th><th>IRRF</th><th>2ª parcela</th><th>Total líquido</th></tr></thead>
+        <tbody>
+          <tr><td>R$ 1.621,00</td><td>12</td><td>R$ 1.621,00</td><td>R$ 810,50</td><td>R$ 121,58</td><td>R$ 0,00</td><td>R$ 688,92</td><td>R$ 1.499,42</td></tr>
+          <tr><td>R$ 3.000,00</td><td>12</td><td>R$ 3.000,00</td><td>R$ 1.500,00</td><td>R$ 248,60</td><td>R$ 0,00</td><td>R$ 1.251,40</td><td>R$ 2.751,40</td></tr>
+          <tr><td>R$ 3.000,00</td><td>6</td><td>R$ 1.500,00</td><td>R$ 750,00</td><td>R$ 112,50</td><td>R$ 0,00</td><td>R$ 637,50</td><td>R$ 1.387,50</td></tr>
+          <tr><td>R$ 3.600,00</td><td>12</td><td>R$ 3.600,00</td><td>R$ 1.800,00</td><td>R$ 320,60</td><td>R$ 0,00</td><td>R$ 1.479,40</td><td>R$ 3.279,40</td></tr>
+          <tr><td>R$ 6.000,00</td><td>12</td><td>R$ 6.000,00</td><td>R$ 3.000,00</td><td>R$ 641,51</td><td>R$ 385,10</td><td>R$ 1.973,39</td><td>R$ 4.973,39</td></tr>
+          <tr><td>R$ 10.000,00</td><td>12</td><td>R$ 10.000,00</td><td>R$ 5.000,00</td><td>R$ 988,09</td><td>R$ 1.569,55</td><td>R$ 2.442,36</td><td>R$ 7.442,36</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A tabela, calculada sem dependentes e sem média de variáveis, mostra três comportamentos importantes. Primeiro, até o salário de R$ 5.000,00 o único desconto é o INSS, por causa da redução do Imposto de Renda vigente em 2026. Segundo, a partir daí o IRRF aparece de forma gradual, porque a redução parcial diminui conforme o rendimento sobe até R$ 7.350,00: com salário de R$ 6.000,00, o imposto calculado pela tabela seria maior, mas a redução corta parte dele e o IRRF final fica em R$ 385,10. Terceiro, o INSS tem teto: com salário de R$ 10.000,00, o desconto para em R$ 988,09, o mesmo de quem ganha R$ 8.475,55, enquanto o IRRF continua crescendo. É por isso que, nos salários mais altos, a segunda parcela fica bem menor que a primeira: no exemplo de R$ 10.000,00, ela é menos da metade da primeira parcela.</p>
+    <p>Quem foi admitido no meio do ano recebe proporcionalmente: com salário de R$ 3.000,00 e 6 meses trabalhados, o bruto é de R$ 1.500,00, a primeira parcela é de R$ 750,00 e a segunda, depois do INSS de R$ 112,50, é de R$ 637,50. Na rescisão do contrato, o décimo terceiro proporcional também é pago junto com as outras verbas, como mostramos na <a href="rescisao-trabalhista.html">calculadora de rescisão trabalhista</a>.</p>
+
+    <h2>Erros comuns ao conferir o décimo terceiro</h2>
+    <ul>
+      <li><strong>Esperar as duas parcelas iguais.</strong> A primeira é metade do bruto sem desconto; a segunda carrega INSS e IRRF do benefício inteiro. Parcelas iguais só aconteceriam se não houvesse desconto nenhum.</li>
+      <li><strong>Usar o salário líquido como base.</strong> O décimo terceiro é calculado sobre o salário bruto de dezembro, somado aos adicionais fixos e à média das variáveis. Partir do líquido subestima o benefício.</li>
+      <li><strong>Usar a média dos salários do ano.</strong> Se houve reajuste durante o ano, vale a remuneração de dezembro para o benefício inteiro, e não a média dos meses anteriores.</li>
+      <li><strong>Esquecer a média de horas extras e comissões.</strong> Remuneração variável habitual integra o décimo terceiro pela média. Quem só olha o salário fixo acha que recebeu a menos ou a mais sem entender o acerto de janeiro.</li>
+      <li><strong>Contar errado os meses.</strong> Mês com menos de 15 dias trabalhados não conta como avo. Admissão no fim do mês costuma gerar um mês a menos do que a pessoa imagina.</li>
+      <li><strong>Achar que o FGTS é desconto.</strong> Os 8% de FGTS sobre cada parcela são depósito da empresa na conta vinculada, não desconto do trabalhador. Ele aparece no extrato do fundo, não como redução do valor recebido.</li>
+      <li><strong>Somar o 13º com o salário para o Imposto de Renda.</strong> A tributação do décimo terceiro é exclusiva na fonte: o imposto é calculado só sobre o benefício, sem somar com o salário de dezembro, e esse rendimento não volta a ser tributado no ajuste anual.</li>
+      <li><strong>Ignorar a redução do IRRF de 2026.</strong> Com a Lei 15.270/2025, quem ganha até R$ 5.000,00 não paga Imposto de Renda sobre o décimo terceiro, e quem ganha até R$ 7.350,00 paga menos do que a tabela tradicional indicaria. Comparar com anos anteriores sem considerar isso gera confusão.</li>
+    </ul>
+
+    <h2>Limitações desta calculadora</h2>
+    <p>Esta é uma estimativa educativa com as tabelas de INSS e IRRF de 2026 e a redução do Imposto de Renda da Lei 15.270/2025, nos mesmos critérios da nossa calculadora de salário líquido. A média de variáveis é a informada por você; a empresa apura a média oficial com os valores efetivamente pagos e pode fazer acerto complementar em janeiro. Afastamentos pelo INSS, licença-maternidade, licença sem remuneração, faltas não justificadas que façam o mês ter menos de 15 dias trabalhados, pensão alimentícia judicial e empréstimos consignados podem alterar os valores e não são calculados automaticamente aqui. Trabalhadores domésticos, rurais, avulsos e intermitentes têm regras próprias de apuração e prazos que podem diferir. As tabelas mudam com reajustes do salário mínimo e alterações na legislação, então confira o ano das tabelas antes de comparar com holerites antigos.</p>
+    <p>O valor oficial é sempre o do holerite e do demonstrativo de pagamento da empresa. Se encontrar diferença relevante, peça ao departamento pessoal a memória de cálculo das parcelas, com a média de variáveis utilizada e os meses contados; a maioria das divergências se resolve nessa conferência. Para planejar o uso do benefício, combine o resultado com a <a href="emprestimo-pessoal.html">calculadora de empréstimo pessoal</a> antes de antecipar o décimo terceiro no banco, porque a antecipação cobra juros sobre um valor que você receberia de graça em poucas semanas, e com a <a href="juros-compostos.html">calculadora de juros compostos</a> para ver quanto a segunda parcela renderia se fosse guardada em vez de gasta. Outros guias estão na página de <a href="artigos.html">artigos e guias financeiros</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Por que a segunda parcela do décimo terceiro vem menor que a primeira?</h3>
+    <p>Porque a primeira parcela é paga sem desconto nenhum, e todos os descontos do benefício, INSS e IRRF calculados sobre o valor inteiro, são cobrados de uma só vez na segunda parcela. Com salário de R$ 3.000,00, por exemplo, a primeira parcela é de R$ 1.500,00 e a segunda, depois do INSS de R$ 248,60, é de R$ 1.251,40.</p>
+    <h3>Quais são os prazos de pagamento em 2026?</h3>
+    <p>A primeira parcela deve ser paga entre fevereiro e 30 de novembro de 2026, ou junto com as férias se o trabalhador pedir em janeiro. A segunda parcela tem prazo legal de 20 de dezembro, mas em 2026 esse dia cai em um domingo, então o pagamento deve ser feito até sexta-feira, 18 de dezembro. A empresa pode pagar em parcela única até 30 de novembro, mas nesse caso os descontos já vêm na parcela única.</p>
+    <h3>Quem ganha até R$ 5.000 paga Imposto de Renda sobre o décimo terceiro?</h3>
+    <p>Em 2026, não. A redução do Imposto de Renda da Lei 15.270/2025 zera o imposto para rendimentos tributáveis de até R$ 5.000,00, incluindo o décimo terceiro, e reduz parcialmente o imposto entre R$ 5.000,01 e R$ 7.350,00. O desconto de INSS continua existindo normalmente.</p>
+    <h3>Horas extras e comissões entram no décimo terceiro?</h3>
+    <p>Sim. A remuneração variável habitual entra pela média recebida no ano. A empresa calcula essa média e pode fazer um acerto em janeiro, quando os valores de dezembro fecham. Informe a média mensal no campo de variáveis para aproximar o resultado do holerite.</p>
+    <h3>Quem foi admitido no meio do ano recebe quanto?</h3>
+    <p>Recebe proporcionalmente aos meses trabalhados, contando como mês inteiro aquele com 15 dias ou mais de trabalho. Com 6 meses e salário de R$ 3.000,00, o bruto é de R$ 1.500,00, metade do benefício de quem trabalhou o ano todo.</p>
+    <h3>Vale a pena antecipar o décimo terceiro no banco?</h3>
+    <p>Em geral, não. A antecipação é um empréstimo com juros sobre um valor que cairia na conta em poucas semanas. Só faz sentido em emergência ou para quitar uma dívida com juros ainda maiores, como rotativo do cartão. Compare o custo na calculadora de empréstimo pessoal antes de contratar.</p>
+  </article>
+
+  <footer class="sitefoot">
+    <div class="footer-links">
+      <a href="sobre.html">Quem Somos</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Razão — feito com HTML, CSS e JS puro.</span>
+      <span id="footYear"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const footYearEl = document.getElementById('footYear');
+  if (footYearEl) {
+    footYearEl.textContent = new Date().getFullYear();
+  }
+
+  function formatarBRL(valor) {
+    return (valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function arredondar(valor) {
+    return Math.round((valor + 1e-9) * 100) / 100;
+  }
+
+  // Tabelas de 2026, as mesmas da calculadora de salário líquido
+  function calcularINSS(base) {
+    const faixas = [
+      { ate: 1621.00, taxa: 0.075 },
+      { ate: 2902.84, taxa: 0.09 },
+      { ate: 4354.27, taxa: 0.12 },
+      { ate: 8475.55, taxa: 0.14 }
+    ];
+    let restante = Math.min(Math.max(base, 0), 8475.55);
+    let anterior = 0;
+    let total = 0;
+    for (const f of faixas) {
+      if (restante <= anterior) break;
+      const larguraFaixa = f.ate - anterior;
+      const valorFaixa = Math.min(restante - anterior, larguraFaixa);
+      if (valorFaixa > 0) total += valorFaixa * f.taxa;
+      anterior = f.ate;
+    }
+    return arredondar(Math.min(total, 988.09));
+  }
+
+  function calcularIRRFTabela(base) {
+    if (base <= 2428.80) return 0;
+    if (base <= 2826.65) return base * 0.075 - 182.16;
+    if (base <= 3751.05) return base * 0.15 - 394.16;
+    if (base <= 4664.68) return base * 0.225 - 675.49;
+    return base * 0.275 - 908.73;
+  }
+
+  // Tributação exclusiva do 13º, com desconto simplificado comparado
+  // e redução da Lei 15.270/2025 sobre o rendimento bruto do benefício
+  function calcularIRRFDecimo(bruto, inss, dependentes) {
+    const baseLegal = Math.max(0, bruto - inss - dependentes * 189.59);
+    const baseSimplificada = Math.max(0, bruto - 607.20);
+    let irrf = Math.min(
+      Math.max(0, calcularIRRFTabela(baseLegal)),
+      Math.max(0, calcularIRRFTabela(baseSimplificada))
+    );
+    if (bruto <= 5000) {
+      return 0;
+    } else if (bruto <= 7350) {
+      const reducao = Math.max(0, 978.62 - bruto * 0.133145);
+      irrf = Math.max(0, irrf - reducao);
+    }
+    return arredondar(irrf);
+  }
+
+  function numero(id) {
+    const el = document.getElementById(id);
+    return el ? (parseFloat(el.value) || 0) : 0;
+  }
+
+  function calcular() {
+    const salario = Math.max(0, numero('dt-salario'));
+    const variaveis = Math.max(0, numero('dt-variaveis'));
+    const meses = Math.min(12, Math.max(0, numero('dt-meses')));
+    const dependentes = Math.max(0, Math.floor(numero('dt-dependentes')));
+
+    const bruto = arredondar((salario + variaveis) / 12 * meses);
+    const primeira = arredondar(bruto / 2);
+    const inss = calcularINSS(bruto);
+    const irrf = calcularIRRFDecimo(bruto, inss, dependentes);
+    const segunda = arredondar(bruto - primeira - inss - irrf);
+    const total = arredondar(primeira + segunda);
+    const fgts = arredondar(bruto * 0.08);
+
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set('dt-r-bruto', formatarBRL(bruto));
+    set('dt-r-primeira', formatarBRL(primeira));
+    set('dt-r-inss', '− ' + formatarBRL(inss));
+    set('dt-r-irrf', '− ' + formatarBRL(irrf));
+    set('dt-r-segunda', formatarBRL(segunda));
+    set('dt-r-total', formatarBRL(total));
+    set('dt-r-fgts', formatarBRL(fgts));
+    set('dt-r-nota', '1ª parcela até 30 de novembro, sem desconto. 2ª parcela até 20 de dezembro; em 2026, como o dia 20 cai em domingo, o pagamento vai até sexta-feira, 18 de dezembro. O FGTS é depósito da empresa, não desconto seu.');
+  }
+
+  const campos = document.querySelectorAll('#dt-salario, #dt-variaveis, #dt-meses, #dt-dependentes');
+  campos.forEach(campo => {
+    campo.addEventListener('input', calcular);
+    campo.addEventListener('change', calcular);
+  });
+
+  const btn = document.getElementById('dt-calc');
+  if (btn) btn.addEventListener('click', calcular);
+
+  calcular();
+});
+</script>
+</body>
+</html>
