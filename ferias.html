@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+<title>Calculadora de Férias CLT 2026 — Terço Constitucional e Abono — Razão</title>
+<link rel="canonical" href="https://razaofinancas.com.br/ferias.html">
+<meta name="description" content="Calcule o valor líquido das férias CLT: dias de descanso, terço constitucional, abono pecuniário (venda de 1/3), INSS e IRRF com as tabelas de 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Código do Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="top">
+      <a href="/" class="brand">
+      <span class="mark">R</span>
+      <span class="tag">Razão · ferramentas financeiras</span>
+    </a>
+    <nav class="sitenav">
+        <a href="/">Início</a>
+        <a href="juros-compostos.html">Juros compostos</a>
+        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+        <a href="financiamento-trator.html">Financiamento Trator</a>
+        <a href="cet-credito-rural.html">CET Crédito Rural</a>
+        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+        <a href="amortizacao-extra.html">Amortização Extra</a>
+        <a href="emprestimo-pessoal.html">Empréstimo</a>
+        <a href="independencia-financeira.html">Independência Financeira</a>
+        <a href="preco-medio.html">Preço Médio</a>
+        <a href="salario-liquido.html">Salário Líquido</a>
+        <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
+        <a href="decimo-terceiro.html">Décimo Terceiro</a>
+        <a href="ferias.html" class="active" aria-current="page">Férias</a>
+        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+        <a href="conversor-moedas.html">Conversor de Moedas</a>
+        <a href="cripto-imposto.html">Cripto Imposto</a>
+        <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <a href="artigos.html">Artigos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Calculadora</div>
+    <h1>Férias CLT com terço constitucional</h1>
+    <p class="lede">Calcule quanto cai na conta antes de sair de férias: o valor dos dias de descanso, o terço constitucional, o abono se você vender parte das férias, e os descontos de INSS e Imposto de Renda. O pagamento deve ser feito até 2 dias antes do início do descanso.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Dados das férias</h2>
+      <p class="sub">Preencha com os dados do seu contrato. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
+
+      <label for="fe-salario">Salário bruto mensal (R$)</label>
+      <input type="number" id="fe-salario" value="3000" min="0" step="50">
+
+      <label for="fe-variaveis">Média mensal de variáveis habituais (R$)</label>
+      <input type="number" id="fe-variaveis" value="0" min="0" step="50">
+
+      <label for="fe-dias">Dias de férias que vai gozar (descansar)</label>
+      <input type="number" id="fe-dias" value="30" min="0" max="30" step="1">
+
+      <label for="fe-abono">Dias vendidos — abono pecuniário (0 a 10)</label>
+      <input type="number" id="fe-abono" value="0" min="0" max="10" step="1">
+
+      <label for="fe-dependentes">Número de dependentes (para o IRRF)</label>
+      <input type="number" id="fe-dependentes" value="0" min="0" step="1">
+
+      <button type="button" class="primary" id="fe-calc">Calcular férias</button>
+    </div>
+
+    <div class="ledger">
+      <h2>Resultado estimado</h2>
+      <div class="ledger-row"><span class="label">Férias dos dias de descanso</span><span class="fill"></span><span class="val" id="fe-r-ferias">—</span></div>
+      <div class="ledger-row"><span class="label">Terço constitucional (1/3)</span><span class="fill"></span><span class="val" id="fe-r-terco">—</span></div>
+      <div class="ledger-row"><span class="label">Abono pecuniário (dias vendidos)</span><span class="fill"></span><span class="val" id="fe-r-abono">—</span></div>
+      <div class="ledger-row"><span class="label">Terço sobre o abono</span><span class="fill"></span><span class="val" id="fe-r-terco-abono">—</span></div>
+      <div class="ledger-row"><span class="label">Total bruto</span><span class="fill"></span><span class="val" id="fe-r-bruto">—</span></div>
+      <div class="ledger-row cost"><span class="label">INSS sobre férias + terço</span><span class="fill"></span><span class="val" id="fe-r-inss">—</span></div>
+      <div class="ledger-row cost"><span class="label">IRRF das férias</span><span class="fill"></span><span class="val" id="fe-r-irrf">—</span></div>
+      <div class="ledger-row total"><span class="label">Total líquido a receber</span><span class="fill"></span><span class="val" id="fe-r-liquido">—</span></div>
+      <div class="ledger-row"><span class="label">Depósito de FGTS da empresa (8%)</span><span class="fill"></span><span class="val" id="fe-r-fgts">—</span></div>
+      <p class="muted" id="fe-r-nota"></p>
+    </div>
+  </div>
+
+  <article class="copy">
+    <h2>Como funcionam as férias na CLT</h2>
+    <p>Todo trabalhador com carteira assinada tem direito a férias remuneradas depois de cada período de 12 meses de trabalho, o chamado período aquisitivo, conforme os artigos 129 a 145 da CLT. A empresa deve conceder o descanso nos 12 meses seguintes, o período concessivo, e quem define a data é o empregador, embora na prática muita empresa combine o período com o funcionário. O direito padrão é de 30 dias corridos, mas faltas não justificadas durante o período aquisitivo podem reduzir esse total: até 5 faltas mantêm os 30 dias; de 6 a 14 faltas, caem para 24 dias; de 15 a 23 faltas, 18 dias; e de 24 a 32 faltas, apenas 12 dias. Acima disso, perde-se o direito às férias daquele período.</p>
+    <p>Sobre a remuneração das férias incide o terço constitucional, um adicional de pelo menos um terço garantido pelo artigo 7º, inciso XVII, da Constituição. É esse adicional que faz o valor das férias ser maior que o salário do mês: quem tira 30 dias recebe o equivalente a um salário inteiro mais um terço dele, antes dos descontos. O pagamento das férias, junto com o terço e com o abono se houver venda de dias, deve ser feito até 2 dias antes do início do descanso, conforme o artigo 145 da CLT. Se a empresa atrasar esse prazo, a jurisprudência prevê o pagamento em dobro da remuneração de férias, então vale guardar o recibo com a data do depósito.</p>
+    <p>As férias também podem ser fracionadas em até três períodos, desde que um deles tenha pelo menos 14 dias corridos e os demais pelo menos 5 dias cada, com concordância do trabalhador. E existe a possibilidade de vender parte do descanso: o abono pecuniário, previsto no artigo 143 da CLT, permite converter até um terço do período de férias em dinheiro. Com 30 dias de direito, são no máximo 10 dias vendidos e 20 dias de descanso. A decisão de vender é do empregado, que deve pedir até 15 dias antes do fim do período aquisitivo; a empresa não pode obrigar ninguém a vender, nem recusar o pedido feito dentro do prazo. Esta calculadora cobre os três cenários: férias integrais de 30 dias, férias com venda de parte dos dias e férias proporcionais, bastando informar quantos dias serão de descanso e quantos serão vendidos.</p>
+    <p class="muted">Por Equipe Razão Finanças · Atualizado em 21 de dezembro de 2026 · Simulação educativa: não substitui o recibo de férias oficial da empresa nem a orientação de um contador.</p>
+
+    <h2>Como usar a calculadora, campo a campo</h2>
+    <p><strong>Salário bruto mensal.</strong> Informe o salário registrado em carteira, antes de qualquer desconto, no valor vigente no mês das férias. Se você recebe adicionais fixos todo mês, como insalubridade, periculosidade ou adicional noturno habitual, some esses valores ao salário, porque eles fazem parte da remuneração de férias. Não use o salário líquido: partir do valor já descontado subestima todas as parcelas, inclusive o terço constitucional.</p>
+    <p><strong>Média mensal de variáveis habituais.</strong> Horas extras, comissões, gorjetas e adicional noturno variável entram nas férias pela média do período aquisitivo. Some os valores variáveis recebidos nos 12 meses do período aquisitivo, divida por 12 e informe essa média mensal neste campo. Se o seu salário é totalmente fixo, deixe o campo em zero. Quem tem remuneração variável costuma estranhar o recibo justamente por esquecer essa média: ela aumenta tanto o valor dos dias quanto o terço e o abono.</p>
+    <p><strong>Dias de férias que vai gozar.</strong> Informe quantos dias você efetivamente vai descansar neste período. Para férias integrais sem venda, são 30 dias. Vendendo 10 dias, são 20 dias de descanso. Se as férias forem proporcionais, por exemplo 15 dias por ter trabalhado metade do período aquisitivo, ou fracionadas em um período de 14 dias, informe exatamente os dias deste descanso. O cálculo divide a remuneração por 30 e multiplica pelos dias informados, que é a forma padrão de apuração mensal.</p>
+    <p><strong>Dias vendidos, o abono pecuniário.</strong> Informe quantos dias você vendeu, de 0 a 10. O limite legal é um terço do período de férias a que você tem direito: 10 dias quando o direito é de 30, 5 dias quando o direito é de 15, e assim por diante. A soma dos dias de descanso com os dias vendidos não pode passar do seu direito total, e a calculadora limita essa soma a 30 dias. Se não vendeu nenhum dia, deixe em zero e as linhas do abono aparecem zeradas no resultado.</p>
+    <p><strong>Número de dependentes.</strong> Cada dependente declarado para fins de Imposto de Renda reduz a base de cálculo do IRRF em R$ 189,59 nas tabelas de 2026. Informe o mesmo número que consta na sua ficha de registro na empresa. Dependentes não alteram o desconto de INSS, apenas o do Imposto de Renda.</p>
+
+    <h2>As fórmulas matemáticas usadas</h2>
+    <p><strong>Remuneração de férias = salário bruto + média mensal de variáveis.</strong> É essa remuneração que serve de base para todas as parcelas. <strong>Valor dos dias de descanso = remuneração ÷ 30 × dias de gozo.</strong> Com remuneração de R$ 3.000,00 e 30 dias, são R$ 3.000,00 ÷ 30 × 30 = R$ 3.000,00. Com 20 dias de descanso, seriam R$ 2.000,00.</p>
+    <p><strong>Terço constitucional = valor dos dias de descanso ÷ 3.</strong> No exemplo de 30 dias, R$ 3.000,00 ÷ 3 = R$ 1.000,00, e o bruto das férias gozadas fica em R$ 4.000,00. Repare que o terço incide sobre o valor dos dias efetivamente gozados nesta calculadora, e a parte correspondente aos dias vendidos aparece separada como terço sobre o abono. Somando as duas partes, o terço total continua sendo um terço do período inteiro de direito, que é o ponto que muita folha de pagamento erra ao vender dias.</p>
+    <p><strong>Abono pecuniário = remuneração ÷ 30 × dias vendidos</strong>, e o <strong>terço sobre o abono</strong> é esse valor dividido por 3. Vendendo 10 dias com remuneração de R$ 3.000,00, o abono é de R$ 1.000,00 e o terço sobre ele, de R$ 333,33. O tratamento tributário aqui é diferente e importante: o abono pecuniário em si tem natureza indenizatória e é isento de INSS e de Imposto de Renda, conforme o artigo 144 da CLT e a legislação previdenciária. Já o terço constitucional pago sobre o abono, segundo a Solução de Consulta COSIT 209/2021 da Receita Federal, é tributado pelo Imposto de Renda, embora continue fora da base do INSS. Esta calculadora segue exatamente essa regra: o INSS incide só sobre férias gozadas mais o terço do gozo, e o IRRF incide sobre férias gozadas, terço do gozo e terço do abono, deixando o abono em si de fora.</p>
+    <p><strong>INSS</strong> é calculado sobre as férias gozadas mais o terço constitucional, pela tabela progressiva de 2026: 7,5% sobre a parte até R$ 1.621,00, 9% sobre a parte entre R$ 1.621,01 e R$ 2.902,84, 12% sobre a parte entre R$ 2.902,85 e R$ 4.354,27 e 14% sobre a parte entre R$ 4.354,28 e o teto de R$ 8.475,55. Cada alíquota incide só sobre a fatia dentro da faixa, e o desconto máximo é de R$ 988,09. Sobre R$ 4.000,00, a conta é: R$ 1.621,00 × 7,5% = R$ 121,58, mais R$ 1.281,84 × 9% = R$ 115,37, mais R$ 1.097,16 × 12% = R$ 131,66, totalizando R$ 368,60 com os arredondamentos. As férias gozadas e o terço têm natureza salarial, e o STF confirmou a incidência de contribuição previdenciária sobre o terço de férias gozadas, então esse desconto é esperado no recibo.</p>
+    <p><strong>IRRF</strong> das férias é calculado separadamente do salário do mês, sobre o rendimento tributável das férias, sem somar com os demais rendimentos pagos naquele mês, e depois entra no ajuste anual como antecipação do imposto. A base de cálculo é o rendimento tributável menos o INSS e menos R$ 189,59 por dependente. A calculadora compara esse resultado com o desconto simplificado mensal de R$ 607,20 e usa o que gerar o menor imposto, o mesmo critério da nossa <a href="salario-liquido.html">calculadora de salário líquido</a>. Sobre a base aplica-se a tabela mensal de 2026: isenção até R$ 2.428,80, 7,5% até R$ 2.826,65 com dedução de R$ 182,16, 15% até R$ 3.751,05 com dedução de R$ 394,16, 22,5% até R$ 4.664,68 com dedução de R$ 675,49 e 27,5% acima disso com dedução de R$ 908,73. Depois entra a redução do Imposto de Renda da Lei 15.270/2025: para rendimento tributável de até R$ 5.000,00, o imposto é zerado; entre R$ 5.000,01 e R$ 7.350,00, aplica-se uma redução parcial de R$ 978,62 − 0,133145 × rendimento. É essa redução que faz, em 2026, a maioria dos trabalhadores não pagar IRRF sobre as férias.</p>
+    <p><strong>Total líquido a receber = total bruto − INSS − IRRF.</strong> Além disso, a empresa deposita 8% de FGTS sobre as férias gozadas e o terço na conta vinculada do trabalhador; sobre o abono e o terço do abono não há depósito de FGTS. Esse depósito não é desconto do funcionário e não reduz o valor recebido, mas a calculadora mostra o valor em linha separada para você conferir o extrato do fundo sem confundir com desconto no recibo.</p>
+
+    <h2>Exemplo completo resolvido passo a passo</h2>
+    <p>Considere um salário bruto de R$ 3.000,00, sem remuneração variável, 30 dias de férias sem venda de dias e nenhum dependente. O valor dos dias é R$ 3.000,00 ÷ 30 × 30 = R$ 3.000,00. O terço constitucional é R$ 3.000,00 ÷ 3 = R$ 1.000,00, e o total bruto fica em R$ 4.000,00. O INSS sobre esses R$ 4.000,00, calculado faixa a faixa como mostrado acima, é de R$ 368,60. O IRRF seria calculado sobre a base de R$ 4.000,00 − R$ 368,60 = R$ 3.631,40, que pela tabela geraria imposto, mas a redução da Lei 15.270/2025 zera o imposto para rendimentos tributáveis de até R$ 5.000,00, então o IRRF é zero. O total líquido a receber, até 2 dias antes do início do descanso, é R$ 4.000,00 − R$ 368,60 = R$ 3.631,40. Ou seja: você recebe R$ 631,40 a mais do que um salário mensal bruto, mesmo depois do desconto de INSS, por causa do terço constitucional.</p>
+    <p>Agora o mesmo salário vendendo 10 dias: 20 dias de descanso valem R$ 2.000,00, o terço do gozo é de R$ 666,67, o abono pelos 10 dias vendidos é de R$ 1.000,00 e o terço sobre o abono, de R$ 333,33. O total bruto continua sendo R$ 4.000,00, porque o terço incide sobre o período inteiro, repartido entre a parte gozada e a vendida. Mas os descontos caem: o INSS incide só sobre R$ 2.666,67, as férias gozadas mais o terço, e fica em R$ 215,69; o IRRF continua zero pela redução de 2026. O líquido sobe para R$ 3.784,31, ou seja, R$ 152,91 a mais do que tirando os 30 dias, porque o abono é isento. Em compensação, são 10 dias a menos de descanso, e nesses 10 dias você trabalha e recebe também o salário normal do mês. Vender férias é trocar descanso por dinheiro com um pequeno ganho tributário; se vale a pena, depende do seu cansaço e do seu bolso, não só da conta.</p>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Salário</th><th>Descanso</th><th>Vendidos</th><th>Total bruto</th><th>INSS</th><th>IRRF</th><th>Líquido</th></tr></thead>
+        <tbody>
+          <tr><td>R$ 1.621,00</td><td>30 dias</td><td>0</td><td>R$ 2.161,33</td><td>R$ 170,20</td><td>R$ 0,00</td><td>R$ 1.991,13</td></tr>
+          <tr><td>R$ 3.000,00</td><td>30 dias</td><td>0</td><td>R$ 4.000,00</td><td>R$ 368,60</td><td>R$ 0,00</td><td>R$ 3.631,40</td></tr>
+          <tr><td>R$ 3.000,00</td><td>20 dias</td><td>10</td><td>R$ 4.000,00</td><td>R$ 215,69</td><td>R$ 0,00</td><td>R$ 3.784,31</td></tr>
+          <tr><td>R$ 3.000,00</td><td>15 dias</td><td>0</td><td>R$ 2.000,00</td><td>R$ 155,69</td><td>R$ 0,00</td><td>R$ 1.844,31</td></tr>
+          <tr><td>R$ 6.000,00</td><td>30 dias</td><td>0</td><td>R$ 8.000,00</td><td>R$ 921,51</td><td>R$ 1.037,85</td><td>R$ 6.040,64</td></tr>
+          <tr><td>R$ 6.000,00</td><td>20 dias</td><td>10</td><td>R$ 8.000,00</td><td>R$ 548,18</td><td>R$ 394,54</td><td>R$ 7.057,28</td></tr>
+          <tr><td>R$ 10.000,00</td><td>30 dias</td><td>0</td><td>R$ 13.333,33</td><td>R$ 988,09</td><td>R$ 2.486,21</td><td>R$ 9.859,03</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A tabela, calculada sem dependentes e sem média de variáveis, mostra comportamentos importantes. Primeiro, até o rendimento tributável de R$ 5.000,00 o único desconto é o INSS, por causa da redução do Imposto de Renda vigente em 2026. Segundo, vender 10 dias mantém o mesmo total bruto, mas aumenta o líquido, porque o abono sai da base do INSS e do IRRF: com salário de R$ 6.000,00, o líquido salta de R$ 6.040,64 para R$ 7.057,28, uma diferença de mais de mil reais, em troca de 10 dias de descanso. Terceiro, o INSS tem teto: com salário de R$ 10.000,00, o desconto para em R$ 988,09, enquanto o IRRF continua crescendo, porque as férias de 30 dias geram um rendimento tributável de R$ 13.333,33 em um único recibo. Quarto, férias proporcionais seguem a mesma lógica em escala menor: 15 dias com salário de R$ 3.000,00 geram bruto de R$ 2.000,00 e líquido de R$ 1.844,31. Na rescisão do contrato, as férias vencidas e proporcionais também são pagas com o terço, como mostramos na <a href="rescisao-trabalhista.html">calculadora de rescisão trabalhista</a>, e o décimo terceiro tem conta própria na <a href="decimo-terceiro.html">calculadora de décimo terceiro</a>.</p>
+
+    <h2>Erros comuns ao conferir o recibo de férias</h2>
+    <ul>
+      <li><strong>Esperar receber só o salário do mês.</strong> As férias de 30 dias valem um salário mais um terço, antes dos descontos. Se o recibo mostra só o salário, provavelmente falta o terço constitucional.</li>
+      <li><strong>Usar o salário líquido como base.</strong> Todas as parcelas partem da remuneração bruta, somada aos adicionais fixos e à média das variáveis. Partir do líquido subestima dias, terço e abono.</li>
+      <li><strong>Esquecer a média de horas extras e comissões.</strong> Remuneração variável habitual integra as férias pela média do período aquisitivo. Quem só olha o salário fixo não entende o valor do recibo.</li>
+      <li><strong>Achar que o terço incide só sobre os dias gozados ao vender férias.</strong> O terço é calculado sobre o período inteiro de direito: a parte dos dias gozados e a parte dos dias vendidos aparecem separadas no recibo, mas somadas equivalem ao terço dos 30 dias.</li>
+      <li><strong>Esperar desconto de INSS sobre o abono.</strong> O abono pecuniário é isento de INSS e de Imposto de Renda. Só o terço sobre o abono paga IRRF, pela regra da Receita Federal, e mesmo assim continua fora do INSS. Desconto sobre o abono inteiro é erro da folha.</li>
+      <li><strong>Somar as férias com o salário do mês para o Imposto de Renda.</strong> O IRRF das férias é calculado separadamente dos demais rendimentos do mês. Somar tudo infla a alíquota e faz o desconto parecer maior do que o correto.</li>
+      <li><strong>Confundir o adiantamento com salário extra.</strong> O valor das férias é pago antes do descanso, mas corresponde aos dias em que você estará fora. No mês do retorno, o salário vem proporcional aos dias trabalhados, e quem gastou tudo nas férias sente o aperto. Planeje o caixa dos dois meses juntos.</li>
+      <li><strong>Ignorar o prazo de pagamento.</strong> O dinheiro deve cair até 2 dias antes do início das férias. Pagamento atrasado pode gerar direito ao valor em dobro, então confira a data do depósito em relação ao primeiro dia de descanso.</li>
+      <li><strong>Ignorar a redução do IRRF de 2026.</strong> Com a Lei 15.270/2025, rendimento tributável de férias de até R$ 5.000,00 não paga Imposto de Renda, e até R$ 7.350,00 paga menos do que a tabela tradicional indicaria. Comparar com recibos de anos anteriores sem considerar isso gera confusão.</li>
+    </ul>
+
+    <h2>Limitações desta calculadora</h2>
+    <p>Esta é uma estimativa educativa com as tabelas de INSS e IRRF de 2026 e a redução do Imposto de Renda da Lei 15.270/2025, nos mesmos critérios da nossa calculadora de salário líquido. A média de variáveis é a informada por você; a empresa apura a média oficial com os valores efetivamente pagos no período aquisitivo, e pequenas diferenças de arredondamento e de apuração são normais. A calculadora não verifica se o seu direito é de 30, 24, 18 ou 12 dias por causa de faltas, nem se os dias vendidos respeitam o limite de um terço do seu direito total além do teto de 10 dias e da soma máxima de 30 dias: informe os dias conforme o seu direito real. Férias coletivas, férias em dobro por atraso da concessão, adiantamento da primeira parcela do décimo terceiro junto com as férias, pensão alimentícia judicial, empréstimos consignados e outros descontos autorizados podem alterar o líquido e não são calculados automaticamente aqui. Trabalhadores domésticos, rurais, avulsos, intermitentes e servidores públicos têm regras próprias que podem diferir. As tabelas mudam com reajustes do salário mínimo e alterações na legislação, então confira o ano das tabelas antes de comparar com recibos antigos.</p>
+    <p>O valor oficial é sempre o do recibo de férias e do demonstrativo de pagamento da empresa. Se encontrar diferença relevante, peça ao departamento pessoal a memória de cálculo, com a média de variáveis utilizada, os dias de direito e a separação entre férias gozadas, terço, abono e terço do abono; a maioria das divergências se resolve nessa conferência. Para planejar o uso do dinheiro, combine o resultado com a <a href="juros-compostos.html">calculadora de juros compostos</a> para ver quanto o terço renderia se fosse guardado, e evite antecipar férias ou décimo terceiro no banco sem comparar o custo na <a href="emprestimo-pessoal.html">calculadora de empréstimo pessoal</a>, porque a antecipação cobra juros sobre um valor que você receberia de graça em poucas semanas. Outros guias estão na página de <a href="artigos.html">artigos e guias financeiros</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Quanto recebo de férias com salário de R$ 3.000?</h3>
+    <p>Tirando 30 dias sem vender nenhum, o bruto é de R$ 4.000,00, sendo R$ 3.000,00 dos dias e R$ 1.000,00 do terço constitucional. Descontado o INSS de R$ 368,60 e com IRRF zero pela redução de 2026, o líquido é de R$ 3.631,40, pago até 2 dias antes do início do descanso.</p>
+    <h3>Vale a pena vender 10 dias de férias?</h3>
+    <p>Financeiramente, vender aumenta o líquido do recibo, porque o abono é isento de INSS e de Imposto de Renda: com salário de R$ 3.000,00, o líquido sobe de R$ 3.631,40 para R$ 3.784,31, e você ainda recebe o salário normal pelos 10 dias trabalhados. O custo é descansar 20 dias em vez de 30. Se o orçamento está apertado, a venda ajuda; se o cansaço está alto, o descanso integral costuma valer mais que a diferença.</p>
+    <h3>O abono pecuniário tem desconto de INSS e Imposto de Renda?</h3>
+    <p>O abono em si, não: ele é isento dos dois. O terço constitucional pago sobre o abono também não paga INSS, mas paga Imposto de Renda, conforme a Solução de Consulta COSIT 209/2021 da Receita Federal. Esta calculadora já aplica essa regra, e é por isso que, ao vender dias, os descontos caem mesmo com o mesmo total bruto.</p>
+    <h3>Quando o dinheiro das férias cai na conta?</h3>
+    <p>Até 2 dias antes do início do descanso, conforme o artigo 145 da CLT, incluindo terço e abono se houver. Se a empresa pagar depois desse prazo, a jurisprudência prevê o pagamento em dobro da remuneração de férias. Guarde o recibo e o comprovante de depósito com as datas.</p>
+    <h3>Quem tem faltas perde dias de férias?</h3>
+    <p>Pode perder. Até 5 faltas não justificadas no período aquisitivo mantêm os 30 dias; de 6 a 14 faltas, o direito cai para 24 dias; de 15 a 23, para 18 dias; e de 24 a 32, para 12 dias. Informe na calculadora os dias do seu direito real, já descontada essa redução, se for o seu caso.</p>
+    <h3>Posso receber a primeira parcela do décimo terceiro junto com as férias?</h3>
+    <p>Pode, se pedir à empresa ainda em janeiro do ano correspondente. Nesse caso, metade do décimo terceiro estimado cai junto com o pagamento das férias, sem desconto, e a segunda parcela segue o prazo normal de dezembro. Calcule esse valor na nossa calculadora de décimo terceiro e some ao líquido das férias para planejar o caixa.</p>
+  </article>
+
+  <footer class="sitefoot">
+    <div class="footer-links">
+      <a href="sobre.html">Quem Somos</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Razão — feito com HTML, CSS e JS puro.</span>
+      <span id="footYear"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const footYearEl = document.getElementById('footYear');
+  if (footYearEl) {
+    footYearEl.textContent = new Date().getFullYear();
+  }
+
+  function formatarBRL(valor) {
+    return (valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function arredondar(valor) {
+    return Math.round((valor + 1e-9) * 100) / 100;
+  }
+
+  // Tabelas de 2026, as mesmas da calculadora de salário líquido
+  function calcularINSS(base) {
+    const faixas = [
+      { ate: 1621.00, taxa: 0.075 },
+      { ate: 2902.84, taxa: 0.09 },
+      { ate: 4354.27, taxa: 0.12 },
+      { ate: 8475.55, taxa: 0.14 }
+    ];
+    let restante = Math.min(Math.max(base, 0), 8475.55);
+    let anterior = 0;
+    let total = 0;
+    for (const f of faixas) {
+      if (restante <= anterior) break;
+      const larguraFaixa = f.ate - anterior;
+      const valorFaixa = Math.min(restante - anterior, larguraFaixa);
+      if (valorFaixa > 0) total += valorFaixa * f.taxa;
+      anterior = f.ate;
+    }
+    return arredondar(Math.min(total, 988.09));
+  }
+
+  function calcularIRRFTabela(base) {
+    if (base <= 2428.80) return 0;
+    if (base <= 2826.65) return base * 0.075 - 182.16;
+    if (base <= 3751.05) return base * 0.15 - 394.16;
+    if (base <= 4664.68) return base * 0.225 - 675.49;
+    return base * 0.275 - 908.73;
+  }
+
+  // IRRF das férias calculado em separado do salário do mês, com
+  // desconto simplificado comparado e redução da Lei 15.270/2025
+  // sobre o rendimento tributável das férias
+  function calcularIRRFFerias(rendimentoTributavel, inss, dependentes) {
+    if (rendimentoTributavel <= 5000) return 0;
+    const baseLegal = Math.max(0, rendimentoTributavel - inss - dependentes * 189.59);
+    const baseSimplificada = Math.max(0, rendimentoTributavel - 607.20);
+    let irrf = Math.min(
+      Math.max(0, calcularIRRFTabela(baseLegal)),
+      Math.max(0, calcularIRRFTabela(baseSimplificada))
+    );
+    if (rendimentoTributavel <= 7350) {
+      const reducao = Math.max(0, 978.62 - rendimentoTributavel * 0.133145);
+      irrf = Math.max(0, irrf - reducao);
+    }
+    return arredondar(irrf);
+  }
+
+  function numero(id) {
+    const el = document.getElementById(id);
+    return el ? (parseFloat(el.value) || 0) : 0;
+  }
+
+  function calcular() {
+    const salario = Math.max(0, numero('fe-salario'));
+    const variaveis = Math.max(0, numero('fe-variaveis'));
+    const dias = Math.min(30, Math.max(0, numero('fe-dias')));
+    // Abono limitado a 10 dias e à soma máxima de 30 dias de direito
+    const diasAbono = Math.min(10, Math.max(0, numero('fe-abono')), Math.max(0, 30 - dias));
+    const dependentes = Math.max(0, Math.floor(numero('fe-dependentes')));
+
+    const remuneracao = salario + variaveis;
+    const ferias = arredondar(remuneracao / 30 * dias);
+    const terco = arredondar(ferias / 3);
+    const abono = arredondar(remuneracao / 30 * diasAbono);
+    const tercoAbono = arredondar(abono / 3);
+    const bruto = arredondar(ferias + terco + abono + tercoAbono);
+
+    // INSS só sobre férias gozadas + terço; abono e terço do abono fora
+    const inss = calcularINSS(ferias + terco);
+    // IRRF sobre férias + terço + terço do abono; abono isento
+    // (Solução de Consulta COSIT 209/2021)
+    const irrf = calcularIRRFFerias(ferias + terco + tercoAbono, inss, dependentes);
+    const liquido = arredondar(bruto - inss - irrf);
+    const fgts = arredondar((ferias + terco) * 0.08);
+
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set('fe-r-ferias', formatarBRL(ferias));
+    set('fe-r-terco', formatarBRL(terco));
+    set('fe-r-abono', formatarBRL(abono));
+    set('fe-r-terco-abono', formatarBRL(tercoAbono));
+    set('fe-r-bruto', formatarBRL(bruto));
+    set('fe-r-inss', '− ' + formatarBRL(inss));
+    set('fe-r-irrf', '− ' + formatarBRL(irrf));
+    set('fe-r-liquido', formatarBRL(liquido));
+    set('fe-r-fgts', formatarBRL(fgts));
+    set('fe-r-nota', 'Pagamento até 2 dias antes do início das férias. O abono é isento de INSS e IRRF; o terço sobre o abono paga IRRF, sem INSS. O FGTS é depósito da empresa sobre férias + terço, não desconto seu.');
+  }
+
+  const campos = document.querySelectorAll('#fe-salario, #fe-variaveis, #fe-dias, #fe-abono, #fe-dependentes');
+  campos.forEach(campo => {
+    campo.addEventListener('input', calcular);
+    campo.addEventListener('change', calcular);
+  });
+
+  const btn = document.getElementById('fe-calc');
+  if (btn) btn.addEventListener('click', calcular);
+
+  calcular();
+});
+</script>
+</body>
+</html>
