@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+<title>Calculadora de Seguro-Desemprego 2026 — Valor da Parcela e Quantidade — Razão</title>
+<link rel="canonical" href="https://razaofinancas.com.br/seguro-desemprego.html">
+<meta name="description" content="Calcule o seguro-desemprego 2026: valor da parcela pela média dos 3 últimos salários, número de parcelas, piso de R$ 1.621,00 e teto de R$ 2.518,65, com as regras e prazos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Código do Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="top">
+      <a href="/" class="brand">
+      <span class="mark">R</span>
+      <span class="tag">Razão · ferramentas financeiras</span>
+    </a>
+    <nav class="sitenav">
+        <a href="/">Início</a>
+        <a href="juros-compostos.html">Juros compostos</a>
+        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+        <a href="financiamento-trator.html">Financiamento Trator</a>
+        <a href="cet-credito-rural.html">CET Crédito Rural</a>
+        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+        <a href="amortizacao-extra.html">Amortização Extra</a>
+        <a href="emprestimo-pessoal.html">Empréstimo</a>
+        <a href="independencia-financeira.html">Independência Financeira</a>
+        <a href="preco-medio.html">Preço Médio</a>
+        <a href="salario-liquido.html">Salário Líquido</a>
+        <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
+        <a href="decimo-terceiro.html">Décimo Terceiro</a>
+        <a href="ferias.html">Férias</a>
+        <a href="consorcio.html">Consórcio</a>
+        <a href="seguro-desemprego.html" class="active" aria-current="page">Seguro-Desemprego</a>
+        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+        <a href="conversor-moedas.html">Conversor de Moedas</a>
+        <a href="cripto-imposto.html">Cripto Imposto</a>
+        <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <a href="artigos.html">Artigos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Calculadora</div>
+    <h1>Seguro-desemprego 2026: quanto você recebe e por quantos meses</h1>
+    <p class="lede">Estime o valor da parcela e o número de parcelas do seguro-desemprego com a tabela oficial de 2026: piso de R$ 1.621,00, teto de R$ 2.518,65 e cálculo pela média dos três últimos salários. É uma estimativa para planejar o orçamento: quem concede o benefício é o governo, após analisar o seu pedido.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Seus dados</h2>
+      <p class="sub">Informe os salários brutos dos três meses anteriores à dispensa. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
+
+      <label for="sd-sal1">Salário bruto do 1º dos últimos 3 meses (R$)</label>
+      <input type="number" id="sd-sal1" value="3000" min="0" step="50">
+
+      <label for="sd-sal2">Salário bruto do 2º dos últimos 3 meses (R$)</label>
+      <input type="number" id="sd-sal2" value="3000" min="0" step="50">
+
+      <label for="sd-sal3">Salário bruto do último mês antes da dispensa (R$)</label>
+      <input type="number" id="sd-sal3" value="3000" min="0" step="50">
+
+      <label for="sd-meses">Meses trabalhados com carteira nos últimos 36 meses</label>
+      <input type="number" id="sd-meses" value="24" min="0" max="36" step="1">
+
+      <label for="sd-solicitacao">Esta é qual solicitação do benefício?</label>
+      <select id="sd-solicitacao">
+        <option value="1" selected>1ª solicitação</option>
+        <option value="2">2ª solicitação</option>
+        <option value="3">3ª solicitação em diante</option>
+      </select>
+
+      <button type="button" class="primary" id="sd-calc">Calcular seguro-desemprego</button>
+    </div>
+
+    <div class="ledger">
+      <h2>Resultado estimado</h2>
+      <div class="ledger-row"><span class="label">Média dos 3 últimos salários</span><span class="fill"></span><span class="val" id="sd-r-media">—</span></div>
+      <div class="ledger-row"><span class="label">Faixa da tabela de 2026 aplicada</span><span class="fill"></span><span class="val" id="sd-r-faixa">—</span></div>
+      <div class="ledger-row total"><span class="label">Valor estimado de cada parcela</span><span class="fill"></span><span class="val" id="sd-r-parcela">—</span></div>
+      <div class="ledger-row"><span class="label">Número estimado de parcelas</span><span class="fill"></span><span class="val" id="sd-r-qtd">—</span></div>
+      <div class="ledger-row"><span class="label">Total estimado do benefício</span><span class="fill"></span><span class="val" id="sd-r-total">—</span></div>
+      <p class="muted" id="sd-r-nota"></p>
+    </div>
+  </div>
+
+  <article class="copy">
+    <h2>O que é o seguro-desemprego e quem tem direito</h2>
+    <p>O seguro-desemprego é uma assistência financeira temporária paga pelo governo federal a quem perdeu o emprego sem ter pedido demissão, prevista na Lei nº 7.998/1990. A ideia é simples: dar um fôlego de alguns meses, com parcelas mensais, enquanto a pessoa procura um novo trabalho. Ele não substitui o salário inteiro, porque a parcela é calculada por faixas e tem um teto, e também não é um benefício permanente: são de 3 a 5 parcelas, conforme o tempo trabalhado e quantas vezes você já pediu o benefício antes. Entender essas duas contas, o valor da parcela e a quantidade de parcelas, é o que permite planejar o orçamento dos meses seguintes à dispensa sem contar com dinheiro que não vai cair.</p>
+    <p>Para o trabalhador formal, com carteira assinada, os requisitos básicos precisam ser cumpridos todos ao mesmo tempo. Primeiro, ter sido dispensado sem justa causa, incluindo a rescisão indireta reconhecida quando o empregador comete falta grave; quem pede demissão ou é dispensado por justa causa não tem direito. Segundo, ter recebido salário por um tempo mínimo antes da dispensa, a chamada carência, que muda conforme o número da solicitação: na primeira vez, pelo menos 12 salários nos últimos 18 meses; na segunda, pelo menos 9 salários nos últimos 12 meses; da terceira em diante, salários em cada um dos 6 meses imediatamente anteriores à dispensa. Terceiro, estar desempregado e não ter renda própria suficiente para se manter e manter a família. Quarto, não estar recebendo benefício previdenciário de prestação continuada, como aposentadoria, com as exceções previstas em lei, como o auxílio-acidente.</p>
+    <p>O prazo para pedir é outro ponto que derruba muita gente: o requerimento deve ser feito do 7º ao 120º dia depois da dispensa. Antes do sétimo dia o sistema ainda não aceita; depois do centésimo vigésimo, o direito em geral se perde. O pedido é gratuito e feito pelos canais oficiais: aplicativo Carteira de Trabalho Digital, portal gov.br, telefone 158 ou atendimento presencial agendado, como nas unidades do SINE. A empresa entrega na dispensa o requerimento do seguro-desemprego, com um número que identifica o pedido, e comunica a dispensa ao governo; você conclui a solicitação com a sua conta gov.br. Desconfie de qualquer site ou pessoa cobrando para "dar entrada" no benefício ou pedindo sua senha: o pedido oficial não custa nada e ninguém precisa da sua senha para fazê-lo.</p>
+    <p class="muted">Por Equipe Razão Finanças · Atualizado em 21 de dezembro de 2026 · Estimativa educativa com a tabela oficial de 2026, vigente desde 11 de janeiro de 2026. A concessão, o valor e a quantidade de parcelas são definidos pelo Ministério do Trabalho e Emprego na análise do pedido.</p>
+
+    <h2>Como usar a calculadora, campo a campo</h2>
+    <p><strong>Salários brutos dos últimos 3 meses.</strong> Informe o salário bruto, antes dos descontos de INSS e imposto de renda, de cada um dos três meses anteriores à dispensa, um em cada campo. Use os valores do holerite ou da carteira de trabalho, incluindo adicionais fixos que fazem parte da remuneração, como insalubridade, periculosidade e a média de horas extras habituais, quando constarem. Não use o salário líquido que caía na conta, porque a média oficial é sobre o salário bruto, e usar o líquido subestima a parcela. Se o salário foi o mesmo nos três meses, repita o valor nos três campos. Se você trabalhou menos de três meses no último emprego, mas cumpre a carência com empregos anteriores, a apuração oficial tem regras próprias para os meses disponíveis; nesta calculadora, informe os salários que recebeu e trate o resultado como aproximação.</p>
+    <p><strong>Meses trabalhados com carteira nos últimos 36 meses.</strong> Conte quantos meses você trabalhou com carteira assinada nos 36 meses anteriores à dispensa, somando todos os empregos desse período, não só o último. É esse número, combinado com o número da solicitação, que define se são 3, 4 ou 5 parcelas. Fração de mês igual ou superior a 15 dias conta como mês inteiro para esse fim. Por exemplo, quem trabalhou 14 meses num emprego e 10 meses em outro, dentro dos últimos 36 meses, soma 24 meses. Quem passou longos períodos sem carteira nesse intervalo deve contar só os meses com vínculo formal.</p>
+    <p><strong>Número da solicitação.</strong> Escolha se esta é a primeira vez que você pede o seguro-desemprego, a segunda, ou a terceira em diante. Isso muda duas coisas: a carência exigida, explicada acima, e a tabela de quantidade de parcelas. Na primeira solicitação, o mínimo para ter direito é maior, 12 meses, e o benefício já começa com 4 parcelas. Na segunda, o mínimo cai para 9 meses, com 3 parcelas nessa faixa inicial. Da terceira em diante, bastam 6 meses, também com 3 parcelas no início. Se você não lembra quantas vezes já pediu, confira o histórico no aplicativo Carteira de Trabalho Digital antes de simular, porque escolher a solicitação errada muda o resultado.</p>
+    <p>Com esses dados, a calculadora mostra a média salarial, a faixa da tabela aplicada, o valor estimado de cada parcela, o número estimado de parcelas e o total do benefício. Se os meses informados ficarem abaixo do mínimo da solicitação escolhida, o resultado avisa que, por essa tabela, ainda não haveria direito, e mostra qual é o mínimo exigido. Lembre que a calculadora não verifica os outros requisitos, como o motivo da dispensa, a existência de renda própria ou benefício do INSS: ela estima valores supondo que você cumpre as condições. A análise oficial cruza os dados da carteira de trabalho, do eSocial e de outros cadastros, e é ela que vale.</p>
+
+    <h2>As fórmulas e a tabela oficial de 2026</h2>
+    <p><strong>Passo 1: média salarial = (salário do mês 1 + salário do mês 2 + salário do mês 3) ÷ 3.</strong> É a média dos salários dos três meses anteriores à dispensa, conforme o artigo 5º da Lei nº 7.998/1990. <strong>Passo 2: aplicar a faixa da tabela</strong> reajustada pelo Ministério do Trabalho e Emprego pela variação do INPC, com vigência desde 11 de janeiro de 2026. Se a média for de até R$ 2.222,17, a parcela é 80% da média, ou seja, média × 0,8. Se a média ficar entre R$ 2.222,18 e R$ 3.703,99, a parcela é R$ 1.777,74 mais 50% do que a média passar de R$ 2.222,17, ou seja, R$ 1.777,74 + (média − R$ 2.222,17) × 0,5. Se a média passar de R$ 3.703,99, a parcela é fixa no teto de R$ 2.518,65, não importa quanto o salário era maior.</p>
+    <p><strong>Passo 3: aplicar o piso.</strong> Nenhuma parcela pode ser menor que o salário mínimo vigente, que em 2026 é de R$ 1.621,00. Isso faz diferença prática na primeira faixa: 80% de uma média de R$ 1.621,00 seriam R$ 1.296,80, mas a parcela paga é o piso de R$ 1.621,00. Na verdade, qualquer média até R$ 2.026,25 gera 80% abaixo ou igual ao piso, então a parcela fica travada em R$ 1.621,00 para uma faixa larga de salários. Só acima dessa média é que os 80% começam a valer de fato. <strong>Passo 4: total estimado = valor da parcela × número de parcelas.</strong> As parcelas são mensais, em geral a cada 30 dias, enquanto você continuar desempregado e cumprindo as condições; se voltar a trabalhar com carteira assinada, o benefício é interrompido.</p>
+    <p>O número de parcelas segue o artigo 4º da mesma lei, combinando meses trabalhados nos últimos 36 meses com o número da solicitação. Na primeira solicitação: 4 parcelas para quem trabalhou de 12 a 23 meses e 5 parcelas para quem trabalhou 24 meses ou mais; abaixo de 12 meses, não há direito. Na segunda solicitação: 3 parcelas de 9 a 11 meses, 4 parcelas de 12 a 23 meses e 5 parcelas com 24 meses ou mais; abaixo de 9, não há direito. Da terceira solicitação em diante: 3 parcelas de 6 a 11 meses, 4 parcelas de 12 a 23 meses e 5 parcelas com 24 meses ou mais; abaixo de 6, não há direito. Repare que 24 meses nos últimos 36 sempre dão o máximo de 5 parcelas, em qualquer solicitação, e que a diferença entre as solicitações está no piso de entrada e na faixa de 3 parcelas.</p>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Média dos 3 salários</th><th>Faixa</th><th>Parcela</th><th>Total em 4 parcelas</th><th>Total em 5 parcelas</th></tr></thead>
+        <tbody>
+          <tr><td>R$ 1.621,00</td><td>1ª, com piso</td><td>R$ 1.621,00</td><td>R$ 6.484,00</td><td>R$ 8.105,00</td></tr>
+          <tr><td>R$ 2.000,00</td><td>1ª, com piso</td><td>R$ 1.621,00</td><td>R$ 6.484,00</td><td>R$ 8.105,00</td></tr>
+          <tr><td>R$ 2.100,00</td><td>1ª</td><td>R$ 1.680,00</td><td>R$ 6.720,00</td><td>R$ 8.400,00</td></tr>
+          <tr><td>R$ 2.222,17</td><td>1ª, limite</td><td>R$ 1.777,74</td><td>R$ 7.110,96</td><td>R$ 8.888,70</td></tr>
+          <tr><td>R$ 3.000,00</td><td>2ª</td><td>R$ 2.166,66</td><td>R$ 8.666,64</td><td>R$ 10.833,30</td></tr>
+          <tr><td>R$ 3.703,99</td><td>2ª, limite</td><td>R$ 2.518,65</td><td>R$ 10.074,60</td><td>R$ 12.593,25</td></tr>
+          <tr><td>R$ 5.000,00</td><td>3ª, teto</td><td>R$ 2.518,65</td><td>R$ 10.074,60</td><td>R$ 12.593,25</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A tabela mostra o desenho do benefício: ele protege proporcionalmente mais quem ganhava menos. Quem tinha média de um salário mínimo recebe parcela igual ao salário, graças ao piso. Quem tinha média de R$ 3.000,00 recebe cerca de 72% da média. Quem tinha média de R$ 5.000,00 ou mais recebe o teto de R$ 2.518,65, pouco mais da metade da média, e quanto maior o salário anterior, menor a reposição proporcional. Por isso, para salários altos, o seguro-desemprego cobre só parte do orçamento, e a reserva de emergência faz a diferença. Para planejar esse período, combine o resultado com a <a href="rescisao-trabalhista.html">calculadora de rescisão trabalhista</a>, que estima o que você recebe na saída, incluindo saldo de salário, aviso prévio, 13º, férias e multa do FGTS.</p>
+
+    <h2>Exemplo completo resolvido passo a passo</h2>
+    <p>Considere uma pessoa dispensada sem justa causa, pedindo o seguro-desemprego pela primeira vez, com salários brutos de R$ 2.800,00, R$ 3.000,00 e R$ 3.200,00 nos três meses anteriores e 24 meses trabalhados com carteira nos últimos 36 meses. A média é (R$ 2.800,00 + R$ 3.000,00 + R$ 3.200,00) ÷ 3 = R$ 9.000,00 ÷ 3 = R$ 3.000,00. Essa média cai na segunda faixa, entre R$ 2.222,18 e R$ 3.703,99. A parcela é R$ 1.777,74 + (R$ 3.000,00 − R$ 2.222,17) × 0,5 = R$ 1.777,74 + R$ 777,83 × 0,5 = R$ 1.777,74 + R$ 388,92 = R$ 2.166,66, com o arredondamento para centavos. Como é a primeira solicitação e foram 24 meses trabalhados, são 5 parcelas. O total estimado é R$ 2.166,66 × 5 = R$ 10.833,30, pagos mês a mês enquanto a pessoa estiver desempregada.</p>
+    <p>Agora mude só o tempo trabalhado: se fossem 18 meses nos últimos 36, na primeira solicitação seriam 4 parcelas, e o total cairia para R$ 2.166,66 × 4 = R$ 8.666,64. Se fossem apenas 10 meses, na primeira solicitação não haveria direito, porque o mínimo é 12; mas se essa fosse a segunda solicitação, 10 meses dariam 3 parcelas, totalizando R$ 6.499,98. E se a média salarial fosse de R$ 6.000,00, a parcela seria o teto de R$ 2.518,65, e não 80% nem metade do salário. Esses contrastes mostram por que os três dados importam: a média define a parcela, e a combinação de meses com número da solicitação define quantas vezes ela cai na conta. Para comparar com o que você recebia trabalhando, veja a <a href="salario-liquido.html">calculadora de salário líquido</a>, e para os valores de férias e 13º proporcionais da rescisão, as calculadoras de <a href="ferias.html">férias</a> e <a href="decimo-terceiro.html">décimo terceiro</a>.</p>
+
+    <h2>Erros comuns que fazem perder ou atrasar o benefício</h2>
+    <ul>
+      <li><strong>Perder o prazo de 7 a 120 dias.</strong> É o erro mais caro: passado o 120º dia da dispensa, em geral não há mais como pedir. Marque a data da dispensa e faça o pedido nas primeiras semanas.</li>
+      <li><strong>Achar que pedido de demissão dá direito.</strong> Não dá. O benefício é para dispensa sem justa causa e rescisão indireta reconhecida. Acordo de demissão nos termos do artigo 484-A da CLT também não dá direito ao seguro-desemprego.</li>
+      <li><strong>Contar só o último emprego.</strong> Os meses para a quantidade de parcelas somam todos os vínculos com carteira nos últimos 36 meses. Esquecer um emprego anterior pode fazer você achar que tem menos parcelas, ou que nem tem direito.</li>
+      <li><strong>Usar o salário líquido na simulação.</strong> A média oficial é sobre o salário bruto. Simular com o líquido faz a parcela parecer menor do que será.</li>
+      <li><strong>Esperar 80% do salário em qualquer faixa.</strong> Os 80% valem só na primeira faixa, e ainda assim o piso pode travar o valor. Acima da média de R$ 3.703,99, a parcela é o teto fixo de R$ 2.518,65, qualquer que seja o salário.</li>
+      <li><strong>Ter renda própria ou benefício do INSS e não declarar.</strong> Renda suficiente para se manter, aposentadoria e outros benefícios continuados podem impedir a concessão, e receber indevidamente gera obrigação de devolver os valores.</li>
+      <li><strong>Voltar a trabalhar com carteira e continuar recebendo.</strong> A admissão em novo emprego interrompe o benefício. As parcelas restantes não são pagas depois; em alguns casos, podem ser retomadas se houver nova dispensa dentro das regras, mas isso é exceção analisada caso a caso.</li>
+      <li><strong>Pagar alguém para dar entrada.</strong> O pedido é gratuito pelos canais oficiais. Quem cobra para protocolar, pede sua senha gov.br ou promete "liberar parcelas bloqueadas" está aplicando golpe.</li>
+      <li><strong>Dados divergentes na carteira de trabalho.</strong> Salário registrado menor que o real, vínculo não baixado ou datas erradas geram divergência na análise e atrasam ou reduzem o benefício. Confira a Carteira de Trabalho Digital e peça correção à empresa se algo estiver errado.</li>
+    </ul>
+
+    <h2>Limitações desta calculadora</h2>
+    <p>Esta calculadora estima valores para o trabalhador formal dispensado sem justa causa, usando a tabela de 2026 vigente desde 11 de janeiro de 2026, com piso de R$ 1.621,00 e teto de R$ 2.518,65. Ela não decide se você tem direito: não verifica motivo da dispensa, carência nos prazos exatos de 18, 12 e 6 meses, renda própria, benefício previdenciário, vínculo como sócio de empresa ou MEI com renda, nem divergências cadastrais. A quantidade de parcelas é estimada só pelos meses nos últimos 36 e pelo número da solicitação; a carência tem janelas próprias, então é possível, por exemplo, ter meses suficientes nos 36 meses e ainda assim não cumprir a carência da primeira solicitação se os salários não estiverem dentro dos últimos 18 meses. Categorias com regras próprias ficam fora do cálculo, como empregado doméstico, trabalhador rural, pescador artesanal no período de defeso e trabalhador resgatado de condição análoga à escravidão, que têm valores e prazos específicos.</p>
+    <p>Também pode haver diferença de centavos por arredondamento e de alguns reais quando o salário dos últimos meses inclui verbas variáveis, mês incompleto, reajuste no meio do período ou apuração oficial com meses disponíveis diferentes dos três informados. O valor que vale é o que aparece na análise do Ministério do Trabalho e Emprego e no aplicativo Carteira de Trabalho Digital. Se o pedido for negado e você entender que cumpre os requisitos, é possível apresentar recurso pelos canais oficiais dentro do prazo informado na notificação, juntando documentos que comprovem o vínculo e a dispensa. Para organizar as contas do período, combine esta estimativa com a rescisão e com os guias da página de <a href="artigos.html">artigos e guias financeiros</a>.</p>
+    <p>Fontes das regras e valores usados: <a href="https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/01/governo-do-brasil-reajusta-valores-do-seguro-desemprego">Governo do Brasil, reajuste dos valores do seguro-desemprego para 2026</a>, com as faixas, o piso e o teto vigentes desde 11 de janeiro de 2026; e <a href="https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/seguro-desemprego/seguro-desemprego-formal">Ministério do Trabalho e Emprego, seguro-desemprego formal</a>, com carências e quantidade de parcelas por solicitação, na forma da Lei nº 7.998/1990.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Qual é o valor mínimo e máximo da parcela em 2026?</h3>
+    <p>O mínimo é o salário mínimo de 2026, R$ 1.621,00, e o máximo, o teto, é R$ 2.518,65. Entre esses dois valores, a parcela sai da média dos três últimos salários aplicada às faixas da tabela oficial: 80% da média até R$ 2.222,17; R$ 1.777,74 mais 50% do excedente entre R$ 2.222,18 e R$ 3.703,99; e o teto fixo acima disso.</p>
+    <h3>Quantas parcelas eu recebo?</h3>
+    <p>De 3 a 5, conforme os meses trabalhados com carteira nos últimos 36 meses e o número da solicitação. Com 24 meses ou mais, são 5 parcelas em qualquer solicitação. Com 12 a 23 meses, são 4. A faixa de 3 parcelas existe na segunda solicitação, de 9 a 11 meses, e da terceira em diante, de 6 a 11 meses. Abaixo do mínimo de cada solicitação, não há direito.</p>
+    <h3>Quem pede demissão tem direito?</h3>
+    <p>Não. O seguro-desemprego é para quem foi dispensado sem justa causa, incluindo a rescisão indireta reconhecida. Pedido de demissão, dispensa por justa causa e acordo de demissão do artigo 484-A da CLT não dão direito ao benefício, embora o acordo pague parte das verbas rescisórias e permita sacar parte do FGTS.</p>
+    <h3>Qual é o prazo para pedir?</h3>
+    <p>Do 7º ao 120º dia depois da dispensa. O pedido é gratuito pelo aplicativo Carteira de Trabalho Digital, pelo portal gov.br, pelo telefone 158 ou em atendimento presencial agendado. Não deixe para o fim do prazo: divergência de dados pode exigir correção e tempo.</p>
+    <h3>Se eu arrumar outro emprego, perco o restante?</h3>
+    <p>A admissão com carteira assinada interrompe o pagamento das parcelas restantes, porque o benefício é para o período de desemprego. Trabalho sem carteira também pode gerar problema se houver renda própria suficiente e não declarada, com risco de ter que devolver valores. Ao ser admitido, o correto é que o benefício cesse.</p>
+    <h3>O valor da calculadora é garantido?</h3>
+    <p>Não. É uma estimativa com a tabela oficial de 2026 e os dados que você informou. A concessão, o valor exato e a quantidade de parcelas são definidos pelo Ministério do Trabalho e Emprego ao analisar o pedido, cruzando carteira de trabalho, eSocial e outros cadastros. Diferenças de centavos por arredondamento são normais; divergência grande indica dado diferente no cadastro oficial.</p>
+  </article>
+
+  <footer class="sitefoot">
+    <div class="footer-links">
+      <a href="sobre.html">Quem Somos</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Razão — feito com HTML, CSS e JS puro.</span>
+      <span id="footYear"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const footYearEl = document.getElementById('footYear');
+  if (footYearEl) {
+    footYearEl.textContent = new Date().getFullYear();
+  }
+
+  function formatarBRL(valor) {
+    return (valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function arredondar(valor) {
+    return Math.round((valor + 1e-9) * 100) / 100;
+  }
+
+  function numero(id) {
+    const el = document.getElementById(id);
+    return el ? (parseFloat(el.value) || 0) : 0;
+  }
+
+  // Tabela oficial 2026, vigente desde 11/01/2026 (MTE):
+  // piso R$ 1.621,00; teto R$ 2.518,65.
+  const PISO = 1621.00;
+  const TETO = 2518.65;
+  const LIMITE1 = 2222.17;
+  const LIMITE2 = 3703.99;
+  const BASE2 = 1777.74;
+
+  function valorParcela(media) {
+    let parcela;
+    let faixa;
+    if (media <= LIMITE1) {
+      parcela = media * 0.8;
+      faixa = '1ª faixa: 80% da média';
+      if (parcela < PISO) faixa = '1ª faixa, com piso do salário mínimo';
+    } else if (media <= LIMITE2) {
+      parcela = BASE2 + (media - LIMITE1) * 0.5;
+      faixa = '2ª faixa: R$ 1.777,74 + 50% do excedente';
+    } else {
+      parcela = TETO;
+      faixa = '3ª faixa: teto do benefício';
+    }
+    parcela = Math.max(PISO, Math.min(TETO, parcela));
+    return { parcela: arredondar(parcela), faixa: faixa };
+  }
+
+  function quantidadeParcelas(meses, solicitacao) {
+    const minimo = solicitacao === 1 ? 12 : (solicitacao === 2 ? 9 : 6);
+    if (meses < minimo) return { qtd: 0, minimo: minimo };
+    if (meses >= 24) return { qtd: 5, minimo: minimo };
+    if (meses >= 12) return { qtd: 4, minimo: minimo };
+    return { qtd: 3, minimo: minimo };
+  }
+
+  function calcular() {
+    const sal1 = Math.max(0, numero('sd-sal1'));
+    const sal2 = Math.max(0, numero('sd-sal2'));
+    const sal3 = Math.max(0, numero('sd-sal3'));
+    const meses = Math.min(36, Math.max(0, Math.floor(numero('sd-meses')) || 0));
+    const solicitacao = Math.min(3, Math.max(1, Math.floor(numero('sd-solicitacao')) || 1));
+
+    const media = arredondar((sal1 + sal2 + sal3) / 3);
+    const resultado = valorParcela(media);
+    const parcelas = quantidadeParcelas(meses, solicitacao);
+    const total = arredondar(resultado.parcela * parcelas.qtd);
+
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set('sd-r-media', formatarBRL(media));
+    set('sd-r-faixa', resultado.faixa);
+    set('sd-r-parcela', formatarBRL(resultado.parcela));
+    set('sd-r-qtd', parcelas.qtd > 0 ? parcelas.qtd + (parcelas.qtd === 1 ? ' parcela' : ' parcelas') : 'Sem direito por esta tabela');
+    set('sd-r-total', formatarBRL(total));
+    if (parcelas.qtd === 0) {
+      set('sd-r-nota', 'Com ' + meses + ' meses trabalhados nos últimos 36, a ' + solicitacao + 'ª solicitação exige no mínimo ' + parcelas.minimo + ' meses, além da carência nos prazos próprios de cada solicitação. O valor da parcela acima é apenas teórico. A concessão depende de análise do Ministério do Trabalho e Emprego; o pedido vai do 7º ao 120º dia após a dispensa, pelos canais oficiais e sem custo.');
+    } else {
+      set('sd-r-nota', 'Estimativa com a tabela oficial de 2026 (piso de R$ 1.621,00 e teto de R$ 2.518,65), supondo dispensa sem justa causa e demais requisitos cumpridos. A concessão, o valor exato e a quantidade de parcelas são definidos pelo Ministério do Trabalho e Emprego na análise do pedido, que deve ser feito do 7º ao 120º dia após a dispensa, pelos canais oficiais e sem custo.');
+    }
+  }
+
+  const campos = document.querySelectorAll('#sd-sal1, #sd-sal2, #sd-sal3, #sd-meses, #sd-solicitacao');
+  campos.forEach(campo => {
+    campo.addEventListener('input', calcular);
+    campo.addEventListener('change', calcular);
+  });
+
+  const btn = document.getElementById('sd-calc');
+  if (btn) btn.addEventListener('click', calcular);
+
+  calcular();
+});
+</script>
+</body>
+</html>
