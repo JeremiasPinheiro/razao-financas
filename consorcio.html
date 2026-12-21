@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+<title>Simulador de Consórcio 2026 — Parcela, Taxa de Administração e Lance — Razão</title>
+<link rel="canonical" href="https://razaofinancas.com.br/consorcio.html">
+<meta name="description" content="Simule um consórcio: parcela mensal, taxa de administração, fundo de reserva, seguro, efeito do lance e comparação honesta com o financiamento. Sem promessa de contemplação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Código do Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="top">
+      <a href="/" class="brand">
+      <span class="mark">R</span>
+      <span class="tag">Razão · ferramentas financeiras</span>
+    </a>
+    <nav class="sitenav">
+        <a href="/">Início</a>
+        <a href="juros-compostos.html">Juros compostos</a>
+        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+        <a href="financiamento-trator.html">Financiamento Trator</a>
+        <a href="cet-credito-rural.html">CET Crédito Rural</a>
+        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+        <a href="amortizacao-extra.html">Amortização Extra</a>
+        <a href="emprestimo-pessoal.html">Empréstimo</a>
+        <a href="independencia-financeira.html">Independência Financeira</a>
+        <a href="preco-medio.html">Preço Médio</a>
+        <a href="salario-liquido.html">Salário Líquido</a>
+        <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
+        <a href="decimo-terceiro.html">Décimo Terceiro</a>
+        <a href="ferias.html">Férias</a>
+        <a href="consorcio.html" class="active" aria-current="page">Consórcio</a>
+        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+        <a href="conversor-moedas.html">Conversor de Moedas</a>
+        <a href="cripto-imposto.html">Cripto Imposto</a>
+        <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <a href="artigos.html">Artigos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Simulador</div>
+    <h1>Consórcio sem ilusão: parcela, taxas e lance</h1>
+    <p class="lede">Simule quanto custa de verdade um consórcio: parcela mensal, taxa de administração, fundo de reserva, seguro, efeito de um lance e uma comparação honesta com o financiamento. Consórcio não tem juros, mas tem custo, e a contemplação depende de sorteio ou lance: ninguém pode garantir quando você será contemplado.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Dados do consórcio</h2>
+      <p class="sub">Preencha com os dados da proposta da administradora. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
+
+      <label for="co-carta">Valor da carta de crédito (R$)</label>
+      <input type="number" id="co-carta" value="100000" min="0" step="1000">
+
+      <label for="co-prazo">Prazo do grupo (meses)</label>
+      <input type="number" id="co-prazo" value="60" min="1" max="360" step="1">
+
+      <label for="co-adm">Taxa de administração total do plano (%)</label>
+      <input type="number" id="co-adm" value="15" min="0" step="0.5">
+
+      <label for="co-reserva">Fundo de reserva total (%)</label>
+      <input type="number" id="co-reserva" value="2" min="0" step="0.5">
+
+      <label for="co-seguro">Seguro mensal opcional (R$ por mês)</label>
+      <input type="number" id="co-seguro" value="0" min="0" step="5">
+
+      <label for="co-lance">Lance opcional (R$)</label>
+      <input type="number" id="co-lance" value="0" min="0" step="1000">
+
+      <label for="co-juros">Taxa de juros do financiamento para comparar (% ao mês)</label>
+      <input type="number" id="co-juros" value="1" min="0" step="0.05">
+
+      <button type="button" class="primary" id="co-calc">Simular consórcio</button>
+    </div>
+
+    <div class="ledger">
+      <h2>Resultado estimado</h2>
+      <div class="ledger-row"><span class="label">Fundo comum mensal (a carta em si)</span><span class="fill"></span><span class="val" id="co-r-fundo">—</span></div>
+      <div class="ledger-row"><span class="label">Taxa de administração mensal</span><span class="fill"></span><span class="val" id="co-r-adm">—</span></div>
+      <div class="ledger-row"><span class="label">Fundo de reserva mensal</span><span class="fill"></span><span class="val" id="co-r-reserva">—</span></div>
+      <div class="ledger-row"><span class="label">Seguro mensal</span><span class="fill"></span><span class="val" id="co-r-seguro">—</span></div>
+      <div class="ledger-row total"><span class="label">Parcela mensal do consórcio</span><span class="fill"></span><span class="val" id="co-r-parcela">—</span></div>
+      <div class="ledger-row"><span class="label">Custo total do plano</span><span class="fill"></span><span class="val" id="co-r-total">—</span></div>
+      <div class="ledger-row cost"><span class="label">Total pago em taxas e seguro</span><span class="fill"></span><span class="val" id="co-r-taxas">—</span></div>
+      <div class="ledger-row"><span class="label">Custo das taxas sobre a carta</span><span class="fill"></span><span class="val" id="co-r-custo-pct">—</span></div>
+      <div class="ledger-row"><span class="label">Lance como % da carta</span><span class="fill"></span><span class="val" id="co-r-lance-pct">—</span></div>
+      <div class="ledger-row"><span class="label">Parcela após o lance (mesmo prazo)</span><span class="fill"></span><span class="val" id="co-r-parcela-lance">—</span></div>
+      <div class="ledger-row"><span class="label">Parcela do financiamento (Price)</span><span class="fill"></span><span class="val" id="co-r-fin-parcela">—</span></div>
+      <div class="ledger-row"><span class="label">Total pago no financiamento</span><span class="fill"></span><span class="val" id="co-r-fin-total">—</span></div>
+      <p class="muted" id="co-r-nota"></p>
+    </div>
+  </div>
+
+  <article class="copy">
+    <h2>Como funciona um consórcio, sem marketing</h2>
+    <p>Consórcio é uma compra programada em grupo, regulamentada pela Lei 11.795/2008 e fiscalizada pelo Banco Central. Um grupo de pessoas com o mesmo objetivo, comprar um imóvel, um carro, uma moto ou um serviço, paga parcelas mensais para um fundo comum administrado por uma administradora autorizada. Todo mês, nas assembleias, um ou mais participantes são contemplados, por sorteio ou por lance, e recebem uma carta de crédito no valor contratado para comprar o bem. Quem é contemplado no começo usa o bem enquanto continua pagando; quem é contemplado no fim, na prática, juntou o dinheiro pagando parcelas por anos. Essa é a diferença central para o financiamento: no financiamento, o banco entrega o dinheiro na hora e cobra juros por isso; no consórcio, você espera a sua vez dentro do grupo e, em troca, não paga juros, mas paga a taxa de administração da administradora e assume o risco do tempo de espera.</p>
+    <p>Por isso, a frase mais repetida na venda de consórcio, "sem juros", é verdadeira e incompleta ao mesmo tempo. Não há juros porque não há empréstimo: ninguém adiantou dinheiro para você. Mas há custo: a taxa de administração, que remunera a administradora durante todo o plano, o fundo de reserva, que protege o grupo contra inadimplência e pode ser devolvido no fim se sobrar, e, em muitos planos, um seguro prestamista mensal. Somados, esses itens costumam representar de 10% a 25% do valor da carta ao longo do prazo, dependendo do tipo de bem e da administradora. É menos que os juros de um financiamento longo, em geral, mas está longe de ser de graça. Este simulador mostra esse custo em reais e em percentual da carta, para você comparar propostas de administradoras diferentes e com o financiamento em pé de igualdade.</p>
+    <p>O segundo ponto que a venda costuma suavizar é a contemplação. Não existe data garantida: a contemplação acontece por sorteio, com chance igual para quem está em dia, ou por lance, quando você oferece antecipar parte do saldo devedor para tentar ser contemplado naquele mês. Lance alto aumenta a chance, mas não garante, porque outros participantes podem oferecer lances maiores na mesma assembleia. Quem promete contemplação em prazo certo, "em até seis meses você pega o carro", está prometendo o que a lei proíbe prometer. Se você precisa do bem agora, para trabalhar ou morar, o consórcio pode frustrar: é possível pagar anos de parcelas antes de usar a carta. Se você não tem pressa e quer disciplina de poupança com um empurrão de sorte, o consórcio pode fazer sentido. A decisão depende menos da parcela e mais do seu prazo real.</p>
+    <p class="muted">Por Equipe Razão Finanças · Atualizado em 21 de dezembro de 2026 · Simulação educativa: não é proposta de nenhuma administradora e não garante contemplação, valores de parcela nem condições de contrato.</p>
+
+    <h2>Como usar o simulador, campo a campo</h2>
+    <p><strong>Valor da carta de crédito.</strong> É o valor do bem que você pretende comprar quando for contemplado: o preço do imóvel, do carro ou do serviço. Use o valor atual da carta na proposta. Lembre que, em muitos grupos, a carta e a parcela são reajustadas periodicamente por um índice, como o INCC para imóveis ou a tabela do fabricante para veículos, para a carta acompanhar o preço do bem. Este simulador trabalha com valores de hoje, sem reajuste, então trate o resultado como fotografia do momento da contratação.</p>
+    <p><strong>Prazo do grupo em meses.</strong> É a duração total do plano: 36, 48 ou 60 meses são comuns para veículos; 120, 180 ou até 240 meses para imóveis. Prazo maior reduz a parcela mensal, mas mantém você pagando a taxa de administração por mais tempo e aumenta o tempo máximo de espera pela contemplação. Prazo menor concentra o custo em parcelas maiores. Compare sempre o custo total, não só a parcela: parcela baixa com prazo dobrado pode custar mais no total.</p>
+    <p><strong>Taxa de administração total do plano.</strong> Atenção a este campo: informe a taxa total do plano inteiro, não a taxa mensal nem a anual. Se a proposta diz "taxa de administração de 15% diluída no prazo", informe 15. Se a proposta informa uma taxa ao ano, multiplique pelos anos do plano para aproximar o total, e confirme com a administradora o percentual total e o valor total em reais antes de assinar. Essa é a principal receita da administradora e o item que mais varia entre empresas: comparar essa taxa entre propostas é a forma mais direta de economizar.</p>
+    <p><strong>Fundo de reserva total.</strong> Informe o percentual total cobrado para o fundo de reserva, em geral entre 1% e 5% da carta. Esse fundo cobre inadimplência e despesas do grupo; se sobrar dinheiro no encerramento do grupo, o saldo é devolvido aos participantes, mas não conte com essa devolução no planejamento, porque ela depende do comportamento do grupo inteiro. Neste simulador, o fundo de reserva entra como custo, que é a hipótese prudente.</p>
+    <p><strong>Seguro mensal opcional.</strong> Alguns planos incluem seguro de vida prestamista, que quita o saldo em caso de morte ou invalidez do participante. Se a proposta traz um valor mensal de seguro, informe aqui. Se o seguro for cobrado como percentual sobre o saldo devedor, ele diminui com o tempo; neste simulador simplificamos para um valor mensal fixo, então use uma média aproximada e declare essa simplificação ao comparar propostas.</p>
+    <p><strong>Lance opcional.</strong> Informe quanto você teria disponível para ofertar de lance, em reais. O simulador mostra esse lance como percentual da carta, que é a forma como as assembleias comparam ofertas, e estima a nova parcela se o lance for usado para abater o saldo mantendo o prazo. Lance pode ser livre, com recursos próprios, ou embutido, usando parte da própria carta, o que reduz o valor disponível para comprar o bem. Lance embutido não é dinheiro seu: é a carta pagando a si mesma, e o bem que você compra fica menor.</p>
+    <p><strong>Taxa de juros do financiamento para comparar.</strong> Informe a taxa mensal de um financiamento equivalente, para o mesmo valor e prazo, e o simulador calcula a parcela pela Tabela Price. Para imóvel, taxas mensais em torno de 0,8% a 1,1% são referências comuns; para veículo, costumam ser maiores. Use a taxa efetiva da proposta do banco, incluindo o efeito de seguros e taxas quando possível, porque a comparação só é honesta se os dois lados mostrarem o custo completo.</p>
+
+    <h2>As fórmulas matemáticas usadas</h2>
+    <p><strong>Fundo comum mensal = valor da carta ÷ prazo.</strong> É a parte da parcela que forma o fundo do grupo e paga as contemplações. Com carta de R$ 100.000,00 em 60 meses, são R$ 100.000,00 ÷ 60 = R$ 1.666,67 por mês. <strong>Taxa de administração mensal = carta × taxa total ÷ prazo.</strong> Com taxa total de 15%, são R$ 15.000,00 no plano inteiro, ou R$ 250,00 por mês. <strong>Fundo de reserva mensal = carta × percentual do fundo ÷ prazo.</strong> Com 2%, são R$ 2.000,00 no total, R$ 33,33 por mês.</p>
+    <p><strong>Parcela mensal = fundo comum + taxa de administração mensal + fundo de reserva mensal + seguro mensal.</strong> No exemplo: R$ 1.666,67 + R$ 250,00 + R$ 33,33 + R$ 0,00 = R$ 1.950,00. <strong>Custo total do plano = parcela × prazo</strong>, ou, de forma equivalente, carta × (1 + taxa de administração + fundo de reserva) + seguro × prazo. No exemplo, R$ 1.950,00 × 60 = R$ 117.000,00. <strong>Total em taxas e seguro = custo total − carta</strong>: R$ 117.000,00 − R$ 100.000,00 = R$ 17.000,00, que são 17% sobre a carta. É esse percentual que você deve comparar entre administradoras e com o custo do financiamento.</p>
+    <p><strong>Lance como percentual da carta = lance ÷ carta × 100.</strong> Um lance de R$ 20.000,00 numa carta de R$ 100.000,00 é um lance de 20%. <strong>Parcela após o lance, mantendo o prazo = (custo total do plano − lance) ÷ prazo.</strong> É uma estimativa simplificada do abatimento proporcional do saldo; na prática, o contrato pode permitir usar o lance para reduzir a parcela ou para encurtar o prazo, e o efeito exato depende das regras do grupo e do momento da contemplação. Lance ofertado e não contemplado não é cobrado: o valor só é pago se você for contemplado por aquele lance, conforme as regras da assembleia.</p>
+    <p><strong>Parcela do financiamento pela Tabela Price = valor × i ÷ (1 − (1 + i)^−prazo)</strong>, onde i é a taxa mensal de juros. Com R$ 100.000,00, juros de 1% ao mês e 60 meses, a parcela é de aproximadamente R$ 2.224,44 e o total pago, de R$ 133.466,69, dos quais R$ 33.466,69 são juros. Compare com os R$ 17.000,00 de taxas do consórcio do exemplo: o consórcio custa menos em reais, mas entrega o bem em data incerta, enquanto o financiamento entrega na assinatura do contrato. Essa troca, dinheiro por tempo e certeza, é a essência da decisão. Para aprofundar o lado do financiamento, use a <a href="financiamento-imobiliario.html">calculadora de financiamento imobiliário</a>, que compara SAC e Price, e a de <a href="amortizacao-extra.html">amortização extra</a>, que mostra o efeito de antecipar pagamentos.</p>
+
+    <h2>Exemplo completo resolvido passo a passo</h2>
+    <p>Considere uma carta de R$ 100.000,00 para um carro, prazo de 60 meses, taxa de administração total de 15%, fundo de reserva de 2% e sem seguro. O fundo comum mensal é R$ 100.000,00 ÷ 60 = R$ 1.666,67. A taxa de administração total é de R$ 15.000,00, ou R$ 250,00 por mês. O fundo de reserva total é de R$ 2.000,00, ou R$ 33,33 por mês. A parcela fica em R$ 1.950,00, o custo total do plano em R$ 117.000,00 e o total pago em taxas, em R$ 17.000,00, equivalentes a 17% da carta. Se você fosse contemplado no primeiro ano, teria pago cerca de R$ 23.400,00 em parcelas e passaria a usar um carro de R$ 100.000,00 continuando a pagar R$ 1.950,00 por mês, um resultado financeiramente muito bom. Se a contemplação só viesse no mês 55, você teria pago quase todo o plano sem carro, e o mesmo contrato pareceria um péssimo negócio. Os dois desfechos são possíveis dentro do mesmo grupo, e é por isso que consórcio não se avalia só pela parcela.</p>
+    <p>Agora suponha que você tenha R$ 20.000,00 guardados para lance. Esse valor é 20% da carta, um lance relevante em muitos grupos de veículos, embora o lance vencedor varie mês a mês conforme os concorrentes. Se contemplado com esse lance e abatendo o saldo mantendo o prazo, a parcela estimada cairia para (R$ 117.000,00 − R$ 20.000,00) ÷ 60 = R$ 1.616,67. Alternativamente, mantendo a parcela, o lance encurtaria o plano em cerca de dez meses. Mas repare: se você já tem R$ 20.000,00 e consegue guardar R$ 1.950,00 por mês, outra comparação entra na mesa, a de investir esse dinheiro por conta própria. Guardando a parcela em uma aplicação, você mantém liquidez total, não paga taxa de administração e decide a compra quando quiser, abrindo mão apenas da chance de contemplação antecipada. Simule esse caminho na <a href="juros-compostos.html">calculadora de juros compostos</a> antes de decidir, porque para quem tem disciplina, investir sozinho frequentemente empata ou ganha do consórcio, sem o risco de espera.</p>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Carta</th><th>Prazo</th><th>Adm. + reserva</th><th>Parcela</th><th>Custo total</th><th>Taxas</th></tr></thead>
+        <tbody>
+          <tr><td>R$ 30.000,00</td><td>36 meses</td><td>12% + 1%</td><td>R$ 956,67</td><td>R$ 34.440,00</td><td>R$ 4.440,00</td></tr>
+          <tr><td>R$ 50.000,00</td><td>48 meses</td><td>18% + 3%</td><td>R$ 1.285,42</td><td>R$ 61.700,00</td><td>R$ 11.700,00</td></tr>
+          <tr><td>R$ 100.000,00</td><td>60 meses</td><td>15% + 2%</td><td>R$ 1.950,00</td><td>R$ 117.000,00</td><td>R$ 17.000,00</td></tr>
+          <tr><td>R$ 100.000,00</td><td>60 meses</td><td>0% + 0%</td><td>R$ 1.666,67</td><td>R$ 100.000,00</td><td>R$ 0,00</td></tr>
+          <tr><td>R$ 300.000,00</td><td>180 meses</td><td>20% + 2%</td><td>R$ 2.033,33</td><td>R$ 366.000,00</td><td>R$ 66.000,00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A tabela inclui seguro mensal de R$ 15,00 na primeira linha e de R$ 25,00 na segunda, e mostra comportamentos importantes. Primeiro, a taxa de administração manda no custo: a carta de R$ 50.000,00 com 18% de administração e 3% de reserva custa 23,4% em taxas e seguro, proporcionalmente mais que a carta de R$ 100.000,00 com 15% e 2%. Segundo, prazo longo dilui a parcela, mas não o custo percentual: a carta imobiliária de R$ 300.000,00 em 180 meses tem parcela de R$ 2.033,33, parecida com a do carro de R$ 100.000,00, mas o total de taxas é de R$ 66.000,00. Terceiro, a linha com taxas zero é o piso teórico, que não existe em proposta real: ela serve para você enxergar quanto da parcela é o bem em si e quanto é o custo do sistema. Quarto, em nenhum cenário a tabela diz quando você pega o bem, porque isso o simulador não pode saber: depende de sorteio, dos lances dos outros e da saúde do grupo.</p>
+
+    <h2>Consórcio ou financiamento: a comparação honesta</h2>
+    <p>O financiamento entrega o bem imediatamente e cobra juros pelo adiantamento do dinheiro, além de seguros e taxas do contrato. O consórcio cobra menos em custo total, em geral, mas entrega o bem em data incerta e exige continuar pagando depois da contemplação, com o bem alienado à administradora até a quitação, como garantia. Nenhum dos dois é sempre melhor. Se o bem gera renda, como um carro para trabalhar ou um imóvel para morar e sair do aluguel, esperar anos pela contemplação tem um custo escondido: o aluguel pago enquanto espera, a renda que o carro geraria, o preço do bem que pode subir mais que o reajuste da carta. Se o bem é um objetivo futuro, uma troca de carro planejada ou um imóvel de investimento sem pressa, o consórcio pode ser uma forma disciplinada de chegar lá pagando menos que no financiamento.</p>
+    <p>Também existe a terceira opção, que vendedor nenhum menciona: guardar o dinheiro por conta própria. Quem consegue pagar a parcela do consórcio consegue, em tese, investir o mesmo valor todo mês, sem taxa de administração, com liquidez e sem depender de sorteio. O consórcio ganha dessa opção em dois cenários: quando a contemplação vem cedo, antecipando a compra de um jeito que a poupança sozinha não anteciparia, e quando a pessoa sabe que, sem o compromisso da parcela, gastaria o dinheiro. Disciplina forçada tem valor real para muita gente, mas deve ser uma escolha consciente, não um efeito colateral de uma venda bem feita. Compare os três caminhos com os mesmos valores: consórcio aqui, financiamento na calculadora de financiamento e poupança na de juros compostos.</p>
+    <p>Antes de assinar qualquer proposta, verifique se a administradora é autorizada pelo Banco Central, leia o contrato inteiro, em especial as regras de lance, reajuste da carta e da parcela, multas por atraso, condições de desistência e devolução de valores, e peça por escrito o custo total do plano em reais. Desistir no meio do caminho costuma significar esperar o encerramento do grupo para reaver o fundo comum pago, com descontos previstos em contrato, então consórcio é compromisso de longo prazo, não uma poupança de resgate rápido. Guarde as assembleias e os extratos: acompanhar os lances vencedores do seu grupo é a melhor forma de calibrar um lance futuro.</p>
+
+    <h2>Erros comuns ao contratar um consórcio</h2>
+    <ul>
+      <li><strong>Acreditar em contemplação garantida.</strong> Ninguém pode prometer data de contemplação. Sorteio é sorteio, e lance vencedor depende dos outros participantes. Promessa de prazo certo é sinal de venda irregular.</li>
+      <li><strong>Olhar só a parcela.</strong> Parcela baixa pode significar prazo longo e taxa de administração alta. Compare o custo total do plano e o total em taxas, em reais e em percentual da carta.</li>
+      <li><strong>Confundir taxa total com taxa mensal ou anual.</strong> Uma taxa de 15% no plano inteiro é muito diferente de 15% ao ano. Exija o percentual total e o valor total em reais por escrito.</li>
+      <li><strong>Ignorar o reajuste da carta e da parcela.</strong> Em muitos grupos, carta e parcela sobem com um índice. A parcela de hoje não é a parcela de daqui a três anos, e o orçamento precisa aguentar a subida.</li>
+      <li><strong>Usar lance embutido sem perceber o efeito.</strong> Lance embutido sai da própria carta: você é contemplado com um valor menor para comprar o bem. Se o bem custa o valor cheio da carta, faltará dinheiro na compra.</li>
+      <li><strong>Entrar sem reserva para o lance e para os custos da compra.</strong> Além das parcelas, a compra do bem tem custos: transferência, documentação, ITBI e registro no imóvel, seguro e manutenção no carro. Carta contemplada sem dinheiro para os custos vira problema, não solução.</li>
+      <li><strong>Atrasar parcelas.</strong> Quem está em atraso não participa dos sorteios nem pode ofertar lance, além de pagar multa e juros de mora previstos em contrato. Atraso repetido pode levar à exclusão do grupo.</li>
+      <li><strong>Achar que pode sair e pegar o dinheiro de volta na hora.</strong> Na desistência, a devolução do fundo comum segue as regras do contrato e da lei, em geral só no encerramento do grupo ou por contemplação da cota excluída, com descontos. Não é conta poupança.</li>
+      <li><strong>Não verificar a administradora.</strong> Confira a autorização no Banco Central e a reputação da empresa antes de pagar a primeira parcela. Grupo de consórcio dura anos; a administradora precisa durar junto.</li>
+    </ul>
+
+    <h2>Limitações deste simulador</h2>
+    <p>Esta é uma simulação educativa com valores de hoje, sem reajuste de carta e parcela por índice, sem multas, sem taxas de adesão ou de transferência de cota e sem os custos de compra do bem. A taxa de administração e o fundo de reserva são tratados como percentuais totais sobre a carta, diluídos linearmente no prazo, que é a forma mais comum de apresentação, mas o contrato pode prever outra forma de cobrança, como percentual maior nos primeiros meses. O seguro é simplificado para um valor mensal fixo; quando ele é percentual sobre o saldo devedor, o custo real diminui ao longo do plano. O efeito do lance é estimado como abatimento proporcional do saldo mantendo o prazo; as regras reais de amortização, redução de parcela ou de prazo, lance embutido e lance fixo variam por grupo e contrato. A comparação com financiamento usa a Tabela Price com taxa mensal constante e sem seguros, taxas bancárias ou avaliação do bem; para uma comparação completa de imóvel, use a calculadora de financiamento imobiliário e some os custos de cada contrato.</p>
+    <p>Nada aqui prevê contemplação, lance vencedor, saúde financeira do grupo ou devolução do fundo de reserva, porque essas coisas dependem de sorteio, dos demais participantes e da administradora. Antes de contratar, leia o contrato e o regulamento do grupo, confirme o custo total por escrito e, se a decisão envolver valor alto, considere orientação de um profissional independente, sem comissão na venda. Para organizar o orçamento da parcela sem apertar o mês, combine o resultado com a <a href="salario-liquido.html">calculadora de salário líquido</a> e, se estiver juntando para o lance, com a de <a href="juros-compostos.html">juros compostos</a>. Outros guias estão na página de <a href="artigos.html">artigos e guias financeiros</a>, incluindo o comparativo de <a href="carro-assinatura-vs-financiamento.html">carro por assinatura, financiamento e consórcio</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Consórcio tem juros?</h3>
+    <p>Não tem juros, porque não há empréstimo: o grupo junta o dinheiro e contempla um participante por vez. Mas tem custo: taxa de administração, fundo de reserva e, em muitos planos, seguro mensal. No exemplo desta página, uma carta de R$ 100.000,00 em 60 meses com 15% de administração e 2% de reserva custa R$ 117.000,00 no total, ou seja, R$ 17.000,00 em taxas. Sem juros não significa sem custo.</p>
+    <h3>Quando vou ser contemplado?</h3>
+    <p>Ninguém sabe, e quem garantir um prazo está prometendo o que não pode. A contemplação acontece por sorteio mensal entre os participantes em dia ou por lance, e o lance vencedor depende das ofertas dos outros naquele mês. Você pode ser contemplado no primeiro mês ou só no fim do plano. Planeje como se fosse demorar; se vier cedo, é bônus.</p>
+    <h3>Vale a pena dar lance?</h3>
+    <p>Lance aumenta a chance de contemplação antecipada, e lance não contemplado não é cobrado. Vale a pena quando você tem o dinheiro sem comprometer sua reserva de emergência e quando antecipar o bem tem valor real para você, como sair do aluguel ou começar a trabalhar com o carro. Lance embutido, que usa parte da própria carta, reduz o valor disponível para a compra e precisa ser calculado com cuidado.</p>
+    <h3>Consórcio é melhor que financiamento?</h3>
+    <p>Depende do seu prazo. O consórcio costuma custar menos no total, mas entrega o bem em data incerta. O financiamento custa mais em juros, mas entrega na hora. Se você precisa do bem agora, o financiamento, ou juntar uma entrada maior, tende a fazer mais sentido. Se pode esperar e quer disciplina, o consórcio pode sair mais barato. Compare o custo total dos dois com os mesmos valores antes de decidir.</p>
+    <h3>O que acontece se eu desistir do consórcio?</h3>
+    <p>Você pode desistir, mas não recebe o dinheiro de volta na hora. Pelas regras da lei e do contrato, o valor do fundo comum pago é devolvido em geral no encerramento do grupo ou quando a cota excluída é contemplada, com os descontos previstos, como a taxa de administração já cobrada e eventuais multas. Por isso, só entre em um plano que caiba no orçamento por todo o prazo.</p>
+    <h3>A parcela do consórcio aumenta com o tempo?</h3>
+    <p>Em muitos grupos, sim. A carta de crédito e a parcela são reajustadas por um índice definido em contrato, como o INCC para imóveis ou a tabela de preços do bem para veículos, para a carta continuar comprando o bem ao longo dos anos. Este simulador usa valores de hoje, sem reajuste, então considere margem no orçamento para parcelas futuras maiores.</p>
+  </article>
+
+  <footer class="sitefoot">
+    <div class="footer-links">
+      <a href="sobre.html">Quem Somos</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Razão — feito com HTML, CSS e JS puro.</span>
+      <span id="footYear"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const footYearEl = document.getElementById('footYear');
+  if (footYearEl) {
+    footYearEl.textContent = new Date().getFullYear();
+  }
+
+  function formatarBRL(valor) {
+    return (valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function formatarPct(valor) {
+    return (valor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+  }
+
+  function arredondar(valor) {
+    return Math.round((valor + 1e-9) * 100) / 100;
+  }
+
+  function numero(id) {
+    const el = document.getElementById(id);
+    return el ? (parseFloat(el.value) || 0) : 0;
+  }
+
+  function calcular() {
+    const carta = Math.max(0, numero('co-carta'));
+    const prazo = Math.min(360, Math.max(1, Math.floor(numero('co-prazo')) || 1));
+    const taxaAdm = Math.max(0, numero('co-adm')) / 100;
+    const fundoReserva = Math.max(0, numero('co-reserva')) / 100;
+    const seguro = Math.max(0, numero('co-seguro'));
+    const lance = Math.max(0, numero('co-lance'));
+    const juros = Math.max(0, numero('co-juros')) / 100;
+
+    const fundoComum = arredondar(carta / prazo);
+    const admMensal = arredondar(carta * taxaAdm / prazo);
+    const reservaMensal = arredondar(carta * fundoReserva / prazo);
+    const parcela = arredondar(carta * (1 + taxaAdm + fundoReserva) / prazo + seguro);
+    const total = arredondar(carta * (1 + taxaAdm + fundoReserva) + seguro * prazo);
+    const taxas = arredondar(total - carta);
+    const custoPct = carta > 0 ? taxas / carta * 100 : 0;
+    const lancePct = carta > 0 ? lance / carta * 100 : 0;
+    const parcelaAposLance = arredondar(Math.max(0, total - lance) / prazo);
+
+    let finParcelaBruta = 0;
+    if (carta > 0) {
+      finParcelaBruta = juros > 0
+        ? carta * juros / (1 - Math.pow(1 + juros, -prazo))
+        : carta / prazo;
+    }
+    const finParcela = arredondar(finParcelaBruta);
+    const finTotal = arredondar(finParcelaBruta * prazo);
+
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set('co-r-fundo', formatarBRL(fundoComum));
+    set('co-r-adm', formatarBRL(admMensal));
+    set('co-r-reserva', formatarBRL(reservaMensal));
+    set('co-r-seguro', formatarBRL(seguro));
+    set('co-r-parcela', formatarBRL(parcela));
+    set('co-r-total', formatarBRL(total));
+    set('co-r-taxas', formatarBRL(taxas));
+    set('co-r-custo-pct', formatarPct(custoPct));
+    set('co-r-lance-pct', formatarPct(lancePct));
+    set('co-r-parcela-lance', formatarBRL(parcelaAposLance));
+    set('co-r-fin-parcela', formatarBRL(finParcela));
+    set('co-r-fin-total', formatarBRL(finTotal));
+    set('co-r-nota', 'Valores de hoje, sem reajuste de carta e parcela. Consórcio não tem juros, mas tem taxa de administração, fundo de reserva e seguro. A contemplação depende de sorteio ou lance e não tem data garantida; o financiamento entrega o bem na hora e cobra juros por isso.');
+  }
+
+  const campos = document.querySelectorAll('#co-carta, #co-prazo, #co-adm, #co-reserva, #co-seguro, #co-lance, #co-juros');
+  campos.forEach(campo => {
+    campo.addEventListener('input', calcular);
+    campo.addEventListener('change', calcular);
+  });
+
+  const btn = document.getElementById('co-calc');
+  if (btn) btn.addEventListener('click', calcular);
+
+  calcular();
+});
+</script>
+</body>
+</html>

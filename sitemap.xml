@@ -192,6 +192,12 @@
     <priority>0.80</priority>
   </url>
 
+  <url>
+    <loc>https://razaofinancas.com.br/consorcio.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.80</priority>
+  </url>
+
   <!-- Páginas Institucionais -->
   <url>
     <loc>https://razaofinancas.com.br/sobre.html</loc>
