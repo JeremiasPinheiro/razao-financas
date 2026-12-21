@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+<title>Calculadora CLT vs PJ 2026 — Salário ou Nota Fiscal? — Razão</title>
+<link rel="canonical" href="https://razaofinancas.com.br/clt-vs-pj.html">
+<meta name="description" content="Compare CLT e PJ pelo total anual: salário líquido, décimo terceiro, férias com terço, FGTS e benefícios contra nota fiscal com imposto, contador e pró-labore. Veja a nota de equilíbrio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Código do Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="top">
+      <a href="/" class="brand">
+      <span class="mark">R</span>
+      <span class="tag">Razão · ferramentas financeiras</span>
+    </a>
+    <nav class="sitenav">
+        <a href="/">Início</a>
+        <a href="juros-compostos.html">Juros compostos</a>
+        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+        <a href="financiamento-trator.html">Financiamento Trator</a>
+        <a href="cet-credito-rural.html">CET Crédito Rural</a>
+        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+        <a href="amortizacao-extra.html">Amortização Extra</a>
+        <a href="emprestimo-pessoal.html">Empréstimo</a>
+        <a href="independencia-financeira.html">Independência Financeira</a>
+        <a href="preco-medio.html">Preço Médio</a>
+        <a href="salario-liquido.html">Salário Líquido</a>
+        <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
+        <a href="decimo-terceiro.html">Décimo Terceiro</a>
+        <a href="ferias.html">Férias</a>
+        <a href="consorcio.html">Consórcio</a>
+        <a href="seguro-desemprego.html">Seguro-Desemprego</a>
+        <a href="horas-extras.html">Horas Extras</a>
+        <a href="clt-vs-pj.html" class="active" aria-current="page">CLT vs PJ</a>
+        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+        <a href="conversor-moedas.html">Conversor de Moedas</a>
+        <a href="cripto-imposto.html">Cripto Imposto</a>
+        <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <a href="artigos.html">Artigos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Calculadora</div>
+    <h1>CLT ou PJ: compare pelo ano inteiro, não pelo mês</h1>
+    <p class="lede">Um salário CLT e uma nota fiscal PJ não se comparam pelo valor mensal. O CLT carrega décimo terceiro, férias com terço, FGTS e benefícios; o PJ carrega imposto, contador e pró-labore. Esta calculadora soma o ano inteiro dos dois lados e mostra qual nota mensal empata com o seu salário.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Seus dados</h2>
+      <p class="sub">Informe a proposta CLT e a proposta PJ. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
+
+      <label for="cp-salario">Salário bruto CLT mensal (R$)</label>
+      <input type="number" id="cp-salario" value="5000" min="0" step="50">
+
+      <label for="cp-dependentes">Dependentes para o imposto de renda (quantidade)</label>
+      <input type="number" id="cp-dependentes" value="0" min="0" step="1">
+
+      <label for="cp-beneficios">Benefícios CLT por mês: vale, plano de saúde etc. (R$)</label>
+      <input type="number" id="cp-beneficios" value="0" min="0" step="50">
+
+      <label for="cp-nota">Valor mensal da nota fiscal PJ (R$)</label>
+      <input type="number" id="cp-nota" value="8000" min="0" step="50">
+
+      <label for="cp-aliquota">Imposto estimado sobre a nota (%)</label>
+      <input type="number" id="cp-aliquota" value="11" min="0" step="0.5">
+
+      <label for="cp-contador">Contador e custos fixos da empresa por mês (R$)</label>
+      <input type="number" id="cp-contador" value="300" min="0" step="10">
+
+      <label for="cp-inss-prolabore">INSS do pró-labore por mês (R$)</label>
+      <input type="number" id="cp-inss-prolabore" value="178.31" min="0" step="10">
+
+      <button type="button" class="primary" id="cp-calc">Comparar CLT e PJ</button>
+    </div>
+
+    <div class="ledger">
+      <h2>Comparação anual estimada</h2>
+      <div class="ledger-row"><span class="label">CLT: salário líquido mensal</span><span class="fill"></span><span class="val" id="cp-r-clt-liquido">—</span></div>
+      <div class="ledger-row"><span class="label">CLT: décimo terceiro líquido</span><span class="fill"></span><span class="val" id="cp-r-clt-decimo">—</span></div>
+      <div class="ledger-row"><span class="label">CLT: férias + terço líquido</span><span class="fill"></span><span class="val" id="cp-r-clt-ferias">—</span></div>
+      <div class="ledger-row"><span class="label">CLT: FGTS depositado no ano</span><span class="fill"></span><span class="val" id="cp-r-clt-fgts">—</span></div>
+      <div class="ledger-row"><span class="label">CLT: benefícios no ano</span><span class="fill"></span><span class="val" id="cp-r-clt-beneficios">—</span></div>
+      <div class="ledger-row total"><span class="label">CLT: total anual equivalente</span><span class="fill"></span><span class="val" id="cp-r-clt-total">—</span></div>
+      <div class="ledger-row cost"><span class="label">PJ: imposto mensal estimado</span><span class="fill"></span><span class="val" id="cp-r-pj-imposto">—</span></div>
+      <div class="ledger-row"><span class="label">PJ: líquido mensal estimado</span><span class="fill"></span><span class="val" id="cp-r-pj-liquido">—</span></div>
+      <div class="ledger-row total"><span class="label">PJ: total anual estimado</span><span class="fill"></span><span class="val" id="cp-r-pj-total">—</span></div>
+      <div class="ledger-row"><span class="label">Diferença anual, PJ menos CLT</span><span class="fill"></span><span class="val" id="cp-r-diferenca-ano">—</span></div>
+      <div class="ledger-row"><span class="label">Diferença média por mês</span><span class="fill"></span><span class="val" id="cp-r-diferenca-mes">—</span></div>
+      <div class="ledger-row"><span class="label">Nota mensal para empatar</span><span class="fill"></span><span class="val" id="cp-r-equilibrio">—</span></div>
+      <div class="ledger-row"><span class="label">Nota de empate ÷ salário CLT</span><span class="fill"></span><span class="val" id="cp-r-razao">—</span></div>
+      <p class="muted nota-fixa">Diferença positiva significa que, nestas premissas, o PJ entrega mais dinheiro no ano; diferença negativa, que o CLT entrega mais. O total CLT soma 11 salários líquidos, as férias com terço, o décimo terceiro, o FGTS do ano e os benefícios informados. O total PJ soma 12 meses de nota menos imposto, contador e INSS do pró-labore. Nenhum dos lados é sempre melhor: o resultado muda com a alíquota real da empresa, os benefícios e a segurança de cada contrato, como explicado no texto abaixo.</p>
+    </div>
+  </div>
+
+  <article class="copy">
+    <h2>Por que comparar salário e nota pelo mês engana</h2>
+    <p>Uma proposta de R$ 8.000,00 como PJ parece muito maior que um salário de R$ 5.000,00 como CLT, e em muitos casos realmente é. Mas a comparação direta dos dois números mensais esconde o que cada contrato carrega ao longo do ano. No CLT, além dos 12 salários, o trabalhador recebe o décimo terceiro, tira 30 dias de férias recebendo o salário mais um terço, tem 8% da remuneração depositados todo mês no FGTS pela empresa e, na maioria dos empregos formais, recebe benefícios como vale-alimentação, vale-transporte e plano de saúde. Nada disso aparece no salário bruto mensal, mas tudo isso é dinheiro ou proteção ao longo do ano.</p>
+    <p>No PJ acontece o inverso: o valor da nota é receita bruta da empresa, não salário. Dela saem o imposto sobre o faturamento, o contador, eventuais taxas e o INSS do pró-labore do sócio. Não há décimo terceiro, não há férias pagas, não há FGTS, não há seguro-desemprego se o contrato acabar e, em regra, não há aviso prévio nem multa rescisória. Se o PJ quiser tirar um mês de descanso, ou ele negocia férias remuneradas em contrato, o que nem sempre acontece, ou aquele mês simplesmente não fatura. Por isso a pergunta certa não é quanto cai por mês, e sim quanto cada arranjo entrega em 12 meses, contando tudo, e qual nota mensal seria necessária para empatar com o pacote CLT.</p>
+    <p>É exatamente isso que esta calculadora faz, dos dois lados com o mesmo rigor. O lado CLT usa as tabelas de INSS e imposto de renda de 2026 para chegar ao líquido mensal, ao décimo terceiro líquido e às férias com terço líquidas, soma o FGTS depositado no ano e os benefícios que você informar. O lado PJ parte da nota, desconta a alíquota de imposto que você estimar, o contador e o INSS do pró-labore, e anualiza o resultado. No fim, ela mostra a diferença anual, a diferença média por mês e o ponto de equilíbrio: a nota mensal que, nas suas premissas, entrega exatamente o mesmo total anual do CLT. Abaixo desse valor, o CLT entrega mais dinheiro; acima dele, o PJ entrega mais, antes de pesar segurança, benefícios e risco.</p>
+    <p class="muted">Por Equipe Razão Finanças · Atualizado em 21 de dezembro de 2026 · Estimativa educativa com as tabelas de INSS e IRRF de 2026. A alíquota real da empresa depende de atividade, anexo do Simples Nacional, faturamento e regime tributário; confirme com um contador antes de decidir. Esta página não é recomendação de contratação nem de pejotização.</p>
+
+    <h2>Como usar a calculadora, campo a campo</h2>
+    <p><strong>Salário bruto CLT mensal.</strong> Informe o salário bruto da proposta ou do emprego atual, antes dos descontos. Se a remuneração tem parte variável habitual, como comissões e horas extras frequentes, some uma média mensal ao salário, porque décimo terceiro, férias e FGTS também incidem sobre a média dos variáveis. A calculadora trata o valor informado como a remuneração mensal completa.</p>
+    <p><strong>Dependentes.</strong> Cada dependente declarado para fins de imposto de renda reduz a base do IRRF em R$ 189,59 nas tabelas de 2026, tanto no salário quanto no décimo terceiro e nas férias. Informe o mesmo número da sua ficha na empresa. Dependentes não alteram o INSS.</p>
+    <p><strong>Benefícios CLT por mês.</strong> Some o valor mensal estimado do que a empresa paga além do salário: vale-alimentação ou refeição, vale-transporte líquido de desconto, plano de saúde e odontológico, auxílio home office, previdência privada e similares. Esse campo muda o jogo em muitas comparações, porque um pacote de R$ 1.000,00 mensais de benefícios vale R$ 12.000,00 no ano, e o PJ teria que comprar esses itens por conta própria, geralmente mais caro no varejo. Se não houver benefícios, deixe zero.</p>
+    <p><strong>Valor mensal da nota fiscal PJ.</strong> É o faturamento mensal esperado da empresa, o valor cheio da nota antes de qualquer imposto. Se o contrato PJ paga por hora ou por projeto com meses desiguais, informe uma média mensal realista, já considerando meses fracos, porque a anualização multiplica esse valor por 12.</p>
+    <p><strong>Imposto estimado sobre a nota.</strong> Este é o campo mais sensível do lado PJ e o que mais varia. No Simples Nacional, empresas de serviços podem cair no Anexo III, cuja alíquota inicial é de 6% sobre o faturamento, ou no Anexo V, que começa em 15,5%, dependendo da atividade e do fator R, a relação entre folha de pagamento e faturamento. No lucro presumido, a soma de IRPJ, CSLL, PIS, Cofins e ISS costuma ficar numa faixa bem mais alta que o Anexo III. A calculadora começa com 11% apenas como ponto de partida editável, entre os dois anexos; não é uma alíquota prometida para o seu caso. Peça a um contador a alíquota efetiva esperada para a sua atividade e faturamento e informe esse número, porque dois pontos percentuais de diferença mudam milhares de reais no ano.</p>
+    <p><strong>Contador e custos fixos.</strong> Informe a mensalidade do contador somada a outros custos fixos da empresa, como certificado digital rateado, conta bancária PJ, software de emissão de nota e endereço fiscal, se houver. <strong>INSS do pró-labore.</strong> O sócio que trabalha na empresa deve retirar pró-labore e contribuir ao INSS sobre ele; o campo já vem com R$ 178,31, que são 11% do salário mínimo de 2026, R$ 1.621,00, a contribuição mínima comum de quem define pró-labore de um salário mínimo no Simples Nacional. Se o seu pró-labore for maior, informe 11% dele, respeitado o teto. Zerar esse campo só faz sentido se você já contribui pelo teto em outro vínculo, e mesmo assim a obrigação do pró-labore deve ser confirmada com o contador.</p>
+
+    <h2>As fórmulas usadas, passo a passo</h2>
+    <p><strong>Lado CLT, líquido mensal.</strong> O INSS de 2026 é progressivo: 7,5% até R$ 1.621,00, 9% de R$ 1.621,01 a R$ 2.902,84, 12% de R$ 2.902,85 a R$ 4.354,27 e 14% de R$ 4.354,28 até o teto de R$ 8.475,55, com desconto máximo de R$ 988,09. O IRRF usa a tabela mensal de 2026, com isenção até R$ 2.428,80 de base, alíquotas de 7,5% a 27,5%, dedução de R$ 189,59 por dependente, comparação com o desconto simplificado de R$ 607,20 usando o menor imposto e a redução da Lei 15.270/2025, que zera o imposto para rendimento de até R$ 5.000,00 e reduz parcialmente até R$ 7.350,00. Líquido mensal é salário menos INSS menos IRRF, o mesmo critério da nossa <a href="salario-liquido.html">calculadora de salário líquido</a>.</p>
+    <p><strong>Décimo terceiro e férias.</strong> O décimo terceiro bruto de um ano completo é um salário; INSS e IRRF dele são calculados em separado, com as mesmas tabelas, e como a base é igual à do salário mensal, o líquido do décimo terceiro sai igual ao líquido mensal neste modelo. As férias com terço têm bruto de salário mais um terço; o INSS incide sobre esse total e o IRRF é calculado em separado sobre ele, com a mesma comparação de desconto simplificado e a mesma redução legal, como na nossa <a href="ferias.html">calculadora de férias</a>. Repare que, por o bruto das férias ser maior, pode haver IRRF nas férias mesmo quando o salário mensal não paga imposto, como acontece no exemplo abaixo.</p>
+    <p><strong>Total anual CLT e FGTS.</strong> O método declarado é somar 11 salários líquidos, mais as férias com terço líquidas no lugar do salário do mês de férias, mais o décimo terceiro líquido, mais os benefícios de 12 meses, mais o FGTS depositado no ano. O FGTS é 8% da remuneração, depositado pela empresa sem desconto do trabalhador, e a base anual aqui é 13 salários mais o terço de férias, porque o depósito também incide sobre décimo terceiro e sobre férias com terço. Contar o FGTS no total é uma escolha de método: ele é dinheiro do trabalhador, mas preso, liberado só nas hipóteses legais, como demissão sem justa causa e compra da casa própria. Se você prefere comparar só dinheiro livre, subtraia a linha do FGTS do total e refaça a leitura da diferença.</p>
+    <p><strong>Lado PJ e ponto de equilíbrio.</strong> O imposto mensal estimado é a nota multiplicada pela alíquota informada. O líquido mensal PJ é nota menos imposto, menos contador e custos, menos INSS do pró-labore, e o total anual é esse líquido vezes 12, supondo faturamento igual nos 12 meses, sem mês de férias não remunerado. A nota de equilíbrio resolve a igualdade entre os dois totais: nota de empate igual a total anual CLT dividido por 12, mais contador, mais INSS do pró-labore, tudo dividido por 1 menos a alíquota. A última linha mostra essa nota como percentual do salário CLT, a famosa conta de quanto a nota precisa ser maior que o salário para compensar os direitos e custos. Nas premissas mais comuns, esse percentual costuma ficar entre 125% e 140% do salário bruto, e sobe quando há benefícios altos ou alíquota PJ alta.</p>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Salário CLT bruto</th><th>Líquido mensal</th><th>Total anual CLT</th><th>Nota de empate a 6%</th><th>Nota de empate a 11%</th><th>Nota de empate a 15,5%</th></tr></thead>
+        <tbody>
+          <tr><td>R$ 3.000,00</td><td>R$ 2.751,40</td><td>R$ 39.848,20</td><td>R$ 4.041,48</td><td>R$ 4.268,53</td><td>R$ 4.495,85</td></tr>
+          <tr><td>R$ 5.000,00</td><td>R$ 4.498,49</td><td>R$ 64.615,50</td><td>R$ 6.237,16</td><td>R$ 6.587,57</td><td>R$ 6.938,38</td></tr>
+          <tr><td>R$ 8.000,00</td><td>R$ 6.040,64</td><td>R$ 88.946,71</td><td>R$ 8.394,19</td><td>R$ 8.865,77</td><td>R$ 9.337,91</td></tr>
+          <tr><td>R$ 12.000,00</td><td>R$ 8.892,36</td><td>R$ 131.300,68</td><td>R$ 12.148,97</td><td>R$ 12.831,50</td><td>R$ 13.514,83</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A tabela supõe nenhum dependente, nenhum benefício CLT, contador e custos de R$ 300,00 mensais e INSS de pró-labore de R$ 178,31. Ela mostra duas coisas úteis. Primeiro, a nota de empate fica bem acima do salário bruto em todos os cenários, porque precisa cobrir décimo terceiro, terço, FGTS, imposto e custos. Segundo, a alíquota da empresa pesa muito: para um salário de R$ 5.000,00, sair de 6% para 15,5% eleva a nota necessária de R$ 6.237,16 para R$ 6.938,38, mais de R$ 700,00 por mês. Quem negocia PJ sem saber em qual anexo a empresa vai cair está negociando no escuro.</p>
+
+    <h2>Exemplo completo resolvido</h2>
+    <p>Imagine uma proposta CLT de R$ 5.000,00 brutos, sem dependentes e sem benefícios, contra uma proposta PJ de nota de R$ 8.000,00, com imposto estimado de 11%, contador de R$ 300,00 e INSS de pró-labore de R$ 178,31. No lado CLT, o INSS de 2026 sobre R$ 5.000,00 é R$ 501,51 e o IRRF é zero pela redução da Lei 15.270/2025, então o líquido mensal é R$ 4.498,49, e o décimo terceiro líquido é o mesmo valor. As férias com terço têm bruto de R$ 6.666,67, INSS de R$ 734,85 e IRRF de R$ 631,53, porque o rendimento das férias passa de R$ 5.000,00 e a redução legal vira parcial; o líquido das férias é R$ 5.300,29. O FGTS do ano, 8% de 13 salários mais o terço, soma R$ 5.333,33. O total anual CLT é 11 vezes R$ 4.498,49, mais R$ 5.300,29, mais R$ 4.498,49, mais R$ 5.333,33, igual a R$ 64.615,50.</p>
+    <p>No lado PJ, o imposto de 11% sobre R$ 8.000,00 é R$ 880,00, e o líquido mensal é R$ 8.000,00 menos R$ 880,00, menos R$ 300,00, menos R$ 178,31, igual a R$ 6.641,69, ou R$ 79.700,28 no ano. A diferença anual é de R$ 15.084,78 a favor do PJ, cerca de R$ 1.257,07 por mês. A nota de equilíbrio seria R$ 6.587,57, ou 131,8% do salário bruto: qualquer nota acima disso entrega mais dinheiro que esse CLT nas premissas informadas, e qualquer nota abaixo entrega menos. Se a mesma pessoa tivesse R$ 1.000,00 mensais de benefícios no CLT, o total anual CLT subiria R$ 12.000,00 e a vantagem PJ cairia para cerca de R$ 3.084,78 no ano, o que mostra como benefício esquecido distorce a decisão.</p>
+    <p>O exemplo também mostra o limite da conta. Os R$ 15.084,78 anuais a mais do PJ não compram automaticamente a mesma proteção: se o contrato PJ acabar de um mês para o outro, não há aviso prévio, multa de 40% sobre FGTS, saque do fundo nem seguro-desemprego, e um ou dois meses sem faturar consomem boa parte da vantagem. Por outro lado, o PJ pode atender outros clientes, reajustar preço e crescer a receita de um jeito que o salário fixo não permite. A calculadora entrega o número; a decisão precisa pesar estabilidade, benefícios, risco de ficar sem renda e planos de carreira, que nenhum dos lados vence sempre.</p>
+
+    <h2>O que o CLT tem e o PJ não tem, e os riscos do PJ</h2>
+    <p>Além do que entra na conta, o CLT carrega proteções que esta calculadora não precifica: seguro-desemprego em caso de dispensa sem justa causa, aviso prévio trabalhado ou indenizado, multa de 40% sobre o FGTS na demissão sem justa causa, saque do FGTS, estabilidade em situações como gestação e acidente de trabalho, licença remunerada em casos previstos, e a contribuição previdenciária cheia da empresa, que conta para aposentadoria e benefícios do INSS sobre o salário integral. No PJ, a aposentadoria depende do pró-labore que a pessoa definir e pagar; quem contribui sobre um salário mínimo por anos terá benefício proporcionalmente menor, a menos que invista a diferença por conta própria, com disciplina.</p>
+    <p>Há ainda o risco jurídico da pejotização. Contratar como PJ uma pessoa que trabalha com pessoalidade, habitualidade, subordinação e onerosidade, ou seja, com horário fixo, chefe direto, exclusividade e rotina de empregado, pode ser considerado fraude trabalhista, com reconhecimento de vínculo e pagamento retroativo de todos os direitos, para a empresa e com desgaste para o trabalhador. PJ legítimo é prestação de serviço com autonomia, idealmente com possibilidade de outros clientes e sem subordinação típica de emprego. Se a proposta PJ exige exclusividade, horário e obediência como um funcionário, o desconto no preço não é só financeiro, é risco. Nesses casos, a nota de equilíbrio calculada aqui é o mínimo da conversa, não o teto.</p>
+
+    <h2>Erros comuns nessa comparação</h2>
+    <p><strong>1. Comparar nota com salário líquido.</strong> A nota é receita bruta da empresa; o salário líquido já vem depois de INSS e imposto. A comparação honesta é total anual contra total anual. <strong>2. Esquecer décimo terceiro, terço e FGTS.</strong> Juntos, eles valem mais de dois salários por ano e são o motivo de a nota de empate ficar acima de 125% do salário. <strong>3. Usar alíquota PJ de propaganda.</strong> Os 6% do Anexo III não valem para toda atividade nem para todo faturamento; sem confirmar anexo e fator R com contador, a conta PJ nasce otimista demais.</p>
+    <p><strong>4. Não contar contador e pró-labore.</strong> Empresa aberta custa todo mês, faturando ou não, e o INSS do sócio é obrigação, não opcional. <strong>5. Supor 12 meses de nota cheia.</strong> Férias não remuneradas, meses entre contratos e atrasos de pagamento reduzem o ano PJ real; se você pretende descansar um mês sem faturar, compare com 11 notas, não 12. <strong>6. Ignorar benefícios.</strong> Plano de saúde empresarial e vale-alimentação valem dinheiro e custam mais caro comprados como pessoa física.</p>
+    <p><strong>7. Tratar FGTS como salário livre ou como nada.</strong> Ele é patrimônio do trabalhador, mas preso; conte-o sabendo disso, como esta calculadora faz em linha separada. <strong>8. Esquecer a aposentadoria.</strong> Contribuir sobre o mínimo por décadas e gastar toda a diferença do PJ troca renda futura por consumo presente. <strong>9. Aceitar PJ com subordinação de CLT pelo mesmo preço.</strong> Além do risco jurídico, você perde os direitos sem ganhar autonomia de verdade.</p>
+
+    <h2>Limitações desta calculadora</h2>
+    <p>O lado CLT supõe um ano completo de trabalho, salário fixo sem variáveis além da média que você somar ao campo, férias de 30 dias sem venda de abono, nenhum desconto além de INSS e IRRF e benefícios constantes. Não entram participação nos lucros, bônus, adicional de insalubridade ou periculosidade separados, horas extras além da média informada, pensão alimentícia, consignado nem o valor monetário de seguro-desemprego, aviso prévio e multa do FGTS, que dependem de uma demissão futura e incerta. O FGTS entra pelo depósito do ano, sem rendimentos do fundo nem a multa rescisória.</p>
+    <p>O lado PJ é uma estimativa simplificada de propósito: uma única alíquota sobre a nota, custos fixos mensais e INSS de pró-labore informado. Ela não calcula o Simples Nacional faixa a faixa, não aplica o fator R, não separa lucro presumido de real, não considera ISS do município, retenções na fonte, distribuição de lucros isenta, imposto de renda da pessoa física sobre pró-labore acima da faixa de isenção, nem custos de abrir e encerrar a empresa. A alíquota efetiva real pode ser menor ou bem maior que a informada e muda com o faturamento acumulado. Use o resultado para negociar e para saber quais perguntas fazer ao contador, não como parecer tributário ou trabalhista. Arredondamentos de centavos podem diferir dos documentos oficiais.</p>
+
+    <h2>Outras calculadoras relacionadas</h2>
+    <p>Para detalhar cada pedaço do lado CLT, use a <a href="salario-liquido.html">calculadora de salário líquido</a>, a de <a href="decimo-terceiro.html">décimo terceiro</a>, a de <a href="ferias.html">férias</a> e a de <a href="horas-extras.html">horas extras</a>. Se o contrato CLT terminar, confira a <a href="rescisao-trabalhista.html">rescisão trabalhista</a> e o <a href="seguro-desemprego.html">seguro-desemprego</a>. Para o lado da empresa, veja também o <a href="faturamento-mei.html">faturamento MEI</a> e a <a href="reforma-tributaria.html">reforma tributária</a>. Mais textos estão na página de <a href="artigos.html">artigos</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Quanto a nota PJ precisa ser maior que o salário CLT?</h3>
+    <p>Nas premissas mais comuns, entre 125% e 140% do salário bruto, porque a nota precisa cobrir décimo terceiro, terço de férias, FGTS, imposto da empresa, contador e pró-labore. Benefícios CLT altos e alíquota PJ alta empurram esse percentual para cima. A calculadora mostra o percentual exato do seu caso na última linha.</p>
+    <h3>Qual alíquota devo informar no imposto da nota?</h3>
+    <p>A alíquota efetiva esperada da sua empresa, confirmada com um contador para a sua atividade e faturamento. Como referência inicial, o Anexo III do Simples Nacional começa em 6% e o Anexo V em 15,5%, e o fator R decide entre eles para muitas atividades de serviço. O padrão de 11% da calculadora é só um ponto de partida editável.</p>
+    <h3>Por que o FGTS entra no total CLT se não cai na conta?</h3>
+    <p>Porque é dinheiro do trabalhador depositado pela empresa, 8% da remuneração, embora preso às hipóteses legais de saque. Ele aparece em linha separada justamente para você poder subtraí-lo se quiser comparar só dinheiro livre. Ignorá-lo por completo subestima o pacote CLT em mais de um salário por ano.</p>
+    <h3>Quem é PJ tem férias e décimo terceiro?</h3>
+    <p>Não por lei. Só se o contrato de prestação de serviço prever pausa remunerada ou um valor adicional, o que precisa estar escrito. Sem isso, mês de descanso é mês sem nota, e a comparação deve considerar 11 meses de faturamento, não 12.</p>
+    <h3>Preciso pagar INSS sendo PJ?</h3>
+    <p>O sócio que trabalha na empresa retira pró-labore e contribui ao INSS sobre ele, em geral 11% no Simples Nacional. O campo já vem com 11% do salário mínimo de 2026. Contribuir sobre o mínimo por muitos anos reduz a aposentadoria futura, então muita gente define pró-labore maior ou investe a diferença.</p>
+    <h3>CLT ou PJ, qual é melhor?</h3>
+    <p>Nenhum dos dois é sempre melhor. PJ costuma entregar mais dinheiro quando a nota passa bem da nota de equilíbrio, a alíquota é baixa e há autonomia real. CLT costuma valer mais quando há benefícios altos, necessidade de estabilidade, planos de financiamento que pedem renda comprovada estável ou quando a proposta PJ é, na prática, um emprego disfarçado. Compare o número e depois pese o risco.</p>
+  </article>
+
+  <footer class="sitefoot">
+    <div class="footer-links">
+      <a href="sobre.html">Quem Somos</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Razão — feito com HTML, CSS e JS puro.</span>
+      <span id="footYear"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const footYearEl = document.getElementById('footYear');
+  if (footYearEl) {
+    footYearEl.textContent = new Date().getFullYear();
+  }
+
+  function formatarBRL(valor) {
+    return (valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function arredondar(valor) {
+    return Math.round((valor + 1e-9) * 100) / 100;
+  }
+
+  function numero(id) {
+    const el = document.getElementById(id);
+    return el ? (parseFloat(el.value) || 0) : 0;
+  }
+
+  // INSS progressivo de 2026 (Portaria Interministerial MPS/MF 13/2026):
+  // 7,5% até 1.621,00; 9% até 2.902,84; 12% até 4.354,27; 14% até o
+  // teto de 8.475,55, desconto máximo de 988,09.
+  function calcularINSS(bruto) {
+    const faixas = [
+      { ate: 1621.00, taxa: 0.075 },
+      { ate: 2902.84, taxa: 0.09 },
+      { ate: 4354.27, taxa: 0.12 },
+      { ate: 8475.55, taxa: 0.14 }
+    ];
+    let restante = Math.min(Math.max(0, bruto), 8475.55);
+    let anterior = 0;
+    let total = 0;
+    for (const f of faixas) {
+      if (restante <= anterior) break;
+      const valorFaixa = Math.min(restante - anterior, f.ate - anterior);
+      if (valorFaixa > 0) total += valorFaixa * f.taxa;
+      anterior = f.ate;
+    }
+    return arredondar(Math.min(total, 988.09));
+  }
+
+  function calcularIRRFTabela(base) {
+    if (base <= 2428.80) return 0;
+    if (base <= 2826.65) return base * 0.075 - 182.16;
+    if (base <= 3751.05) return base * 0.15 - 394.16;
+    if (base <= 4664.68) return base * 0.225 - 675.49;
+    return base * 0.275 - 908.73;
+  }
+
+  // IRRF de 2026: base legal (rendimento - INSS - 189,59 por dependente)
+  // comparada com o desconto simplificado de 607,20, usando o menor
+  // imposto; depois a redução da Lei 15.270/2025, que zera até 5.000,00
+  // de rendimento e reduz parcialmente até 7.350,00.
+  function calcularIRRF(rendimento, inss, dependentes) {
+    const baseLegal = Math.max(0, rendimento - inss - dependentes * 189.59);
+    const baseSimplificada = Math.max(0, rendimento - 607.20);
+    let irrf = Math.max(0, Math.min(calcularIRRFTabela(baseLegal), calcularIRRFTabela(baseSimplificada)));
+    if (rendimento <= 5000) return 0;
+    if (rendimento <= 7350) {
+      const reducao = Math.max(0, 978.62 - rendimento * 0.133145);
+      irrf = Math.max(0, irrf - reducao);
+    }
+    return arredondar(irrf);
+  }
+
+  function calcular() {
+    const salario = Math.max(0, numero('cp-salario'));
+    const dependentes = Math.max(0, Math.floor(numero('cp-dependentes')));
+    const beneficios = Math.max(0, numero('cp-beneficios'));
+    const nota = Math.max(0, numero('cp-nota'));
+    const aliquota = Math.min(99, Math.max(0, numero('cp-aliquota'))) / 100;
+    const contador = Math.max(0, numero('cp-contador'));
+    const inssProlabore = Math.max(0, numero('cp-inss-prolabore'));
+
+    // Lado CLT
+    const inssMes = calcularINSS(salario);
+    const irrfMes = calcularIRRF(salario, inssMes, dependentes);
+    const liquidoMes = arredondar(salario - inssMes - irrfMes);
+    // Décimo terceiro de ano completo: bruto de um salário, INSS e IRRF
+    // em separado com as mesmas tabelas; líquido igual ao do mês.
+    const liquidoDecimo = liquidoMes;
+    const terco = arredondar(salario / 3);
+    const brutoFerias = arredondar(salario + terco);
+    const inssFerias = calcularINSS(brutoFerias);
+    const irrfFerias = calcularIRRF(brutoFerias, inssFerias, dependentes);
+    const liquidoFerias = arredondar(brutoFerias - inssFerias - irrfFerias);
+    // FGTS: 8% sobre 13 salários + terço de férias.
+    const fgtsAno = arredondar(0.08 * (13 * salario + terco));
+    const beneficiosAno = arredondar(12 * beneficios);
+    // Total anual: 11 salários líquidos + férias com terço no lugar do
+    // salário do mês de férias + décimo terceiro + FGTS + benefícios.
+    const totalCLT = arredondar(11 * liquidoMes + liquidoFerias + liquidoDecimo + fgtsAno + beneficiosAno);
+
+    // Lado PJ
+    const impostoMes = arredondar(nota * aliquota);
+    const liquidoPJMes = arredondar(nota - impostoMes - contador - inssProlabore);
+    const totalPJ = arredondar(12 * liquidoPJMes);
+
+    const diferencaAno = arredondar(totalPJ - totalCLT);
+    const diferencaMes = arredondar(diferencaAno / 12);
+    // Nota de equilíbrio: totalPJ(nota) = totalCLT.
+    const equilibrio = arredondar((totalCLT / 12 + contador + inssProlabore) / (1 - aliquota));
+    const razao = salario > 0 ? (equilibrio / salario) * 100 : 0;
+
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set('cp-r-clt-liquido', formatarBRL(liquidoMes));
+    set('cp-r-clt-decimo', formatarBRL(liquidoDecimo));
+    set('cp-r-clt-ferias', formatarBRL(liquidoFerias));
+    set('cp-r-clt-fgts', formatarBRL(fgtsAno));
+    set('cp-r-clt-beneficios', formatarBRL(beneficiosAno));
+    set('cp-r-clt-total', formatarBRL(totalCLT));
+    set('cp-r-pj-imposto', '− ' + formatarBRL(impostoMes));
+    set('cp-r-pj-liquido', formatarBRL(liquidoPJMes));
+    set('cp-r-pj-total', formatarBRL(totalPJ));
+    set('cp-r-diferenca-ano', formatarBRL(diferencaAno));
+    set('cp-r-diferenca-mes', formatarBRL(diferencaMes));
+    set('cp-r-equilibrio', formatarBRL(equilibrio));
+    set('cp-r-razao', razao.toFixed(1).replace('.', ',') + '%');
+  }
+
+  const campos = document.querySelectorAll('#cp-salario, #cp-dependentes, #cp-beneficios, #cp-nota, #cp-aliquota, #cp-contador, #cp-inss-prolabore');
+  campos.forEach(campo => {
+    campo.addEventListener('input', calcular);
+    campo.addEventListener('change', calcular);
+  });
+
+  const btn = document.getElementById('cp-calc');
+  if (btn) btn.addEventListener('click', calcular);
+
+  calcular();
+});
+</script>
+</body>
+</html>
