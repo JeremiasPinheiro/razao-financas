@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+<title>Calculadora de Juros do Cartão de Crédito 2026 — Mínimo ou Parcelar? — Razão</title>
+<link rel="canonical" href="https://razaofinancas.com.br/juros-cartao-credito.html">
+<meta name="description" content="Compare pagar o mínimo, entrar no rotativo por um mês, parcelar a fatura ou trocar a dívida por crédito mais barato, com o teto legal de 100% dos juros aplicado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Código do Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="top">
+      <a href="/" class="brand">
+      <span class="mark">R</span>
+      <span class="tag">Razão · ferramentas financeiras</span>
+    </a>
+    <nav class="sitenav">
+        <a href="/">Início</a>
+        <a href="juros-compostos.html">Juros compostos</a>
+        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+        <a href="financiamento-trator.html">Financiamento Trator</a>
+        <a href="cet-credito-rural.html">CET Crédito Rural</a>
+        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+        <a href="amortizacao-extra.html">Amortização Extra</a>
+        <a href="emprestimo-pessoal.html">Empréstimo</a>
+        <a href="independencia-financeira.html">Independência Financeira</a>
+        <a href="preco-medio.html">Preço Médio</a>
+        <a href="salario-liquido.html">Salário Líquido</a>
+        <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
+        <a href="decimo-terceiro.html">Décimo Terceiro</a>
+        <a href="ferias.html">Férias</a>
+        <a href="consorcio.html">Consórcio</a>
+        <a href="seguro-desemprego.html">Seguro-Desemprego</a>
+        <a href="horas-extras.html">Horas Extras</a>
+        <a href="clt-vs-pj.html">CLT vs PJ</a>
+        <a href="juros-cartao-credito.html" class="active" aria-current="page">Juros do Cartão</a>
+        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+        <a href="conversor-moedas.html">Conversor de Moedas</a>
+        <a href="cripto-imposto.html">Cripto Imposto</a>
+        <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <a href="artigos.html">Artigos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Calculadora</div>
+    <h1>Juros do cartão: mínimo, parcelar ou trocar a dívida?</h1>
+    <p class="lede">Quando a fatura não é paga por inteiro, o saldo entra no crédito rotativo, o mais caro do Brasil. Esta calculadora compara os caminhos a partir da sua fatura: quitar tudo no mês seguinte, parcelar a fatura, pagar só o mínimo todo mês com o teto legal de juros aplicado, ou trocar a dívida por um crédito mais barato.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Sua fatura</h2>
+      <p class="sub">Informe a fatura e quanto você consegue pagar agora. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
+
+      <label for="jc-fatura">Valor total da fatura (R$)</label>
+      <input type="number" id="jc-fatura" value="1000" min="0" step="50">
+
+      <label for="jc-pago">Quanto você paga agora (R$)</label>
+      <input type="number" id="jc-pago" value="150" min="0" step="10">
+
+      <label for="jc-rotativo">Juros do rotativo do seu cartão (% ao mês)</label>
+      <input type="number" id="jc-rotativo" value="15.19" min="0" step="0.1">
+
+      <label for="jc-parcelamento">Juros do parcelamento da fatura (% ao mês)</label>
+      <input type="number" id="jc-parcelamento" value="9.42" min="0" step="0.1">
+
+      <label for="jc-parcelas">Parcelar a fatura em quantas vezes</label>
+      <input type="number" id="jc-parcelas" value="12" min="1" step="1">
+
+      <label for="jc-minimo">Pagamento mínimo da fatura (% do saldo)</label>
+      <input type="number" id="jc-minimo" value="15" min="1" step="1">
+
+      <label for="jc-barato">Juros de um crédito mais barato para trocar (% ao mês)</label>
+      <input type="number" id="jc-barato" value="2" min="0" step="0.1">
+
+      <button type="button" class="primary" id="jc-calc">Comparar os caminhos</button>
+    </div>
+
+    <div class="ledger">
+      <h2>Comparação estimada</h2>
+      <div class="ledger-row"><span class="label">Saldo que entra no rotativo</span><span class="fill"></span><span class="val" id="jc-r-saldo">—</span></div>
+      <div class="ledger-row cost"><span class="label">1) Juros do rotativo em 1 mês</span><span class="fill"></span><span class="val" id="jc-r-j1">—</span></div>
+      <div class="ledger-row total"><span class="label">1) Total quitando no mês seguinte</span><span class="fill"></span><span class="val" id="jc-r-t1">—</span></div>
+      <div class="ledger-row"><span class="label">2) Parcela do parcelamento</span><span class="fill"></span><span class="val" id="jc-r-parcela">—</span></div>
+      <div class="ledger-row cost"><span class="label">2) Juros do parcelamento</span><span class="fill"></span><span class="val" id="jc-r-j2">—</span></div>
+      <div class="ledger-row total"><span class="label">2) Total parcelando a fatura</span><span class="fill"></span><span class="val" id="jc-r-t2">—</span></div>
+      <div class="ledger-row"><span class="label">3) Meses só pagando o mínimo</span><span class="fill"></span><span class="val" id="jc-r-meses">—</span></div>
+      <div class="ledger-row cost"><span class="label">3) Juros só pagando o mínimo</span><span class="fill"></span><span class="val" id="jc-r-j3">—</span></div>
+      <div class="ledger-row total"><span class="label">3) Total só pagando o mínimo</span><span class="fill"></span><span class="val" id="jc-r-t3">—</span></div>
+      <div class="ledger-row"><span class="label">Teto legal de juros, 100%</span><span class="fill"></span><span class="val" id="jc-r-teto">—</span></div>
+      <div class="ledger-row"><span class="label">Troca: parcela do crédito barato</span><span class="fill"></span><span class="val" id="jc-r-parcela-barata">—</span></div>
+      <div class="ledger-row total"><span class="label">Troca: total no crédito barato</span><span class="fill"></span><span class="val" id="jc-r-t-troca">—</span></div>
+      <div class="ledger-row"><span class="label">Economia ao trocar a dívida</span><span class="fill"></span><span class="val" id="jc-r-economia">—</span></div>
+      <div class="ledger-row"><span class="label">Rotativo equivalente ao ano</span><span class="fill"></span><span class="val" id="jc-r-ano">—</span></div>
+      <p class="muted nota-fixa">Os totais incluem o valor que você paga agora. O caminho 1 supõe quitar todo o saldo na fatura seguinte, depois de um mês de rotativo. O caminho 2 parcela o saldo pela Tabela Price. O caminho 3 simula pagar só o percentual mínimo do saldo todo mês, sem compras novas, com o teto legal de juros e encargos de 100% do saldo aplicado. A troca usa o mesmo número de parcelas do parcelamento. IOF, multa, juros de mora, anuidade e tarifas ficam fora do cálculo, como explicado nas limitações abaixo.</p>
+    </div>
+  </div>
+
+  <article class="copy">
+    <h2>Por que a fatura do cartão vira uma bola de neve</h2>
+    <p>O cartão de crédito é o endividamento mais comum do Brasil. Em novembro de 2026, 81,8% das famílias brasileiras estavam endividadas e o cartão aparecia em 85,7% dessas dívidas, segundo a Pesquisa de Endividamento e Inadimplência do Consumidor, a Peic, da Confederação Nacional do Comércio. Ao mesmo tempo, o crédito rotativo, que é o que entra quando a fatura não é paga por inteiro, é o crédito mais caro do país: a taxa média foi de 15,19% ao mês, ou 445,99% ao ano, em outubro de 2026, segundo o Banco Central. O parcelamento da fatura, a alternativa que o banco oferece depois, cobrou em média 9,42% ao mês, 194,68% ao ano, no mesmo mês. Para comparar, são taxas dezenas de vezes maiores que a Selic.</p>
+    <p>A armadilha está no desenho da fatura. Ela traz um valor total e um pagamento mínimo, geralmente em torno de 15% do total. Pagar o mínimo evita o atraso formal, mas não é uma quitação parcial barata: tudo o que ficou sem pagar vira saldo devedor e passa a render juros do rotativo, com IOF por cima. No mês seguinte, a nova fatura traz esse saldo acrescido de juros, e se a pessoa paga de novo só o mínimo, o processo se repete sobre um saldo que diminui muito devagar, porque o pagamento mínimo mal cobre os juros do mês. É assim que uma fatura de R$ 1.000,00 pode custar R$ 1.850,00 no total, como mostra o exemplo resolvido abaixo, mesmo com a proteção legal que existe hoje.</p>
+    <p>Essa proteção é o teto de 100%. Desde janeiro de 2024, pela Lei 14.690/2023, regulamentada pelo Conselho Monetário Nacional na Resolução CMN 5.112, a soma de juros e encargos cobrados no crédito rotativo e no parcelamento da fatura não pode passar de 100% do valor original da dívida. Em outras palavras, uma dívida de R$ 850,00 no cartão pode no máximo dobrar por juros e encargos, até R$ 1.700,00 de saldo, por mais tempo que leve. O teto muda muito o tamanho do estrago, mas não torna a dívida barata: pagar o dobro do que se devia continua sendo o pior caminho entre os comparados nesta página. Além disso, pelas regras do Banco Central, o saldo só pode ficar no rotativo até a fatura seguinte; depois, ele migra para uma modalidade de parcelamento, que continua cara.</p>
+    <p class="muted">Por Equipe Razão Finanças · Atualizado em 21 de dezembro de 2026 · Estimativa educativa com taxas médias do Banco Central de outubro de 2026 como valores iniciais editáveis. A taxa que vale para você é a do seu contrato e da sua fatura. Esta página não é oferta de crédito nem recomendação financeira.</p>
+
+    <h2>Como usar a calculadora, campo a campo</h2>
+    <p><strong>Valor total da fatura.</strong> Informe o total da fatura atual, o valor cheio do fechamento, incluindo compras parceladas que caíram neste mês. <strong>Quanto você paga agora.</strong> Informe quanto consegue pagar no vencimento. Se vai pagar só o mínimo, esse valor é o próprio mínimo impresso na fatura, geralmente perto de 15% do total. Se não vai pagar nada, informe zero, mas saiba que nesse caso entram também multa e juros de mora por atraso, que esta calculadora não inclui. A diferença entre fatura e pagamento é o saldo que entra no rotativo, a primeira linha do resultado.</p>
+    <p><strong>Juros do rotativo do seu cartão.</strong> A taxa aparece na própria fatura, em geral perto do resumo, e no aplicativo do banco, junto do custo efetivo total. O campo já vem com 15,19% ao mês, a média de mercado de outubro de 2026 segundo o Banco Central, mas a sua taxa pode ser bem menor ou bem maior, variando por banco e por perfil. Troque pelo número da sua fatura para o resultado ser o seu, não o da média. <strong>Juros do parcelamento da fatura.</strong> É a taxa da proposta de parcelamento que o banco apresenta, também impressa na fatura ou no aplicativo. O padrão de 9,42% ao mês é a média de outubro de 2026 do Banco Central. <strong>Parcelar em quantas vezes.</strong> Escolha o prazo da proposta que você está avaliando; prazos maiores abaixam a parcela e aumentam o total de juros, até bater no teto legal.</p>
+    <p><strong>Pagamento mínimo.</strong> Informe o percentual mínimo da sua fatura, geralmente 15%. Ele é usado na simulação de pagar só o mínimo todo mês. <strong>Juros de um crédito mais barato.</strong> Este campo serve para a troca de dívida: quanto custaria quitar o saldo do cartão com um empréstimo pessoal, consignado ou outra linha mais barata, no mesmo número de parcelas. O padrão de 2% ao mês é apenas um exemplo editável, não uma oferta; informe a taxa de uma proposta real que você tenha, já pensando no custo efetivo total dela. A última parte do resultado mostra a parcela, o total e a economia dessa troca em relação ao parcelamento da fatura.</p>
+
+    <h2>As fórmulas usadas, passo a passo</h2>
+    <p><strong>Saldo devedor.</strong> Saldo é fatura menos valor pago agora, nunca abaixo de zero. Se você paga a fatura inteira, o saldo é zero e todos os caminhos custam só a fatura, sem juros, que é sempre o melhor resultado possível.</p>
+    <p><strong>Caminho 1, rotativo por um mês e quitar tudo.</strong> Juros de um mês são o saldo multiplicado pela taxa mensal do rotativo. O total é a fatura mais esses juros, porque você já pagou uma parte agora e quita o saldo acrescido de juros na fatura seguinte. É o caminho mais barato entre os que envolvem dívida, desde que o dinheiro para quitar realmente exista no mês seguinte. Se não existir, o saldo migra para parcelamento e o custo passa a ser o do caminho 2, ou pior.</p>
+    <p><strong>Caminho 2, parcelamento da fatura.</strong> A parcela segue a Tabela Price, a mesma de financiamentos: parcela igual a saldo vezes a taxa mensal, dividido por 1 menos 1 mais a taxa elevado a menos o número de parcelas. Os juros do parcelamento são a parcela vezes o número de parcelas, menos o saldo. Se esses juros passarem do saldo, ou seja, de 100% da dívida original, a calculadora limita os juros ao teto legal e recalcula a parcela como saldo mais teto, dividido pelo número de parcelas, porque o banco não pode cobrar além do teto. O total é o valor pago agora mais o saldo mais os juros já limitados.</p>
+    <p><strong>Caminho 3, só o mínimo todo mês.</strong> A simulação roda mês a mês: a cada mês, o saldo cresce pela taxa do rotativo, mas os juros acumulados param de crescer quando atingem o teto de 100% do saldo original; depois disso, você paga o percentual mínimo do saldo do mês e o restante continua para o mês seguinte, sem compras novas. O resultado mostra em quantos meses a dívida acaba, quantos juros foram pagos e o total. Repare no mecanismo: com rotativo de 15,19% ao mês e mínimo de 15%, o pagamento de cada mês é quase todo consumido pelos juros, o saldo cai devagar e a dívida dura anos, até o teto travar os juros. Na prática, o banco migra o saldo do rotativo para parcelamento depois da fatura seguinte e as condições reais variam, então trate este caminho como a demonstração do custo de carregar a dívida pagando o mínimo, não como um contrato exato.</p>
+    <p><strong>Troca de dívida e taxa ao ano.</strong> A troca usa a mesma fórmula Price sobre o saldo, com a taxa do crédito mais barato e o mesmo número de parcelas, sem o teto do cartão, porque é outro contrato. A economia é o total do parcelamento da fatura menos o total da troca. A última linha converte a taxa mensal do rotativo para o ano por juros compostos, 1 mais a taxa elevado a 12, menos 1. Com a média de 15,19% ao mês, isso dá cerca de 445,7% ao ano pela conta direta; o Banco Central divulgou 445,99% ao ano para outubro de 2026, diferença de arredondamento das séries médias.</p>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Fatura e pagamento</th><th>Saldo</th><th>Quitar em 1 mês</th><th>Parcelar em 12 vezes</th><th>Só o mínimo, total</th><th>Meses no mínimo</th></tr></thead>
+        <tbody>
+          <tr><td>R$ 1.000,00, paga R$ 150,00</td><td>R$ 850,00</td><td>R$ 1.129,12</td><td>R$ 1.604,72</td><td>R$ 1.850,00</td><td>81</td></tr>
+          <tr><td>R$ 3.000,00, paga R$ 450,00</td><td>R$ 2.550,00</td><td>R$ 3.387,35</td><td>R$ 4.814,15</td><td>R$ 5.550,00</td><td>87</td></tr>
+          <tr><td>R$ 2.000,00, paga R$ 0,00</td><td>R$ 2.000,00</td><td>R$ 2.280,00</td><td>R$ 3.351,62</td><td>R$ 4.000,00</td><td>86</td></tr>
+          <tr><td>R$ 500,00, paga R$ 500,00</td><td>R$ 0,00</td><td>R$ 500,00</td><td>R$ 500,00</td><td>R$ 500,00</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A tabela usa as taxas médias de outubro de 2026, rotativo de 15,19% ao mês e parcelamento de 9,42% ao mês, mínimo de 15%, exceto a terceira linha, que usa rotativo de 14% e parcelamento de 9% para mostrar outro cartão. Três leituras importam. Primeiro, quitar no mês seguinte é sempre muito mais barato que parcelar, e parcelar é sempre muito mais barato que só pagar o mínimo. Segundo, no caminho do mínimo o total bate exatamente no teto legal, fatura mais o saldo inteiro de juros, porque os juros acumulados atingem 100% da dívida muito antes de ela acabar. Terceiro, o prazo do mínimo se mede em anos, não em meses: 81 meses são quase sete anos pagando uma fatura de R$ 1.000,00.</p>
+
+    <h2>Exemplo completo resolvido</h2>
+    <p>Imagine uma fatura de R$ 1.000,00 em que você só consegue pagar o mínimo de R$ 150,00 agora. O saldo que entra no rotativo é R$ 850,00. Se no mês seguinte você quitar tudo, os juros de um mês a 15,19% são R$ 129,12, e o total pago pela fatura inteira será R$ 1.129,12. Caro, mas contido: é o preço de um mês de atraso parcial.</p>
+    <p>Se, em vez disso, você parcelar os R$ 850,00 em 12 vezes a 9,42% ao mês, a parcela pela Tabela Price é R$ 121,23, os juros do parcelamento somam R$ 604,72 e o total, contando os R$ 150,00 já pagos, chega a R$ 1.604,72. A parcela cabe no bolso, mas a fatura de mil reais custou mais de mil e seiscentos. Se você pagar só o mínimo de 15% todo mês, sem compras novas, a simulação mostra 81 meses até quitar, juros de R$ 850,00, exatamente o teto legal de 100% do saldo, e total de R$ 1.850,00. Sem o teto da Lei 14.690/2023, os juros passariam muito disso; com o teto, a dívida no máximo dobra, mas continua sendo o caminho mais caro e o mais longo.</p>
+    <p>Agora a troca: quitar os R$ 850,00 com um crédito a 2% ao mês em 12 parcelas dá parcela de R$ 80,38 e total de R$ 1.114,51, contando o pagamento inicial. Contra o parcelamento da fatura, a economia é de R$ 490,21, e o total fica até abaixo de quitar no rotativo no mês seguinte, porque o prazo maior com taxa muito menor compensa. É por isso que, para quem já está no rotativo ou prestes a entrar, a ordem prática costuma ser: primeiro tentar quitar tudo o quanto antes; não dando, comparar parcelamento da fatura com trocar a dívida por crédito mais barato, como empréstimo pessoal ou consignado, olhando o custo efetivo total; e evitar o mínimo repetido, que é a forma mais cara de carregar a dívida. Nossa <a href="emprestimo-pessoal.html">calculadora de empréstimo</a> ajuda a detalhar a proposta de troca.</p>
+
+    <h2>Erros comuns com a fatura do cartão</h2>
+    <p><strong>1. Achar que o mínimo é um desconto.</strong> O mínimo só adia o pagamento; o restante vira dívida com os juros mais altos do mercado. <strong>2. Olhar só a parcela do parcelamento.</strong> Parcela pequena em prazo longo pode custar quase o dobro da fatura; compare sempre o total pago. <strong>3. Usar a taxa média em vez da sua.</strong> As médias do Banco Central servem de referência, mas a sua taxa está na fatura e pode ser bem diferente.</p>
+    <p><strong>4. Continuar comprando no cartão enquanto deve.</strong> Compras novas entram na fatura seguinte, competem com o pagamento da dívida antiga e podem perder o prazo sem juros. <strong>5. Esquecer o IOF e os encargos de atraso.</strong> Além dos juros, há IOF sobre o crédito e, em atraso, multa de até 2% e juros de mora, que esta calculadora não inclui. <strong>6. Não conhecer o teto de 100%.</strong> Se o banco cobrar juros e encargos acima do valor original da dívida no rotativo e no parcelamento, há base legal para contestar.</p>
+    <p><strong>7. Parcelar a fatura sem comparar com outro crédito.</strong> O parcelamento do cartão, a cerca de 9,42% ao mês na média, costuma ser muito mais caro que empréstimo pessoal ou consignado. <strong>8. Trocar a dívida e voltar a gastar no cartão.</strong> Sem cortar o uso do cartão até quitar, a troca só empilha uma dívida nova sobre a antiga. <strong>9. Ignorar a fatura por vergonha ou medo.</strong> Dívida de cartão não some; quanto antes negociar, menor o saldo sobre o qual os juros incidem.</p>
+
+    <h2>Limitações desta calculadora</h2>
+    <p>Esta é uma simulação educativa com taxas mensais constantes e sem compras novas. Ela não inclui IOF, multa de atraso, juros de mora, anuidade, tarifas, seguros embutidos nem o efeito de pagamentos em datas diferentes do vencimento, que mudam os dias de juros cobrados. O caminho de só pagar o mínimo supõe pagar o mesmo percentual do saldo todo mês até quitar; na prática, o saldo sai do rotativo para parcelamento após a fatura seguinte, o banco pode mudar condições e o mínimo real pode ter valor mínimo em reais, então o prazo e o total reais podem diferir. O teto de 100% é aplicado sobre o saldo que entrou no rotativo nesta simulação; a aplicação legal considera o valor original da dívida e os encargos de cada contrato, e casos concretos devem ser conferidos no contrato e, se necessário, com o Banco Central ou órgãos de defesa do consumidor.</p>
+    <p>As taxas iniciais são médias de mercado de outubro de 2026 divulgadas pelo Banco Central, não promessa nem oferta para o seu perfil. A taxa do crédito mais barato é um exemplo editável; propostas reais têm custo efetivo total próprio, com IOF, tarifas e seguros que precisam entrar na comparação. Nada aqui é recomendação para contratar crédito: trocar dívida só faz sentido se a taxa total for realmente menor, a parcela couber no orçamento e o cartão ficar parado até a quitação. Arredondamentos de centavos podem diferir da fatura do banco.</p>
+
+    <h2>Fontes e outras calculadoras relacionadas</h2>
+    <p>Fontes usadas nos valores iniciais e nas regras: Banco Central do Brasil, taxas médias de juros de outubro de 2026 para pessoa física, rotativo do cartão e cartão parcelado; Lei 14.690/2023 e Resolução CMN 5.112, teto de 100% para juros e encargos do rotativo e do parcelamento da fatura desde janeiro de 2024; Confederação Nacional do Comércio, Peic de novembro de 2026, endividamento das famílias e participação do cartão de crédito. Para continuar as contas, veja a <a href="emprestimo-pessoal.html">calculadora de empréstimo</a> para a troca de dívida, a de <a href="juros-compostos.html">juros compostos</a> para entender o crescimento do saldo, a de <a href="amortizacao-extra.html">amortização extra</a> para quitar antes do prazo e a de <a href="salario-liquido.html">salário líquido</a> para saber quanto da renda a parcela consome. Mais textos estão na página de <a href="artigos.html">artigos</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Qual é a taxa média do rotativo do cartão em 2026?</h3>
+    <p>Em outubro de 2026, a taxa média do rotativo para pessoa física foi de 15,19% ao mês, 445,99% ao ano, segundo o Banco Central. É média de mercado: a taxa do seu cartão está na fatura e pode ser menor ou maior.</p>
+    <h3>O que acontece se eu pagar só o mínimo da fatura?</h3>
+    <p>O restante entra no crédito rotativo e rende juros altos, com IOF. No mês seguinte, o saldo volta acrescido de juros, e pagar o mínimo de novo repete o ciclo. Na simulação desta página, uma fatura de R$ 1.000,00 pagando só o mínimo leva 81 meses e custa R$ 1.850,00 no total, já com o teto legal aplicado.</p>
+    <h3>Existe limite para os juros do cartão?</h3>
+    <p>Sim. Desde janeiro de 2024, pela Lei 14.690/2023, o total de juros e encargos do rotativo e do parcelamento da fatura não pode passar de 100% do valor original da dívida. A dívida pode no máximo dobrar por juros e encargos.</p>
+    <h3>Parcelar a fatura ou pagar o mínimo, o que é melhor?</h3>
+    <p>Entre os dois, parcelar costuma custar bem menos no total e tem prazo definido, porque a taxa do parcelamento, média de 9,42% ao mês em outubro de 2026, é menor que a do rotativo. Melhor ainda é quitar tudo no mês seguinte ou trocar a dívida por um crédito mais barato, comparando o custo efetivo total.</p>
+    <h3>Vale a pena trocar a dívida do cartão por empréstimo?</h3>
+    <p>Vale quando a taxa total do novo crédito é realmente menor e a parcela cabe no orçamento. No exemplo desta página, trocar R$ 850,00 do parcelamento da fatura por crédito a 2% ao mês economiza R$ 490,21. A condição é parar de usar o cartão até quitar, senão as dívidas se somam.</p>
+    <h3>Onde vejo as taxas do meu cartão?</h3>
+    <p>Na própria fatura, geralmente perto do resumo, e no aplicativo do banco: juros do rotativo, juros do parcelamento da fatura e custo efetivo total ao mês e ao ano. Informe esses números nos campos da calculadora para o resultado refletir o seu contrato.</p>
+  </article>
+
+  <footer class="sitefoot">
+    <div class="footer-links">
+      <a href="sobre.html">Quem Somos</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Razão — feito com HTML, CSS e JS puro.</span>
+      <span id="footYear"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const footYearEl = document.getElementById('footYear');
+  if (footYearEl) {
+    footYearEl.textContent = new Date().getFullYear();
+  }
+
+  function formatarBRL(valor) {
+    return (valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function arredondar(valor) {
+    return Math.round((valor + 1e-9) * 100) / 100;
+  }
+
+  function numero(id) {
+    const el = document.getElementById(id);
+    return el ? (parseFloat(el.value) || 0) : 0;
+  }
+
+  // Parcela pela Tabela Price. Com taxa zero, é só dividir pelo prazo.
+  function parcelaPrice(principal, taxaMes, parcelas) {
+    if (principal <= 0 || parcelas <= 0) return 0;
+    if (taxaMes <= 0) return principal / parcelas;
+    return principal * taxaMes / (1 - Math.pow(1 + taxaMes, -parcelas));
+  }
+
+  function calcular() {
+    const fatura = Math.max(0, numero('jc-fatura'));
+    const pago = Math.min(fatura, Math.max(0, numero('jc-pago')));
+    const taxaRotativo = Math.max(0, numero('jc-rotativo')) / 100;
+    const taxaParcelamento = Math.max(0, numero('jc-parcelamento')) / 100;
+    const parcelas = Math.max(1, Math.floor(numero('jc-parcelas')) || 1);
+    const minimoPct = Math.min(100, Math.max(0, numero('jc-minimo'))) / 100;
+    const taxaBarata = Math.max(0, numero('jc-barato')) / 100;
+
+    const saldo = arredondar(fatura - pago);
+    // Teto legal (Lei 14.690/2023): juros e encargos do rotativo e do
+    // parcelamento não passam de 100% do valor original da dívida,
+    // aqui o saldo que entrou no rotativo.
+    const teto = saldo;
+
+    // Caminho 1: um mês de rotativo e quitar tudo na fatura seguinte.
+    const juros1 = arredondar(Math.min(saldo * taxaRotativo, teto));
+    const total1 = arredondar(fatura + juros1);
+
+    // Caminho 2: parcelamento da fatura pela Tabela Price, com os
+    // juros limitados ao teto legal.
+    const parcelaBruta = parcelaPrice(saldo, taxaParcelamento, parcelas);
+    const juros2Bruto = parcelaBruta * parcelas - saldo;
+    const juros2 = arredondar(Math.min(juros2Bruto, teto));
+    const parcela = arredondar((saldo + juros2) / parcelas);
+    const total2 = arredondar(pago + saldo + juros2);
+
+    // Caminho 3: só o mínimo todo mês, sem compras novas. A cada mês
+    // o saldo rende a taxa do rotativo até os juros acumulados
+    // atingirem o teto; depois paga o percentual mínimo do saldo.
+    let balanco = saldo;
+    let jurosAcumulados = 0;
+    let pagoFuturo = 0;
+    let meses = 0;
+    while (balanco > 0.005 && meses < 600) {
+      meses += 1;
+      const jurosMes = Math.min(balanco * taxaRotativo, Math.max(0, teto - jurosAcumulados));
+      balanco += jurosMes;
+      jurosAcumulados += jurosMes;
+      const pagamento = Math.min(balanco, balanco * minimoPct);
+      if (pagamento <= 0) break;
+      balanco -= pagamento;
+      pagoFuturo += pagamento;
+    }
+    const juros3 = arredondar(jurosAcumulados);
+    const total3 = arredondar(pago + pagoFuturo);
+
+    // Troca por crédito mais barato, mesmo prazo do parcelamento,
+    // sem o teto do cartão por ser outro contrato.
+    const parcelaBarata = arredondar(parcelaPrice(saldo, taxaBarata, parcelas));
+    const totalTroca = arredondar(pago + parcelaPrice(saldo, taxaBarata, parcelas) * parcelas);
+    const economia = arredondar(total2 - totalTroca);
+    const taxaAno = (Math.pow(1 + taxaRotativo, 12) - 1) * 100;
+
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set('jc-r-saldo', formatarBRL(saldo));
+    set('jc-r-j1', formatarBRL(juros1));
+    set('jc-r-t1', formatarBRL(total1));
+    set('jc-r-parcela', formatarBRL(parcela));
+    set('jc-r-j2', formatarBRL(juros2));
+    set('jc-r-t2', formatarBRL(total2));
+    set('jc-r-meses', meses >= 600 ? '600+ meses' : meses + (meses === 1 ? ' mês' : ' meses'));
+    set('jc-r-j3', formatarBRL(juros3));
+    set('jc-r-t3', formatarBRL(total3));
+    set('jc-r-teto', formatarBRL(teto));
+    set('jc-r-parcela-barata', formatarBRL(parcelaBarata));
+    set('jc-r-t-troca', formatarBRL(totalTroca));
+    set('jc-r-economia', formatarBRL(economia));
+    set('jc-r-ano', taxaAno.toFixed(1).replace('.', ',') + '%');
+  }
+
+  const campos = document.querySelectorAll('#jc-fatura, #jc-pago, #jc-rotativo, #jc-parcelamento, #jc-parcelas, #jc-minimo, #jc-barato');
+  campos.forEach(campo => {
+    campo.addEventListener('input', calcular);
+    campo.addEventListener('change', calcular);
+  });
+
+  const btn = document.getElementById('jc-calc');
+  if (btn) btn.addEventListener('click', calcular);
+
+  calcular();
+});
+</script>
+</body>
+</html>
