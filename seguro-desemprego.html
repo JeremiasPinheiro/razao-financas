@@ -40,6 +40,7 @@
         <a href="ferias.html">Férias</a>
         <a href="consorcio.html">Consórcio</a>
         <a href="seguro-desemprego.html" class="active" aria-current="page">Seguro-Desemprego</a>
+        <a href="horas-extras.html">Horas Extras</a>
         <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
         <a href="conversor-moedas.html">Conversor de Moedas</a>
         <a href="cripto-imposto.html">Cripto Imposto</a>
@@ -86,11 +87,15 @@
     <div class="ledger">
       <h2>Resultado estimado</h2>
       <div class="ledger-row"><span class="label">Média dos 3 últimos salários</span><span class="fill"></span><span class="val" id="sd-r-media">—</span></div>
-      <div class="ledger-row"><span class="label">Faixa da tabela de 2026 aplicada</span><span class="fill"></span><span class="val" id="sd-r-faixa">—</span></div>
+      <div class="ledger-row"><span class="label">Faixa da tabela aplicada</span><span class="fill"></span><span class="val" id="sd-r-faixa">—</span></div>
       <div class="ledger-row total"><span class="label">Valor estimado de cada parcela</span><span class="fill"></span><span class="val" id="sd-r-parcela">—</span></div>
+      <div class="ledger-row"><span class="label">Parcela como % da média</span><span class="fill"></span><span class="val" id="sd-r-percentual">—</span></div>
       <div class="ledger-row"><span class="label">Número estimado de parcelas</span><span class="fill"></span><span class="val" id="sd-r-qtd">—</span></div>
       <div class="ledger-row"><span class="label">Total estimado do benefício</span><span class="fill"></span><span class="val" id="sd-r-total">—</span></div>
-      <p class="muted" id="sd-r-nota"></p>
+      <div class="ledger-row"><span class="label">Piso da tabela de 2026</span><span class="fill"></span><span class="val">R$ 1.621,00</span></div>
+      <div class="ledger-row"><span class="label">Teto da tabela de 2026</span><span class="fill"></span><span class="val">R$ 2.518,65</span></div>
+      <div class="ledger-row"><span class="label">Prazo para requerer</span><span class="fill"></span><span class="val">7º ao 120º dia</span></div>
+      <p class="muted nota-fixa" id="sd-r-nota">Estimativa com a tabela oficial de 2026 (piso de R$ 1.621,00 e teto de R$ 2.518,65), supondo dispensa sem justa causa e demais requisitos cumpridos. A concessão, o valor exato e a quantidade de parcelas são definidos pelo Ministério do Trabalho e Emprego na análise do pedido, que deve ser feito do 7º ao 120º dia após a dispensa, pelos canais oficiais e sem custo.</p>
     </div>
   </div>
 
@@ -210,14 +215,14 @@ document.addEventListener('DOMContentLoaded', () => {
     let faixa;
     if (media <= LIMITE1) {
       parcela = media * 0.8;
-      faixa = '1ª faixa: 80% da média';
-      if (parcela < PISO) faixa = '1ª faixa, com piso do salário mínimo';
+      faixa = '1ª faixa (80%)';
+      if (parcela < PISO) faixa = '1ª faixa (piso)';
     } else if (media <= LIMITE2) {
       parcela = BASE2 + (media - LIMITE1) * 0.5;
-      faixa = '2ª faixa: R$ 1.777,74 + 50% do excedente';
+      faixa = '2ª faixa';
     } else {
       parcela = TETO;
-      faixa = '3ª faixa: teto do benefício';
+      faixa = '3ª faixa (teto)';
     }
     parcela = Math.max(PISO, Math.min(TETO, parcela));
     return { parcela: arredondar(parcela), faixa: faixa };
@@ -247,8 +252,9 @@ document.addEventListener('DOMContentLoaded', () => {
     set('sd-r-media', formatarBRL(media));
     set('sd-r-faixa', resultado.faixa);
     set('sd-r-parcela', formatarBRL(resultado.parcela));
-    set('sd-r-qtd', parcelas.qtd > 0 ? parcelas.qtd + (parcelas.qtd === 1 ? ' parcela' : ' parcelas') : 'Sem direito por esta tabela');
+    set('sd-r-qtd', parcelas.qtd > 0 ? parcelas.qtd + (parcelas.qtd === 1 ? ' parcela' : ' parcelas') : 'Sem direito');
     set('sd-r-total', formatarBRL(total));
+    set('sd-r-percentual', media > 0 ? (resultado.parcela / media * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%' : '—');
     if (parcelas.qtd === 0) {
       set('sd-r-nota', 'Com ' + meses + ' meses trabalhados nos últimos 36, a ' + solicitacao + 'ª solicitação exige no mínimo ' + parcelas.minimo + ' meses, além da carência nos prazos próprios de cada solicitação. O valor da parcela acima é apenas teórico. A concessão depende de análise do Ministério do Trabalho e Emprego; o pedido vai do 7º ao 120º dia após a dispensa, pelos canais oficiais e sem custo.');
     } else {
