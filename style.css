@@ -215,17 +215,18 @@ main.calc {
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 28px;
 }
 
 @media (max-width: 720px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .card {
+  min-width: 0;
   background: var(--card);
   border: 1px solid var(--paper-line);
   border-radius: 6px;
@@ -314,6 +315,7 @@ button[type="submit"]:hover {
 
 /* ---------- Tabelas e Resultados ---------- */
 .ledger {
+  min-width: 0;
   background: var(--card);
   border: 1px solid var(--paper-line);
   border-radius: 6px;
@@ -337,17 +339,19 @@ button[type="submit"]:hover {
 
 .ledger-row .label {
   color: var(--ink-soft);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .ledger-row .fill {
   flex: 1;
+  min-width: 16px;
   border-bottom: 1px dotted var(--paper-line);
   transform: translateY(-4px);
   opacity: 0;
 }
 
 .ledger-row .val {
+  text-align: right;
   font-family: 'IBM Plex Mono', monospace;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
@@ -608,4 +612,10 @@ footer.sitefoot .footer-bottom {
   border-color: var(--brass-dark) !important;
   font-weight: 600 !important;
   box-shadow: 0 2px 4px rgba(168, 121, 46, 0.25) !important;
+}
+
+/* Nota do resultado cujo texto muda com o cálculo: altura reservada
+   para a página não se mexer ao digitar (layout shift). */
+.ledger p.nota-fixa {
+  min-height: 13.5em;
 }

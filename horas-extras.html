@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+<title>Calculadora de Horas Extras e Adicional Noturno CLT 2026 — Razão</title>
+<link rel="canonical" href="https://razaofinancas.com.br/horas-extras.html">
+<meta name="description" content="Calcule horas extras de 50% e 100%, adicional noturno de 20% com hora reduzida de 52min30s, hora extra noturna e reflexo no DSR, com as fórmulas da CLT explicadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Código do Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="top">
+      <a href="/" class="brand">
+      <span class="mark">R</span>
+      <span class="tag">Razão · ferramentas financeiras</span>
+    </a>
+    <nav class="sitenav">
+        <a href="/">Início</a>
+        <a href="juros-compostos.html">Juros compostos</a>
+        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+        <a href="financiamento-trator.html">Financiamento Trator</a>
+        <a href="cet-credito-rural.html">CET Crédito Rural</a>
+        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+        <a href="amortizacao-extra.html">Amortização Extra</a>
+        <a href="emprestimo-pessoal.html">Empréstimo</a>
+        <a href="independencia-financeira.html">Independência Financeira</a>
+        <a href="preco-medio.html">Preço Médio</a>
+        <a href="salario-liquido.html">Salário Líquido</a>
+        <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
+        <a href="decimo-terceiro.html">Décimo Terceiro</a>
+        <a href="ferias.html">Férias</a>
+        <a href="consorcio.html">Consórcio</a>
+        <a href="seguro-desemprego.html">Seguro-Desemprego</a>
+        <a href="horas-extras.html" class="active" aria-current="page">Horas Extras</a>
+        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+        <a href="conversor-moedas.html">Conversor de Moedas</a>
+        <a href="cripto-imposto.html">Cripto Imposto</a>
+        <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <a href="artigos.html">Artigos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Calculadora</div>
+    <h1>Horas extras e adicional noturno: quanto vale o seu mês</h1>
+    <p class="lede">Calcule hora extra de 50% e de 100%, adicional noturno de 20% com a hora reduzida de 52 minutos e 30 segundos, hora extra noturna e o reflexo no descanso semanal remunerado, usando os percentuais mínimos da CLT ou os da sua convenção coletiva.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Seus dados</h2>
+      <p class="sub">Informe o salário e as horas do mês. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
+
+      <label for="he-salario">Salário bruto mensal (R$)</label>
+      <input type="number" id="he-salario" value="3000" min="0" step="50">
+
+      <label for="he-jornada">Jornada mensal contratada (horas)</label>
+      <input type="number" id="he-jornada" value="220" min="1" step="1">
+
+      <label for="he-extras50">Horas extras em dia útil (quantidade)</label>
+      <input type="number" id="he-extras50" value="10" min="0" step="0.5">
+
+      <label for="he-pct50">Adicional dessas horas extras (%)</label>
+      <input type="number" id="he-pct50" value="50" min="0" step="5">
+
+      <label for="he-extras100">Horas extras em domingo ou feriado (quantidade)</label>
+      <input type="number" id="he-extras100" value="4" min="0" step="0.5">
+
+      <label for="he-pct100">Adicional de domingo/feriado (%)</label>
+      <input type="number" id="he-pct100" value="100" min="0" step="5">
+
+      <label for="he-noturnas">Horas noturnas normais, dentro da jornada (horas de relógio)</label>
+      <input type="number" id="he-noturnas" value="20" min="0" step="0.5">
+
+      <label for="he-pct-noturno">Adicional noturno (%)</label>
+      <input type="number" id="he-pct-noturno" value="20" min="0" step="5">
+
+      <label for="he-extras-noturnas">Horas extras noturnas (horas de relógio)</label>
+      <input type="number" id="he-extras-noturnas" value="6" min="0" step="0.5">
+
+      <label for="he-pct-extra-noturna">Adicional de hora extra sobre a hora noturna (%)</label>
+      <input type="number" id="he-pct-extra-noturna" value="50" min="0" step="5">
+
+      <label for="he-reducao">Aplicar a hora noturna reduzida de 52min30s?</label>
+      <select id="he-reducao">
+        <option value="1" selected>Sim, aplicar a redução (padrão CLT urbana)</option>
+        <option value="0">Não, contar a hora de relógio cheia</option>
+      </select>
+
+      <label for="he-dsr-ativo">Calcular o reflexo no DSR?</label>
+      <select id="he-dsr-ativo">
+        <option value="1" selected>Sim, incluir o reflexo no descanso semanal</option>
+        <option value="0">Não, só as verbas do mês</option>
+      </select>
+
+      <label for="he-dias-uteis">Dias úteis do mês</label>
+      <input type="number" id="he-dias-uteis" value="25" min="1" step="1">
+
+      <label for="he-dias-descanso">Domingos e feriados do mês</label>
+      <input type="number" id="he-dias-descanso" value="5" min="0" step="1">
+
+      <button type="button" class="primary" id="he-calc">Calcular horas extras</button>
+    </div>
+
+    <div class="ledger">
+      <h2>Resultado bruto do mês</h2>
+      <div class="ledger-row"><span class="label">Valor da sua hora normal</span><span class="fill"></span><span class="val" id="he-r-hora">—</span></div>
+      <div class="ledger-row"><span class="label">Horas extras em dia útil</span><span class="fill"></span><span class="val" id="he-r-extras50">—</span></div>
+      <div class="ledger-row"><span class="label">Horas extras em domingo/feriado</span><span class="fill"></span><span class="val" id="he-r-extras100">—</span></div>
+      <div class="ledger-row"><span class="label">Adicional noturno das horas normais</span><span class="fill"></span><span class="val" id="he-r-noturno">—</span></div>
+      <div class="ledger-row"><span class="label">Horas extras noturnas</span><span class="fill"></span><span class="val" id="he-r-extras-noturnas">—</span></div>
+      <div class="ledger-row"><span class="label">Subtotal das verbas</span><span class="fill"></span><span class="val" id="he-r-subtotal">—</span></div>
+      <div class="ledger-row"><span class="label">Reflexo no DSR</span><span class="fill"></span><span class="val" id="he-r-dsr">—</span></div>
+      <div class="ledger-row total"><span class="label">Total bruto adicional no mês</span><span class="fill"></span><span class="val" id="he-r-total">—</span></div>
+      <p class="muted" id="he-r-nota"></p>
+    </div>
+  </div>
+
+  <article class="copy">
+    <h2>Hora extra e adicional noturno: o que a CLT garante</h2>
+    <p>Hora extra é todo o tempo trabalhado além da jornada contratada. A Constituição Federal, no artigo 7º, inciso XVI, garante remuneração do serviço extraordinário superior à do normal em pelo menos 50%, e o artigo 59 da CLT repete esse piso: a hora extra vale, no mínimo, a hora normal mais metade dela. Esse é o percentual padrão dos dias úteis. Quando o trabalho extra cai em domingo ou feriado sem folga compensatória, a prática consolidada e a Lei nº 605/1949 levam ao pagamento em dobro, ou seja, adicional de 100% sobre a hora normal. Convenções e acordos coletivos podem fixar percentuais maiores que esses mínimos, e é por isso que a calculadora deixa todos os percentuais editáveis: o piso da lei é o ponto de partida, não necessariamente o que vale na sua categoria.</p>
+    <p>O adicional noturno é outra verba, com lógica diferente. Para o trabalhador urbano, o artigo 73 da CLT define como noturno o trabalho entre 22h e 5h e garante acréscimo de pelo menos 20% sobre o valor da hora diurna. Repare que o adicional noturno não é hora extra: ele é devido mesmo quando a hora noturna está dentro da jornada normal contratada, porque remunera o desgaste de trabalhar de madrugada. Quem cumpre jornada integral à noite recebe o adicional sobre todas as horas noturnas do mês, além do salário. E quem faz hora extra dentro do período noturno acumula os dois direitos: a hora já nasce acrescida dos 20% e, sobre esse valor, incide o adicional de hora extra. Essa ordem de cálculo faz diferença no resultado final e está declarada nas fórmulas abaixo.</p>
+    <p>Há ainda uma particularidade famosa do trabalho noturno urbano: a hora noturna reduzida. Pelo parágrafo 1º do artigo 73 da CLT, a hora noturna é computada como 52 minutos e 30 segundos. Na prática, cada hora de relógio trabalhada entre 22h e 5h conta como 1 hora e cerca de 8 minutos e 34 segundos para fins de pagamento, porque 60 dividido por 52,5 é igual a 8/7, aproximadamente 1,142857. Sete horas de relógio à noite viram oito horas pagas. A calculadora aplica esse fator sobre as horas noturnas normais e sobre as horas extras noturnas, e permite desligar a redução para quem quer comparar ou para situações em que ela não se aplica, como em algumas jornadas especiais previstas em norma coletiva.</p>
+    <p class="muted">Por Equipe Razão Finanças · Atualizado em 21 de dezembro de 2026 · Estimativa educativa com os percentuais mínimos da CLT. Convenção coletiva, acordo individual e regras da sua categoria podem mudar os valores; confira o holerite e, em caso de divergência, procure o sindicato ou um advogado trabalhista.</p>
+
+    <h2>Como usar a calculadora, campo a campo</h2>
+    <p><strong>Salário bruto mensal.</strong> Informe o salário bruto do contrato, antes dos descontos de INSS e imposto de renda. Se você recebe adicionais fixos que integram a remuneração, como insalubridade ou periculosidade, o ideal é somá-los à base, porque a hora extra e o adicional noturno incidem sobre a remuneração, e não só sobre o salário-base. A calculadora usa um único campo de base; some os adicionais fixos ao salário informado para aproximar o cálculo real do holerite.</p>
+    <p><strong>Jornada mensal contratada.</strong> É o divisor que transforma salário em valor-hora. O padrão de quem trabalha 44 horas semanais é 220 horas mensais, já incluindo o descanso semanal remunerado no divisor. Quem trabalha 40 horas semanais usa em geral 200 horas; 36 horas semanais, 180 horas; 30 horas semanais, 150 horas. Se o seu contrato ou holerite indica outro divisor, informe o dele. Errar esse campo distorce todas as verbas, porque cada uma delas nasce do valor da hora.</p>
+    <p><strong>Horas extras em dia útil e o percentual.</strong> Some as horas extras diurnas do mês feitas de segunda a sábado, fora do período noturno, e informe a quantidade. O percentual padrão é 50%, o mínimo constitucional. Se a sua convenção coletiva prevê 60%, 70% ou outro valor, troque o percentual. <strong>Horas extras em domingo ou feriado</strong> vão no campo separado, com percentual padrão de 100%, o pagamento em dobro. Se a empresa concedeu folga compensatória na mesma semana, em geral não há pagamento em dobro, e essas horas podem nem entrar como extras; confira a regra da sua categoria.</p>
+    <p><strong>Horas noturnas normais.</strong> Informe quantas horas de relógio você trabalhou entre 22h e 5h dentro da jornada normal, sem contar as que já são horas extras. Como o salário mensal já paga a hora em si, a calculadora mostra só o adicional de 20% sobre essas horas, que é a parte que vem a mais no holerite. <strong>Horas extras noturnas</strong> são as horas além da jornada feitas dentro do período noturno; essas não estão no salário, então a calculadora mostra o valor cheio: hora normal, mais adicional noturno, mais adicional de hora extra. Não conte a mesma hora nos dois campos.</p>
+    <p><strong>Hora reduzida e DSR.</strong> Deixe a redução de 52min30s ligada para o cálculo padrão do trabalho urbano; desligue só para comparar ou se a sua norma coletiva tratar diferente. O reflexo no descanso semanal remunerado, o DSR, existe porque horas extras e adicional noturno habituais aumentam também o valor do descanso semanal: quem faz extra todo mês não recebe só pelas horas, recebe proporcionalmente pelos domingos e feriados. Informe os dias úteis e os domingos e feriados do mês para a calculadora estimar esse reflexo. Se o seu holerite já embute o DSR de outra forma, desligue o cálculo e compare só as verbas.</p>
+
+    <h2>As fórmulas usadas, passo a passo</h2>
+    <p><strong>Passo 1: valor da hora normal = salário bruto ÷ jornada mensal.</strong> Com salário de R$ 3.000,00 e jornada de 220 horas, a hora normal vale R$ 13,64, mais precisamente R$ 13,6363 antes do arredondamento. Todas as verbas partem desse valor, e a calculadora arredonda cada verba para centavos antes de somar, como faz o holerite.</p>
+    <p><strong>Passo 2: hora extra = quantidade de horas × valor da hora × (1 + percentual).</strong> Com adicional de 50%, o multiplicador é 1,5; com 100%, é 2. No exemplo, 10 horas extras em dia útil valem 10 × R$ 13,6363 × 1,5 = R$ 204,55. Quatro horas em domingo valem 4 × R$ 13,6363 × 2 = R$ 109,09. Repare que a hora extra paga a hora inteira acrescida, porque ela está fora do salário mensal: não é só o adicional de 50%, é 150% da hora normal.</p>
+    <p><strong>Passo 3: adicional noturno = horas noturnas computadas × valor da hora × 20%.</strong> Com a redução, as horas computadas são as horas de relógio multiplicadas por 8/7. Vinte horas de relógio viram 22,857 horas computadas, e o adicional é 22,857 × R$ 13,6363 × 0,20 = R$ 62,34. Sem a redução, seriam 20 × R$ 13,6363 × 0,20 = R$ 54,55. A diferença parece pequena num mês, mas para quem trabalha todas as noites ela se acumula e também entra na base de férias, décimo terceiro e FGTS quando o adicional é habitual.</p>
+    <p><strong>Passo 4: hora extra noturna = horas computadas × valor da hora × 1,20 × 1,50.</strong> A ordem declarada aqui é a mais favorável e a adotada pela jurisprudência dominante: primeiro a hora recebe o adicional noturno de 20%, formando a hora noturna, e sobre ela incide o adicional de hora extra de 50%. O multiplicador combinado é 1,8 vez a hora normal. Seis horas de relógio viram 6,857 horas computadas, e o valor é 6,857 × R$ 13,6363 × 1,8 = R$ 168,31. Sem a redução, seriam 6 × R$ 13,6363 × 1,8 = R$ 147,27. Somar os percentuais de forma simples, 20% + 50% = 70%, daria um valor menor e é um erro comum de conferência.</p>
+    <p><strong>Passo 5: reflexo no DSR = (total das verbas do mês ÷ dias úteis) × domingos e feriados.</strong> É a tradução em dinheiro da regra de proporcionalidade: as horas extras do mês se espalham pelos dias úteis e cada dia de descanso recebe a sua fração. No exemplo, as verbas somam R$ 204,55 + R$ 109,09 + R$ 62,34 + R$ 168,31 = R$ 544,29. Com 25 dias úteis e 5 dias de descanso, o reflexo é R$ 544,29 ÷ 25 × 5 = R$ 108,86. O total bruto adicional do mês fica em R$ 653,15, antes dos descontos de INSS e imposto de renda, que incidem sobre essas verbas junto com o salário.</p>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Cenário, salário de R$ 3.000 e jornada de 220h</th><th>Quantidade</th><th>Valor bruto</th></tr></thead>
+        <tbody>
+          <tr><td>Hora extra em dia útil, 50%</td><td>5 horas</td><td>R$ 102,27</td></tr>
+          <tr><td>Hora extra em dia útil, 50%</td><td>10 horas</td><td>R$ 204,55</td></tr>
+          <tr><td>Hora extra em dia útil, 50%</td><td>20 horas</td><td>R$ 409,09</td></tr>
+          <tr><td>Hora extra em dia útil, 50%</td><td>40 horas</td><td>R$ 818,18</td></tr>
+          <tr><td>Adicional noturno, 20% com redução</td><td>10 horas de relógio</td><td>R$ 31,17</td></tr>
+          <tr><td>Adicional noturno, 20% com redução</td><td>20 horas de relógio</td><td>R$ 62,34</td></tr>
+          <tr><td>Adicional noturno, 20% com redução</td><td>44 horas de relógio</td><td>R$ 137,14</td></tr>
+          <tr><td>Adicional noturno, 20% com redução</td><td>88 horas de relógio</td><td>R$ 274,29</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A tabela ajuda a conferir a ordem de grandeza: com esse salário, cada hora extra de dia útil vale cerca de R$ 20,45, e cada hora de relógio à noite gera cerca de R$ 3,12 só de adicional, fora a hora em si, que já está no salário quando a jornada é noturna. Quem trabalha 88 horas noturnas no mês, por exemplo quatro horas por noite em 22 dias, recebe R$ 274,29 de adicional, quase 10% do salário, e esse valor habitual ainda repercute em férias, décimo terceiro e FGTS.</p>
+
+    <h2>Exemplo completo resolvido</h2>
+    <p>Imagine uma pessoa com salário bruto de R$ 3.000,00, jornada de 220 horas mensais, que num mês fez 10 horas extras em dias úteis, 4 horas extras num domingo, trabalhou 20 horas de relógio à noite dentro da jornada e ainda fez 6 horas extras noturnas. O mês teve 25 dias úteis e 5 domingos e feriados. A hora normal vale R$ 3.000,00 ÷ 220 = R$ 13,6363. As extras de dia útil pagam 10 × R$ 13,6363 × 1,5 = R$ 204,55. As de domingo pagam 4 × R$ 13,6363 × 2 = R$ 109,09. O adicional noturno, com a redução, é 20 × 8/7 × R$ 13,6363 × 0,20 = R$ 62,34. As extras noturnas pagam 6 × 8/7 × R$ 13,6363 × 1,20 × 1,50 = R$ 168,31. O subtotal é R$ 544,29, o reflexo no DSR é R$ 544,29 ÷ 25 × 5 = R$ 108,86, e o total bruto adicional do mês é R$ 653,15.</p>
+    <p>Esse total é bruto. Sobre ele incidem INSS e imposto de renda junto com o restante da remuneração, então o aumento líquido no bolso será menor, conforme a faixa salarial. Para estimar o líquido, some o total bruto ao salário e use a <a href="salario-liquido.html">calculadora de salário líquido</a>. Também vale lembrar que horas extras e adicional noturno habituais entram na média para férias, décimo terceiro e aviso prévio, e sobre eles a empresa deposita FGTS. Um mês isolado de muitas extras aumenta o salário daquele mês; a habitualidade aumenta vários outros direitos ao longo do ano.</p>
+
+    <h2>Erros comuns ao conferir o holerite</h2>
+    <p><strong>1. Achar que a hora extra paga só o adicional.</strong> A hora extra está fora do salário mensal, então ela paga a hora inteira mais o adicional: 150% da hora normal no mínimo, e não 50%. <strong>2. Somar 20% + 50% na hora extra noturna.</strong> O correto é multiplicar: hora × 1,20 × 1,50, o que dá 80% de acréscimo sobre a hora normal, e não 70%. <strong>3. Esquecer a hora reduzida.</strong> Sete horas de relógio à noite são oito horas pagas; conferir pelo relógio, sem o fator 8/7, subestima o adicional noturno e a extra noturna.</p>
+    <p><strong>4. Usar o divisor errado.</strong> Quem trabalha 44 horas semanais usa 220, e não 176 nem o número de horas do mês no calendário. Divisor maior que o devido derruba o valor da hora e todas as verbas. <strong>5. Deixar adicionais fixos fora da base.</strong> Insalubridade, periculosidade e outros adicionais habituais integram a base de cálculo; calcular só sobre o salário-base reduz o resultado. <strong>6. Confundir banco de horas com pagamento.</strong> Se há acordo de compensação válido, a hora extra pode virar folga em vez de dinheiro, dentro dos prazos da lei e da convenção; a calculadora estima o pagamento em dinheiro.</p>
+    <p><strong>7. Ignorar o reflexo no DSR.</strong> Hora extra habitual aumenta o descanso semanal remunerado; um holerite sem essa linha, para quem faz extra todo mês, merece conferência. <strong>8. Contar a mesma hora duas vezes.</strong> Hora extra noturna não entra também como hora noturna normal, e hora extra em domingo à noite deve ser lançada uma única vez, no campo que melhor represente o percentual da sua categoria. <strong>9. Usar o salário líquido como base.</strong> A base é o salário bruto; usar o que cai na conta subestima tudo.</p>
+
+    <h2>Limitações desta calculadora</h2>
+    <p>A calculadora aplica os percentuais mínimos da CLT e os campos que você informar, mas não conhece a sua convenção coletiva, que pode prever percentuais maiores, adicionais por tempo de serviço, regras próprias de compensação e de jornada especial, como a escala 12×36, na qual o adicional noturno e a prorrogação do trabalho noturno têm tratamento específico. Também não trata de banco de horas, acordo de compensação semanal, intervalo intrajornada suprimido, sobreaviso, prontidão, adicional de transferência ou gratificações, que têm regras próprias. Trabalhadores rurais têm adicional noturno de 25% e horário noturno diferente, e categorias com jornada reduzida por lei, como bancários e telefonistas, usam divisores próprios.</p>
+    <p>Comissionistas e quem recebe salário por produção têm cálculo de hora extra sobre a parte variável com regras específicas da jurisprudência, em geral só o adicional sobre as comissões das horas extras, e esta calculadora não separa parte fixa e variável. O resultado é o total bruto adicional do mês, sem INSS, imposto de renda, pensão, consignado ou outros descontos, e sem os reflexos em férias, décimo terceiro, aviso prévio e FGTS, que dependem da média de vários meses. Arredondamentos de centavos podem diferir do holerite. Use o resultado para conferir e conversar, não como prova isolada: divergência persistente deve ser levada ao RH, ao sindicato ou a um advogado trabalhista, com holerites e controle de ponto em mãos.</p>
+
+    <h2>Outras calculadoras relacionadas</h2>
+    <p>Para ver quanto sobra depois dos descontos, combine este resultado com a <a href="salario-liquido.html">calculadora de salário líquido</a>. Se as horas extras habituais fazem parte da sua remuneração, elas também pesam nas <a href="ferias.html">férias</a>, no <a href="decimo-terceiro.html">décimo terceiro</a> e numa eventual <a href="rescisao-trabalhista.html">rescisão trabalhista</a>, sempre pela média dos meses. E se o contrato terminou sem justa causa, confira o <a href="seguro-desemprego.html">seguro-desemprego</a>. Mais textos estão na página de <a href="artigos.html">artigos</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Qual é o percentual mínimo da hora extra?</h3>
+    <p>50% sobre a hora normal, pela Constituição Federal e pelo artigo 59 da CLT. É o padrão dos dias úteis. A convenção coletiva da categoria pode fixar percentual maior, e nesse caso vale o maior.</p>
+    <h3>Hora extra em domingo ou feriado paga quanto?</h3>
+    <p>Em geral, em dobro: adicional de 100% sobre a hora normal, quando não há folga compensatória. Se a empresa concede folga em outro dia da semana, a regra muda conforme a lei e a convenção.</p>
+    <h3>O que é a hora noturna reduzida de 52min30s?</h3>
+    <p>É a regra do artigo 73 da CLT para o trabalho urbano entre 22h e 5h: cada hora noturna conta como 52 minutos e 30 segundos. Sete horas de relógio viram oito horas pagas, pelo fator 8/7 que a calculadora aplica.</p>
+    <h3>Hora extra noturna acumula os dois adicionais?</h3>
+    <p>Sim. Primeiro a hora recebe o adicional noturno de 20%, formando a hora noturna, e sobre esse valor incide o adicional de hora extra, em geral 50%. O multiplicador combinado é 1,20 × 1,50 = 1,8 vez a hora normal, além da redução da hora noturna.</p>
+    <h3>O que é o reflexo no DSR?</h3>
+    <p>É o aumento do descanso semanal remunerado causado pelas horas extras e pelo adicional noturno habituais. A estimativa divide o total das verbas do mês pelos dias úteis e multiplica pelos domingos e feriados, espalhando o valor também pelos dias de descanso.</p>
+    <h3>INSS e imposto de renda descontam das horas extras?</h3>
+    <p>Sim. Horas extras, adicional noturno e reflexo no DSR são remuneração e sofrem INSS e imposto de renda junto com o salário. Esta calculadora mostra o total bruto; para o líquido, some ao salário e use a calculadora de salário líquido.</p>
+  </article>
+
+  <footer class="sitefoot">
+    <div class="footer-links">
+      <a href="sobre.html">Quem Somos</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Razão — feito com HTML, CSS e JS puro.</span>
+      <span id="footYear"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const footYearEl = document.getElementById('footYear');
+  if (footYearEl) {
+    footYearEl.textContent = new Date().getFullYear();
+  }
+
+  function formatarBRL(valor) {
+    return (valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function arredondar(valor) {
+    return Math.round((valor + 1e-9) * 100) / 100;
+  }
+
+  function numero(id) {
+    const el = document.getElementById(id);
+    return el ? (parseFloat(el.value) || 0) : 0;
+  }
+
+  // Percentuais mínimos da CLT: hora extra 50% (art. 59), domingo/feriado
+  // 100% (pagamento em dobro), adicional noturno urbano 20% (art. 73),
+  // hora noturna reduzida de 52min30s = fator 8/7 sobre a hora de relógio.
+  // Hora extra noturna: hora x (1 + noturno) x (1 + extra), nessa ordem.
+  function calcular() {
+    const salario = Math.max(0, numero('he-salario'));
+    const jornada = Math.max(1, numero('he-jornada') || 220);
+    const extras50 = Math.max(0, numero('he-extras50'));
+    const pct50 = Math.max(0, numero('he-pct50')) / 100;
+    const extras100 = Math.max(0, numero('he-extras100'));
+    const pct100 = Math.max(0, numero('he-pct100')) / 100;
+    const noturnas = Math.max(0, numero('he-noturnas'));
+    const pctNoturno = Math.max(0, numero('he-pct-noturno')) / 100;
+    const extrasNoturnas = Math.max(0, numero('he-extras-noturnas'));
+    const pctExtraNoturna = Math.max(0, numero('he-pct-extra-noturna')) / 100;
+    const reducao = numero('he-reducao') === 1 ? 8 / 7 : 1;
+    const dsrAtivo = numero('he-dsr-ativo') === 1;
+    const diasUteis = Math.max(1, Math.floor(numero('he-dias-uteis')) || 25);
+    const diasDescanso = Math.max(0, Math.floor(numero('he-dias-descanso')) || 0);
+
+    const valorHora = salario / jornada;
+    const vExtras50 = arredondar(extras50 * valorHora * (1 + pct50));
+    const vExtras100 = arredondar(extras100 * valorHora * (1 + pct100));
+    const vNoturno = arredondar(noturnas * reducao * valorHora * pctNoturno);
+    const vExtrasNoturnas = arredondar(extrasNoturnas * reducao * valorHora * (1 + pctNoturno) * (1 + pctExtraNoturna));
+    const subtotal = arredondar(vExtras50 + vExtras100 + vNoturno + vExtrasNoturnas);
+    const dsr = dsrAtivo ? arredondar(subtotal / diasUteis * diasDescanso) : 0;
+    const total = arredondar(subtotal + dsr);
+
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set('he-r-hora', formatarBRL(arredondar(valorHora)));
+    set('he-r-extras50', formatarBRL(vExtras50));
+    set('he-r-extras100', formatarBRL(vExtras100));
+    set('he-r-noturno', formatarBRL(vNoturno));
+    set('he-r-extras-noturnas', formatarBRL(vExtrasNoturnas));
+    set('he-r-subtotal', formatarBRL(subtotal));
+    set('he-r-dsr', formatarBRL(dsr));
+    set('he-r-total', formatarBRL(total));
+    set('he-r-nota', 'Total bruto adicional do mês, antes de INSS e imposto de renda, que incidem sobre essas verbas junto com o salário. Percentuais mínimos da CLT: hora extra de 50%, domingo e feriado de 100% e adicional noturno urbano de 20% entre 22h e 5h' + (reducao > 1 ? ', com a hora noturna reduzida de 52min30s aplicada' : ', sem a hora noturna reduzida') + '. A hora extra noturna combina os dois adicionais nessa ordem: hora normal, mais adicional noturno, mais adicional de hora extra. Convenção coletiva pode prever percentuais maiores.');
+  }
+
+  const campos = document.querySelectorAll('#he-salario, #he-jornada, #he-extras50, #he-pct50, #he-extras100, #he-pct100, #he-noturnas, #he-pct-noturno, #he-extras-noturnas, #he-pct-extra-noturna, #he-reducao, #he-dsr-ativo, #he-dias-uteis, #he-dias-descanso');
+  campos.forEach(campo => {
+    campo.addEventListener('input', calcular);
+    campo.addEventListener('change', calcular);
+  });
+
+  const btn = document.getElementById('he-calc');
+  if (btn) btn.addEventListener('click', calcular);
+
+  calcular();
+});
+</script>
+</body>
+</html>
