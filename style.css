@@ -619,3 +619,14 @@ footer.sitefoot .footer-bottom {
 .ledger p.nota-fixa {
   min-height: 13.5em;
 }
+
+/* ---------- Artigo (byline, listas, tabela, fórmula) ---------- */
+.byline { color: var(--ink-soft); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; margin-top: 14px; }
+article.copy h3 { font-size: 1.05rem; margin-top: 22px; margin-bottom: 8px; color: var(--brass-dark); }
+article.copy ul { margin: 0 0 16px 20px; padding: 0; color: var(--ink); }
+article.copy li { margin-bottom: 8px; }
+.formula-box { font-family: 'IBM Plex Mono', monospace; background: var(--card); border-left: 3px solid var(--brass); padding: 14px 18px; margin: 16px 0; font-size: 0.88rem; color: var(--ink); }
+article.copy table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.92rem; background: var(--card); }
+article.copy th, article.copy td { border: 1px solid var(--paper-line); padding: 9px 10px; text-align: left; vertical-align: top; }
+article.copy th { background: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+@media (max-width: 640px) { article.copy table { display: block; overflow-x: auto; } }
