@@ -316,7 +316,7 @@ article.copy p.muted {
         <input type="number" id="taxa-juros" value="12.5" min="0" step="0.1">
 
         <label for="prazo-anos">Prazo do contrato (anos)</label>
-        <input type="number" id="prazo-anos" value="5" min="1" step="1">
+        <input type="number" id="prazo-anos" value="5" min="1" max="50" step="1">
 
         <label for="taxa-tac">Tarifa de Cadastro / Abertura - TAC (R$)</label>
         <input type="number" id="taxa-tac" value="1500" min="0" step="100">
@@ -458,7 +458,10 @@ article.copy p.muted {
 /* Inicializa mesmo se o script rodar depois do DOMContentLoaded
    (ex.: prévia embutida), senão a calculadora nunca calcula. */
 (function () {
+  var calculadoraIniciada = false;
   function iniciarCalculadora() {
+    if (calculadoraIniciada || !document.getElementById('val-financiado')) return;
+    calculadoraIniciada = true;
   const formatarMoeda = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const formatarPct = (val) => val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '% a.a.';
 
@@ -466,11 +469,11 @@ article.copy p.muted {
   if (footYear) footYear.textContent = new Date().getFullYear();
 
   function calcularCET() {
-    const financiado = parseFloat(document.getElementById('val-financiado').value) || 0;
-    const taxaNominal = (parseFloat(document.getElementById('taxa-juros').value) || 0) / 100;
-    const prazo = parseInt(document.getElementById('prazo-anos').value, 10) || 1;
-    const tac = parseFloat(document.getElementById('taxa-tac').value) || 0;
-    const projeto = parseFloat(document.getElementById('taxa-projeto').value) || 0;
+    const financiado = Math.max(0, parseFloat(document.getElementById('val-financiado').value) || 0);
+    const taxaNominal = Math.max(0, parseFloat(document.getElementById('taxa-juros').value) || 0) / 100;
+    const prazo = Math.min(50, Math.max(1, parseInt(document.getElementById('prazo-anos').value, 10) || 1));
+    const tac = Math.max(0, parseFloat(document.getElementById('taxa-tac').value) || 0);
+    const projeto = Math.max(0, parseFloat(document.getElementById('taxa-projeto').value) || 0);
 
     // Estimativa de Seguro (1,5% ao ano sobre o valor financiado)
     const seguroAnual = financiado * 0.015;
@@ -483,7 +486,7 @@ article.copy p.muted {
 
     // Estimativa aproximada de CET
     const custoAdicionalAnual = (custoTaxas + seguroTotal) / prazo;
-    const cetAproximado = ((jurosTotal / prazo + custoAdicionalAnual) / financiado) * 100;
+    const cetAproximado = financiado > 0 ? ((jurosTotal / prazo + custoAdicionalAnual) / financiado) * 100 : 0;
 
     document.getElementById('res-taxa-nominal').textContent = formatarPct(taxaNominal * 100);
     document.getElementById('res-total-taxas').textContent = formatarMoeda(custoTaxas);
@@ -492,8 +495,9 @@ article.copy p.muted {
     document.getElementById('res-cet').textContent = formatarPct(cetAproximado);
     document.getElementById('res-total-geral').textContent = formatarMoeda(totalGeral);
 
-    document.getElementById('res-explicacao').innerHTML = 
-      `<strong>O que isso significa?</strong> Embora o banco anuncie uma taxa de <strong>${formatarPct(taxaNominal * 100)}</strong>, os encargos adicionais elevam o seu custo real para <strong>${formatarPct(cetAproximado)}</strong>.`;
+    document.getElementById('res-explicacao').innerHTML = financiado > 0
+      ? `<strong>O que isso significa?</strong> Embora o banco anuncie uma taxa de <strong>${formatarPct(taxaNominal * 100)}</strong>, os encargos adicionais elevam o seu custo real para <strong>${formatarPct(cetAproximado)}</strong>.`
+      : `<strong>O que isso significa?</strong> Informe um valor financiado maior que zero para estimar o custo efetivo total.`;
   }
 
   document.getElementById('btn-calcular').addEventListener('click', calcularCET);
@@ -505,11 +509,12 @@ article.copy p.muted {
 
   calcularCET();
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', iniciarCalculadora);
-  } else {
-    iniciarCalculadora();
-  }
+  /* Script no fim da página: inicializa já, sem depender de evento
+     que a prévia embutida pode já ter disparado ou bloquear. As
+     tentativas seguintes são só reserva; a guarda evita duplicar. */
+  iniciarCalculadora();
+  document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  if (window.addEventListener) window.addEventListener('load', iniciarCalculadora);
 })();
 </script>
 <script>

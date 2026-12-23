@@ -400,8 +400,8 @@ table.mini td {
         <label for="tr-taxa">Taxa de juros (% ao ano)</label>
         <input type="number" id="tr-taxa" value="12.5" min="0" step="0.1">
 
-        <label for="tr-prazo">Prazo (anos)</label>
-        <input type="number" id="tr-prazo" value="7" min="1" step="1">
+        <label for="tr-prazo">Prazo (anos, máx. 20)</label>
+        <input type="number" id="tr-prazo" value="7" min="1" max="20" step="1">
 
         <label>Sistema de amortização</label>
         <div class="toggle" id="tr-sistema">
@@ -518,7 +518,10 @@ table.mini td {
 /* Inicializa mesmo se o script rodar depois do DOMContentLoaded
    (ex.: prévia embutida), senão a calculadora nunca calcula. */
 (function () {
+  var calculadoraIniciada = false;
   function iniciarCalculadora() {
+    if (calculadoraIniciada || !document.getElementById('tr-valor')) return;
+    calculadoraIniciada = true;
   // Função de formatação BRL nativa e autônoma
   const formatarMoeda = (valor) => {
     return (valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -560,7 +563,7 @@ table.mini td {
     const valorTrator = parseFloat(document.getElementById('tr-valor')?.value) || 0;
     const entrada = parseFloat(document.getElementById('tr-entrada')?.value) || 0;
     const taxaAno = (parseFloat(document.getElementById('tr-taxa')?.value) || 0) / 100;
-    const anos = Math.max(1, parseInt(document.getElementById('tr-prazo')?.value, 10) || 1);
+    const anos = Math.min(20, Math.max(1, parseInt(document.getElementById('tr-prazo')?.value, 10) || 1));
     const financiado = Math.max(0, valorTrator - entrada);
 
     let rows = [];
@@ -664,11 +667,12 @@ table.mini td {
 
   calcTrator();
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', iniciarCalculadora);
-  } else {
-    iniciarCalculadora();
-  }
+  /* Script no fim da página: inicializa já, sem depender de evento
+     que a prévia embutida pode já ter disparado ou bloquear. As
+     tentativas seguintes são só reserva; a guarda evita duplicar. */
+  iniciarCalculadora();
+  document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  if (window.addEventListener) window.addEventListener('load', iniciarCalculadora);
 })();
 </script>
 <script>
