@@ -26,35 +26,60 @@
   <header class="site-header">
     <div class="top">
       <a href="/" class="brand"><span class="mark">R</span><span class="tag">Razão · ferramentas financeiras</span></a>
-      <nav class="sitenav">
+      <nav class="sitenav" aria-label="Navegação principal">
         <a href="/">Início</a>
-        <a href="juros-compostos.html" class="active" aria-current="page">Juros compostos</a>
-        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
-        <a href="financiamento-trator.html">Financiamento Trator</a>
-        <a href="cet-credito-rural.html">CET Crédito Rural</a>
-        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
-        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
-        <a href="amortizacao-extra.html">Amortização Extra</a>
-        <a href="emprestimo-pessoal.html">Empréstimo</a>
-        <a href="independencia-financeira.html">Independência Financeira</a>
-        <a href="reserva-de-emergencia.html">Reserva de Emergência</a>
-        <a href="energia-solar.html">Energia Solar</a>
-        <a href="consumo-energia-eletrica.html">Conta de Luz</a>
-        <a href="preco-medio.html">Preço Médio</a>
-        <a href="salario-liquido.html">Salário Líquido</a>
-        <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
-        <a href="decimo-terceiro.html">Décimo Terceiro</a>
-        <a href="ferias.html">Férias</a>
-        <a href="consorcio.html">Consórcio</a>
-        <a href="seguro-desemprego.html">Seguro-Desemprego</a>
-        <a href="horas-extras.html">Horas Extras</a>
-        <a href="clt-vs-pj.html">CLT vs PJ</a>
-        <a href="juros-cartao-credito.html">Juros do Cartão</a>
-        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
-        <a href="conversor-moedas.html">Conversor de Moedas</a>
-        <a href="cripto-imposto.html">Cripto Imposto</a>
-        <a href="faturamento-mei.html">Faturamento MEI</a>
-        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <details class="nav-cat" name="sitenav">
+          <summary>Trabalho</summary>
+          <div class="nav-panel">
+            <a href="salario-liquido.html">Salário Líquido</a>
+            <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
+            <a href="decimo-terceiro.html">Décimo Terceiro</a>
+            <a href="ferias.html">Férias</a>
+            <a href="seguro-desemprego.html">Seguro-Desemprego</a>
+            <a href="horas-extras.html">Horas Extras</a>
+            <a href="clt-vs-pj.html">CLT vs PJ</a>
+          </div>
+        </details>
+        <details class="nav-cat" name="sitenav">
+          <summary>Crédito e Financiamento</summary>
+          <div class="nav-panel">
+            <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+            <a href="amortizacao-extra.html">Amortização Extra</a>
+            <a href="consorcio.html">Consórcio</a>
+            <a href="emprestimo-pessoal.html">Empréstimo</a>
+            <a href="juros-cartao-credito.html">Juros do Cartão</a>
+            <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+            <a href="financiamento-trator.html">Financiamento Trator</a>
+            <a href="cet-credito-rural.html">CET Crédito Rural</a>
+          </div>
+        </details>
+        <details class="nav-cat active-cat" name="sitenav">
+          <summary>Investimentos</summary>
+          <div class="nav-panel">
+            <a href="juros-compostos.html" class="active" aria-current="page">Juros Compostos</a>
+            <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+            <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+            <a href="preco-medio.html">Preço Médio</a>
+            <a href="conversor-moedas.html">Conversor de Moedas</a>
+            <a href="cripto-imposto.html">Cripto Imposto</a>
+          </div>
+        </details>
+        <details class="nav-cat" name="sitenav">
+          <summary>Planejamento</summary>
+          <div class="nav-panel">
+            <a href="reserva-de-emergencia.html">Reserva de Emergência</a>
+            <a href="independencia-financeira.html">Independência Financeira</a>
+            <a href="faturamento-mei.html">Faturamento MEI</a>
+            <a href="reforma-tributaria.html">Reforma Tributária</a>
+          </div>
+        </details>
+        <details class="nav-cat" name="sitenav">
+          <summary>Economia Doméstica</summary>
+          <div class="nav-panel">
+            <a href="energia-solar.html">Energia Solar</a>
+            <a href="consumo-energia-eletrica.html">Conta de Luz</a>
+          </div>
+        </details>
         <a href="artigos.html">Artigos</a>
       </nav>
     </div>
@@ -148,6 +173,7 @@
       <p>Do lado das dívidas, o mesmo mecanismo trabalha contra você. Saldos rotativos e financiamentos longos acumulam juros sobre juros, e pequenas reduções no saldo devedor podem economizar valores relevantes ao longo do contrato. Se a dúvida é entre investir um valor extra ou reduzir uma dívida, compare a taxa líquida esperada do investimento com o custo efetivo da dívida e veja a página de <a href="amortizacao-extra.html">amortização extra</a> para entender o efeito de antecipar principal em um financiamento.</p>
       <h2>Limitações desta simulação</h2>
       <p>A calculadora supõe taxa constante, aportes regulares no mesmo valor e nenhum saque durante o período. Ela não desconta impostos, taxas, inflação nem oscilações de mercado, e não avalia risco, liquidez ou garantia do produto escolhido. Em investimentos pós-fixados, a taxa mensal varia com o CDI; em produtos prefixados, o resgate antecipado pode ter marcação a mercado; em renda variável, meses negativos fazem parte do caminho. Portanto, trate o resultado como um cenário de referência para planejar aportes e prazos, e não como previsão do saldo que estará disponível na data final.</p>
+        <p>A explicação com exemplos do efeito do tempo está no artigo <a href="artigo-juros-compostos.html">o poder dos juros compostos no planejamento de longo prazo</a>.</p>
       <h2>Perguntas frequentes</h2>
       <dl class="faq">
         <dt>Por que os juros crescem mais rápido nos anos finais?</dt>
@@ -314,6 +340,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
   calcJurosCompostos();
 });
+</script>
+<script>
+/* Menu agrupado: um painel por vez, fecha ao clicar fora e com Esc.
+   Sem JS, o clique no summary continua abrindo/fechando (e o atributo
+   name torna os details exclusivos nos navegadores que o suportam). */
+(function () {
+  var cats = Array.prototype.slice.call(
+    document.querySelectorAll('nav.sitenav details.nav-cat'));
+  if (!cats.length) return;
+  function closeOthers(except) {
+    cats.forEach(function (c) { if (c !== except) c.removeAttribute('open'); });
+  }
+  cats.forEach(function (cat) {
+    cat.addEventListener('toggle', function () {
+      if (cat.open) closeOthers(cat);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('nav.sitenav')) closeOthers(null);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeOthers(null);
+  });
+  if (window.matchMedia('(hover: hover) and (min-width: 721px)').matches) {
+    cats.forEach(function (cat) {
+      cat.addEventListener('mouseenter', function () {
+        closeOthers(cat);
+        cat.setAttribute('open', '');
+      });
+    });
+    var nav = document.querySelector('nav.sitenav');
+    if (nav) nav.addEventListener('mouseleave', function () { closeOthers(null); });
+  }
+})();
 </script>
 </body>
 </html>
