@@ -106,6 +106,7 @@
             <thead><tr><th>Mês</th><th>Amortização</th><th>Juros</th><th>Parcela</th><th>Saldo devedor</th></tr></thead>
             <tbody></tbody>
           </table>
+<!-- dia2-fi --><div class="calc-chart"><h3>Saldo devedor e parcela ao longo do prazo</h3><p id="fi-chart-note">A linha verde mostra o saldo devedor; a vermelha, a parcela. No SAC a parcela cai; na Price ela fica fixa e o saldo demora mais para baixar no começo.</p><canvas id="fi-chart" width="800" height="220" role="img" aria-label="Gráfico dinâmico do saldo devedor e da parcela do financiamento ao longo do prazo"></canvas></div>
         </div>
         <div class="hint">No <strong>SAC</strong> a amortização é fixa e a parcela cai com o tempo. No <strong>Price</strong> a parcela é sempre a mesma, mas você paga mais juros no total.</div>
       </div>
@@ -295,6 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (jurosPagosEl) jurosPagosEl.textContent = formatarBRL(totalJuros);
     if (totalPagoEl) totalPagoEl.textContent = formatarBRL(financiado + totalJuros);
 
+    drawFiChart(rows, financiado);
     // Preenchimento da tabela de parcelas
     const tbody = document.querySelector('#fi-tabela tbody');
     if (tbody) {
@@ -317,6 +319,26 @@ document.addEventListener('DOMContentLoaded', () => {
         rows.forEach(r => tbody.insertAdjacentHTML('beforeend', showRow(r)));
       }
     }
+  }
+
+
+  function drawFiChart(rows, financiado) {
+    const canvas = document.getElementById('fi-chart'); if (!canvas || !rows.length) return;
+    const ctx = canvas.getContext('2d'); const W=canvas.width,H=canvas.height;
+    ctx.clearRect(0,0,W,H); const pad={l:64,r:18,t:16,b:30};
+    const maxSaldo=Math.max(financiado,1), maxParcela=Math.max(...rows.map(r=>r.parcela),1);
+    const x=i=>pad.l+(rows.length>1?i/(rows.length-1):0)*(W-pad.l-pad.r);
+    const yS=v=>H-pad.b-(v/maxSaldo)*(H-pad.t-pad.b);
+    const yP=v=>H-pad.b-(v/maxParcela)*(H-pad.t-pad.b);
+    ctx.strokeStyle='#C7D3BC';ctx.lineWidth=1;ctx.font='11px IBM Plex Mono, monospace';ctx.fillStyle='#5B6B51';
+    for(let g=0;g<=4;g++){const yy=pad.t+g*(H-pad.t-pad.b)/4;ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(W-pad.r,yy);ctx.stroke();ctx.fillText('R$ '+Math.round(maxSaldo*(1-g/4)).toLocaleString('pt-BR'),0,yy+4);}
+    const line=(get,y,color)=>{ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();rows.forEach((r,i)=>{const xx=x(i),yy=y(get(r));i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);});ctx.stroke();};
+    line(r=>r.saldo,yS,'#3E6B4F'); line(r=>r.parcela,yP,'#A6503A');
+    ctx.fillStyle='#3E6B4F';ctx.fillText('Saldo devedor',pad.l,12);
+    ctx.fillStyle='#A6503A';ctx.fillText('Parcela (escala própria)',pad.l+130,12);
+    ctx.fillStyle='#5B6B51';ctx.fillText('início',pad.l,H-8);ctx.fillText('fim do prazo',W-pad.r-74,H-8);
+    const note=document.getElementById('fi-chart-note');
+    if(note) note.textContent='Saldo inicial de '+formatarBRL(financiado)+', primeira parcela de '+formatarBRL(rows[0].parcela)+' e última de '+formatarBRL(rows[rows.length-1].parcela)+'. Linha verde: saldo devedor. Linha vermelha: parcela, em escala própria.';
   }
 
   // Ouvinte do botão Calcular
