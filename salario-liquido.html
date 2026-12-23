@@ -411,6 +411,14 @@ article li { margin-bottom: 8px; }
 
         <p>Recebeu proposta para virar PJ? A calculadora <a href="clt-vs-pj.html">CLT vs PJ</a> mostra quanto a nota precisa ser para empatar com o salário, férias, décimo terceiro e FGTS.</p>
         <p>Faz hora extra ou trabalha à noite? Some esse valor na calculadora de <a href="horas-extras.html">horas extras e adicional noturno</a> antes de fechar o mês.</p>
+    <h2>Fontes oficiais</h2>
+    <p>Confira as regras e os valores vigentes nas fontes oficiais abaixo. Esta página é uma simulação educativa e não substitui a conferência da norma atualizada nem a orientação de um profissional.</p>
+    <ul>
+      <li><a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal">INSS — tabela de contribuição mensal</a>: faixas e teto de contribuição vigentes.</li>
+      <li><a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/exemplos-de-aplicacao-da-lei-15-270-2025">Receita Federal — exemplos de aplicação da Lei 15.270/2025</a>: redução do IRRF mensal e desconto simplificado.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm">Planalto — Consolidação das Leis do Trabalho (Decreto-Lei nº 5.452/1943)</a>: regras trabalhistas, férias, aviso prévio e rescisão.</li>
+    </ul>
+
     <h2>Perguntas frequentes</h2>
     <h3>Por que meu holerite difere do resultado da calculadora?</h3>
     <p>As causas mais frequentes são descontos que a calculadora não conhece (vale-transporte, plano de saúde, consignado), verbas variáveis no mês (horas extras, comissões), dependentes declarados de forma diferente e arredondamentos do sistema da folha. Compare item a item: INSS e IRRF devem ficar próximos; a diferença costuma estar nos “outros descontos”.</p>
@@ -437,7 +445,10 @@ article li { margin-bottom: 8px; }
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+/* Inicializa mesmo se o script rodar depois do DOMContentLoaded
+   (ex.: prévia embutida), senão a calculadora nunca calcula. */
+(function () {
+  function iniciarCalculadora() {
   // Atualiza o ano no rodapé
   const footYearEl = document.getElementById('footYear');
   if (footYearEl) {
@@ -523,7 +534,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btn) btn.addEventListener('click', calcular);
   
   calcular();
-});
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  } else {
+    iniciarCalculadora();
+  }
+})();
 </script>
 <script>
 /* Menu agrupado: um painel por vez, fecha ao clicar fora e com Esc.

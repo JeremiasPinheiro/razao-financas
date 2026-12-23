@@ -286,6 +286,12 @@ article.copy li {
       <p>Complemente com a <a href="emprestimo-pessoal.html">calculadora de empréstimo</a> e os <a href="artigos.html">artigos e guias</a>. Antes de precificar contratos longos, valide o enquadramento do seu setor com um contador.</p>
       <p class="muted">Esta calculadora tem finalidade exclusivamente educativa e de simulação. Não constitui consultoria contábil, jurídica ou fiscal, nem substitui a apuração oficial de tributos conforme a legislação aplicável.</p>
 
+      <h2>Fontes oficiais</h2>
+      <p>Confira as regras e os valores vigentes nas fontes oficiais abaixo. Esta página é uma simulação educativa e não substitui a conferência da norma atualizada nem a orientação de um profissional.</p>
+      <ul>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">Planalto — Lei Complementar nº 214/2025</a>: regulamentação da reforma tributária sobre o consumo, IBS, CBS e Imposto Seletivo.</li>
+      </ul>
+
       <dl class="faq">
         <dt>Por que a calculadora pede alíquotas de CBS e IBS?</dt>
         <dd>Porque diferentes setores, operações e momentos da transição podem ter alíquotas de referência, reduções ou parâmetros distintos. Informar as alíquotas permite simular exatamente o cenário que você quer estudar.</dd>
@@ -314,7 +320,10 @@ article.copy li {
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+/* Inicializa mesmo se o script rodar depois do DOMContentLoaded
+   (ex.: prévia embutida), senão a calculadora nunca calcula. */
+(function () {
+  function iniciarCalculadora() {
   const footYearEl = document.getElementById('footYear');
   if (footYearEl) {
     footYearEl.textContent = new Date().getFullYear();
@@ -440,7 +449,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   calcularTributos();
-});
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  } else {
+    iniciarCalculadora();
+  }
+})();
 </script>
 <script>
 /* Menu agrupado: um painel por vez, fecha ao clicar fora e com Esc.

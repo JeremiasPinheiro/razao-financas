@@ -183,6 +183,12 @@
 
     <h2>Fontes e outras calculadoras relacionadas</h2>
     <p>Fontes usadas nos valores iniciais e nas regras: Banco Central do Brasil, taxas médias de juros de outubro de 2026 para pessoa física, rotativo do cartão e cartão parcelado; Lei 14.690/2023 e Resolução CMN 5.112, teto de 100% para juros e encargos do rotativo e do parcelamento da fatura desde janeiro de 2024; Confederação Nacional do Comércio, Peic de novembro de 2026, endividamento das famílias e participação do cartão de crédito. Para continuar as contas, veja a <a href="emprestimo-pessoal.html">calculadora de empréstimo</a> para a troca de dívida, a de <a href="juros-compostos.html">juros compostos</a> para entender o crescimento do saldo, a de <a href="amortizacao-extra.html">amortização extra</a> para quitar antes do prazo e a de <a href="salario-liquido.html">salário líquido</a> para saber quanto da renda a parcela consome. Mais textos estão na página de <a href="artigos.html">artigos</a>.</p>
+        <p>Confira também as regras e os valores vigentes nas fontes oficiais abaixo. Esta página é uma simulação educativa e não substitui a conferência da norma atualizada nem a orientação de um profissional.</p>
+    <ul>
+      <li><a href="https://www.bcb.gov.br/estabilidadefinanceira/txjuros">Banco Central — taxas de juros de operações de crédito</a>: taxas médias divulgadas por modalidade.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14690.htm">Planalto — Lei nº 14.690/2023</a>: teto de juros e encargos do rotativo e do parcelamento da fatura.</li>
+    </ul>
+
 
         <p>Para sair dessa situação na prática, leia o passo a passo em <a href="artigo-divida-cartao-credito.html">como sair da dívida do cartão de crédito</a>, com a ordem certa entre mínimo, parcelamento e troca da dívida.</p>
     <h2>Perguntas frequentes</h2>
@@ -215,7 +221,10 @@
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+/* Inicializa mesmo se o script rodar depois do DOMContentLoaded
+   (ex.: prévia embutida), senão a calculadora nunca calcula. */
+(function () {
+  function iniciarCalculadora() {
   const footYearEl = document.getElementById('footYear');
   if (footYearEl) {
     footYearEl.textContent = new Date().getFullYear();
@@ -322,7 +331,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btn) btn.addEventListener('click', calcular);
 
   calcular();
-});
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  } else {
+    iniciarCalculadora();
+  }
+})();
 </script>
 <script>
 /* Menu agrupado: um painel por vez, fecha ao clicar fora e com Esc.
