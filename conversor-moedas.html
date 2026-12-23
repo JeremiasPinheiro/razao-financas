@@ -659,7 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       } catch (errFb) {
-        console.error('Ambas as APIs de câmbio falharam.', errFb);
+        console.warn('APIs de câmbio indisponíveis; exibindo últimas cotações armazenadas.', errFb);
       }
     }
 

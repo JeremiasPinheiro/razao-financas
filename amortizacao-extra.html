@@ -326,8 +326,8 @@ article p { margin: 0 0 14px; color: var(--ink); }
       <label for="ae-taxa">Taxa de juros mensal (%)</label>
       <input type="number" id="ae-taxa" value="0.85" min="0" step="0.01">
       
-      <label for="ae-prazo">Prazo restante (meses)</label>
-      <input type="number" id="ae-prazo" value="240" min="1" step="1">
+      <label for="ae-prazo">Prazo restante (meses, máx. 600)</label>
+      <input type="number" id="ae-prazo" value="240" min="1" max="600" step="1">
       
       <label for="ae-extra">Valor do aporte extra (R$)</label>
       <input type="number" id="ae-extra" value="20000" min="0" step="500">
@@ -343,10 +343,10 @@ article p { margin: 0 0 14px; color: var(--ink); }
 
     <div class="ledger">
       <h2>Resultado</h2>
-      <div class="ledger-row"><span>Parcela atual (antes do aporte)</span><span class="val" id="ae-parcela-antes">—</span></div>
-      <div class="ledger-row"><span id="ae-label-depois">Novo prazo (após o aporte)</span><span class="val" id="ae-depois">—</span></div>
-      <div class="ledger-row total"><span>Total economizado em juros</span><span class="val" id="ae-economia">—</span></div>
-      <div class="hint" id="ae-hint"></div>
+      <div class="ledger-row"><span>Parcela atual (antes do aporte)</span><span class="val" id="ae-parcela-antes">R$ 1.760,96</span></div>
+      <div class="ledger-row"><span id="ae-label-depois">Novo prazo (mesma parcela)</span><span class="val" id="ae-depois">175 meses (65 a menos)</span></div>
+      <div class="ledger-row total"><span>Total economizado em juros</span><span class="val" id="ae-economia">R$ 94.764,19</span></div>
+      <div class="hint" id="ae-hint">Mantendo a parcela de <strong>R$ 1.760,96</strong>, o contrato termina cerca de <strong>65 meses mais cedo</strong>.</div>
     </div>
   </div>
 
@@ -423,7 +423,10 @@ article p { margin: 0 0 14px; color: var(--ink); }
 /* Inicializa mesmo se o script rodar depois do DOMContentLoaded
    (ex.: prévia embutida), senão a calculadora nunca calcula. */
 (function () {
+  var calculadoraIniciada = false;
   function iniciarCalculadora() {
+    if (calculadoraIniciada || !document.getElementById('ae-saldo')) return;
+    calculadoraIniciada = true;
   // Atualiza o ano no rodapé
   const footYearEl = document.getElementById('footYear');
   if (footYearEl) {
@@ -480,7 +483,7 @@ article p { margin: 0 0 14px; color: var(--ink); }
 
     const saldo = parseFloat(saldoEl.value) || 0;
     const i = (parseFloat(taxaEl.value) || 0) / 100;
-    const n = Math.max(1, parseInt(prazoEl.value, 10) || 1);
+    const n = Math.min(600, Math.max(1, parseInt(prazoEl.value, 10) || 1));
     const extra = Math.min(parseFloat(extraEl.value) || 0, saldo);
 
     const parcelaAtual = parcelaPrice(saldo, i, n);
@@ -559,11 +562,12 @@ article p { margin: 0 0 14px; color: var(--ink); }
   
   calcular();
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', iniciarCalculadora);
-  } else {
-    iniciarCalculadora();
-  }
+  /* Script no fim da página: inicializa já, sem depender de evento
+     que a prévia embutida pode já ter disparado ou bloquear. As
+     tentativas seguintes são só reserva; a guarda evita duplicar. */
+  iniciarCalculadora();
+  document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  if (window.addEventListener) window.addEventListener('load', iniciarCalculadora);
 })();
 </script>
 <script>

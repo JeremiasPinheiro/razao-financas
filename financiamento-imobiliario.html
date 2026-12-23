@@ -106,8 +106,8 @@
         <label for="fi-taxa">Taxa de juros (% ao ano)</label>
         <input type="number" id="fi-taxa" value="10.5" min="0" step="0.1">
 
-        <label for="fi-prazo">Prazo (anos)</label>
-        <input type="number" id="fi-prazo" value="30" min="1" step="1">
+        <label for="fi-prazo">Prazo (anos, máx. 50)</label>
+        <input type="number" id="fi-prazo" value="30" min="1" max="50" step="1">
 
         <label>Sistema de amortização</label>
         <div class="toggle" id="fi-sistema">
@@ -120,18 +120,18 @@
 
       <div class="ledger">
         <h2>Resultado</h2>
-        <div class="ledger-row"><span class="label">Valor financiado</span><span class="fill"></span><span class="val" id="fi-financiado">—</span></div>
-        <div class="ledger-row"><span class="label">1ª parcela</span><span class="fill"></span><span class="val" id="fi-primeira">—</span></div>
-        <div class="ledger-row"><span class="label">Última parcela</span><span class="fill"></span><span class="val" id="fi-ultima">—</span></div>
-        <div class="ledger-row cost"><span class="label">Total pago em juros</span><span class="fill"></span><span class="val" id="fi-jurospagos">—</span></div>
-        <div class="ledger-row total"><span class="label">Total pago (financiado)</span><span class="fill"></span><span class="val" id="fi-totalpago">—</span></div>
+        <div class="ledger-row"><span class="label">Valor financiado</span><span class="fill"></span><span class="val" id="fi-financiado">R$ 280.000,00</span></div>
+        <div class="ledger-row"><span class="label">1ª parcela</span><span class="fill"></span><span class="val" id="fi-primeira">R$ 3.117,22</span></div>
+        <div class="ledger-row"><span class="label">Última parcela</span><span class="fill"></span><span class="val" id="fi-ultima">R$ 784,28</span></div>
+        <div class="ledger-row cost"><span class="label">Total pago em juros</span><span class="fill"></span><span class="val" id="fi-jurospagos">R$ 422.269,57</span></div>
+        <div class="ledger-row total"><span class="label">Total pago (financiado)</span><span class="fill"></span><span class="val" id="fi-totalpago">R$ 702.269,57</span></div>
 
         <div class="table-wrap">
           <table class="mini" id="fi-tabela">
             <thead><tr><th>Mês</th><th>Amortização</th><th>Juros</th><th>Parcela</th><th>Saldo devedor</th></tr></thead>
-            <tbody></tbody>
+            <tbody><tr><td>1ª</td><td>R$ 777,78</td><td>R$ 2.339,44</td><td>R$ 3.117,22</td><td>R$ 279.222,22</td></tr><tr><td>2ª</td><td>R$ 777,78</td><td>R$ 2.332,95</td><td>R$ 3.110,72</td><td>R$ 278.444,44</td></tr><tr><td>3ª</td><td>R$ 777,78</td><td>R$ 2.326,45</td><td>R$ 3.104,22</td><td>R$ 277.666,67</td></tr><tr><td>4ª</td><td>R$ 777,78</td><td>R$ 2.319,95</td><td>R$ 3.097,73</td><td>R$ 276.888,89</td></tr><tr><td>5ª</td><td>R$ 777,78</td><td>R$ 2.313,45</td><td>R$ 3.091,23</td><td>R$ 276.111,11</td></tr><tr><td>6ª</td><td>R$ 777,78</td><td>R$ 2.306,95</td><td>R$ 3.084,73</td><td>R$ 275.333,33</td></tr><tr class="gap"><td colspan="5">...</td></tr><tr><td>355ª</td><td>R$ 777,78</td><td>R$ 38,99</td><td>R$ 816,77</td><td>R$ 3.888,89</td></tr><tr><td>356ª</td><td>R$ 777,78</td><td>R$ 32,49</td><td>R$ 810,27</td><td>R$ 3.111,11</td></tr><tr><td>357ª</td><td>R$ 777,78</td><td>R$ 25,99</td><td>R$ 803,77</td><td>R$ 2.333,33</td></tr><tr><td>358ª</td><td>R$ 777,78</td><td>R$ 19,50</td><td>R$ 797,27</td><td>R$ 1.555,56</td></tr><tr><td>359ª</td><td>R$ 777,78</td><td>R$ 13,00</td><td>R$ 790,77</td><td>R$ 777,78</td></tr><tr><td>360ª</td><td>R$ 777,78</td><td>R$ 6,50</td><td>R$ 784,28</td><td>R$ 0,00</td></tr></tbody>
           </table>
-<!-- dia2-fi --><div class="calc-chart"><h3>Saldo devedor e parcela ao longo do prazo</h3><p id="fi-chart-note">A linha verde mostra o saldo devedor; a vermelha, a parcela. No SAC a parcela cai; na Price ela fica fixa e o saldo demora mais para baixar no começo.</p><canvas id="fi-chart" width="800" height="220" role="img" aria-label="Gráfico dinâmico do saldo devedor e da parcela do financiamento ao longo do prazo"></canvas></div>
+<!-- dia2-fi --><div class="calc-chart"><h3>Saldo devedor e parcela ao longo do prazo</h3><p id="fi-chart-note">Saldo inicial de R$ 280.000,00, primeira parcela de R$ 3.117,22 e última de R$ 784,28. Linha verde: saldo devedor. Linha vermelha: parcela, em escala própria.</p><canvas id="fi-chart" width="800" height="220" role="img" aria-label="Gráfico dinâmico do saldo devedor e da parcela do financiamento ao longo do prazo"></canvas></div>
         </div>
         <div class="hint">No <strong>SAC</strong> a amortização é fixa e a parcela cai com o tempo. No <strong>Price</strong> a parcela é sempre a mesma, mas você paga mais juros no total.</div>
       </div>
@@ -225,7 +225,10 @@
 /* Inicializa mesmo se o script rodar depois do DOMContentLoaded
    (ex.: prévia embutida), senão a calculadora nunca calcula. */
 (function () {
+  var calculadoraIniciada = false;
   function iniciarCalculadora() {
+    if (calculadoraIniciada || !document.getElementById('fi-valor')) return;
+    calculadoraIniciada = true;
 
   // Atualiza o ano no rodapé
   const footYearEl = document.getElementById('footYear');
@@ -262,7 +265,7 @@
     const valorImovel = parseFloat(valorImovelInput ? valorImovelInput.value : 0) || 0;
     const entrada = parseFloat(entradaInput ? entradaInput.value : 0) || 0;
     const taxaAno = (parseFloat(taxaAnoInput ? taxaAnoInput.value : 0) || 0) / 100;
-    const anos = Math.max(1, parseInt(prazoInput ? prazoInput.value : 1) || 1);
+    const anos = Math.min(50, Math.max(1, parseInt(prazoInput ? prazoInput.value : 1) || 1));
 
     const n = anos * 12; // total de meses
     const financiado = Math.max(0, valorImovel - entrada);
@@ -353,7 +356,7 @@
 
   function drawFiChart(rows, financiado) {
     const canvas = document.getElementById('fi-chart'); if (!canvas || !rows.length) return;
-    const ctx = canvas.getContext('2d'); const W=canvas.width,H=canvas.height;
+    let ctx = null; try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; } if (!ctx) return; const W=canvas.width,H=canvas.height;
     ctx.clearRect(0,0,W,H); const pad={l:64,r:18,t:16,b:30};
     const maxSaldo=Math.max(financiado,1), maxParcela=Math.max(...rows.map(r=>r.parcela),1);
     const x=i=>pad.l+(rows.length>1?i/(rows.length-1):0)*(W-pad.l-pad.r);
@@ -388,11 +391,12 @@
 
   calcFinanciamento();
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', iniciarCalculadora);
-  } else {
-    iniciarCalculadora();
-  }
+  /* Script no fim da página: inicializa já, sem depender de evento
+     que a prévia embutida pode já ter disparado ou bloquear. As
+     tentativas seguintes são só reserva; a guarda evita duplicar. */
+  iniciarCalculadora();
+  document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  if (window.addEventListener) window.addEventListener('load', iniciarCalculadora);
 })();
 </script>
 <script>

@@ -310,31 +310,31 @@ article.copy p.muted {
         <div class="sub">Preencha os valores para simular o período contratual.</div>
 
         <label for="val-carro">Valor do Veículo Zero km (R$)</label>
-        <input type="number" id="val-carro" value="120000" min="20000" step="5000">
+        <input type="number" id="val-carro" value="120000" min="0" max="10000000" step="5000">
 
         <label for="prazo-meses">Prazo do Contrato (meses)</label>
-        <input type="number" id="prazo-meses" value="36" min="12" step="12">
+        <input type="number" id="prazo-meses" value="36" min="1" max="120" step="12">
 
         <label for="mensalidade-assinatura">Mensalidade da Assinatura (R$/mês)</label>
-        <input type="number" id="mensalidade-assinatura" value="2800" min="500" step="100">
+        <input type="number" id="mensalidade-assinatura" value="2800" min="0" max="1000000" step="100">
 
         <label for="pct-entrada">Entrada no Financiamento (%)</label>
         <input type="number" id="pct-entrada" value="30" min="0" max="90" step="5">
 
         <label for="taxa-juros">Taxa de Juros do Financiamento (% a.m.)</label>
-        <input type="number" id="taxa-juros" value="1.49" min="0.1" step="0.05">
+        <input type="number" id="taxa-juros" value="1.49" min="0" max="20" step="0.05">
 
         <label for="pct-ipva">IPVA Médio Anual do Estado (%)</label>
         <input type="number" id="pct-ipva" value="4.0" min="1" max="5" step="0.5">
 
         <label for="pct-seguro">Seguro Anual (% do valor do bem)</label>
-        <input type="number" id="pct-seguro" value="4.5" min="1" step="0.5">
+        <input type="number" id="pct-seguro" value="4.5" min="0" max="100" step="0.5">
 
         <label for="manutencao-anual">Manutenção / Revisões Anuais (R$)</label>
-        <input type="number" id="manutencao-anual" value="1800" min="0" step="200">
+        <input type="number" id="manutencao-anual" value="1800" min="0" max="1000000" step="200">
 
         <label for="pct-depreciacao">Depreciação Total Acumulada no Período (%)</label>
-        <input type="number" id="pct-depreciacao" value="25" min="5" step="1">
+        <input type="number" id="pct-depreciacao" value="25" min="0" max="100" step="1">
 
         <button type="button" class="btn-primary" id="btn-calcular">Calcular Custo Real</button>
       </div>
@@ -474,22 +474,26 @@ article.copy p.muted {
 /* Inicializa mesmo se o script rodar depois do DOMContentLoaded
    (ex.: prévia embutida), senão a calculadora nunca calcula. */
 (function () {
+  var calculadoraIniciada = false;
   function iniciarCalculadora() {
-  const formatarMoeda = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    if (calculadoraIniciada || !document.getElementById('val-carro')) return;
+    calculadoraIniciada = true;
+  const formatarMoeda = (val) => (Number.isFinite(val) ? val : 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
   const footYear = document.getElementById('footYear');
   if (footYear) footYear.textContent = new Date().getFullYear();
 
   function calcularComparacao() {
-    const valCarro = parseFloat(document.getElementById('val-carro').value) || 0;
-    const meses = parseInt(document.getElementById('prazo-meses').value, 10) || 1;
-    const mensalidadeAssinatura = parseFloat(document.getElementById('mensalidade-assinatura').value) || 0;
-    const pctEntrada = (parseFloat(document.getElementById('pct-entrada').value) || 0) / 100;
-    const taxaJurosMensal = (parseFloat(document.getElementById('taxa-juros').value) || 0) / 100;
-    const pctIpva = (parseFloat(document.getElementById('pct-ipva').value) || 0) / 100;
-    const pctSeguro = (parseFloat(document.getElementById('pct-seguro').value) || 0) / 100;
-    const manutencaoAnual = parseFloat(document.getElementById('manutencao-anual').value) || 0;
-    const pctDepreciacao = (parseFloat(document.getElementById('pct-depreciacao').value) || 0) / 100;
+    const limitar = (v, min, max) => Math.min(max, Math.max(min, Number.isFinite(v) ? v : 0));
+    const valCarro = limitar(parseFloat(document.getElementById('val-carro').value), 0, 10000000);
+    const meses = Math.round(limitar(parseInt(document.getElementById('prazo-meses').value, 10), 1, 120)) || 1;
+    const mensalidadeAssinatura = limitar(parseFloat(document.getElementById('mensalidade-assinatura').value), 0, 1000000);
+    const pctEntrada = limitar(parseFloat(document.getElementById('pct-entrada').value), 0, 90) / 100;
+    const taxaJurosMensal = limitar(parseFloat(document.getElementById('taxa-juros').value), 0, 20) / 100;
+    const pctIpva = limitar(parseFloat(document.getElementById('pct-ipva').value), 0, 100) / 100;
+    const pctSeguro = limitar(parseFloat(document.getElementById('pct-seguro').value), 0, 100) / 100;
+    const manutencaoAnual = limitar(parseFloat(document.getElementById('manutencao-anual').value), 0, 1000000);
+    const pctDepreciacao = limitar(parseFloat(document.getElementById('pct-depreciacao').value), 0, 100) / 100;
 
     const anos = meses / 12;
 
@@ -556,11 +560,12 @@ article.copy p.muted {
 
   calcularComparacao();
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', iniciarCalculadora);
-  } else {
-    iniciarCalculadora();
-  }
+  /* Script no fim da página: inicializa já, sem depender de evento
+     que a prévia embutida pode já ter disparado ou bloquear. As
+     tentativas seguintes são só reserva; a guarda evita duplicar. */
+  iniciarCalculadora();
+  document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  if (window.addEventListener) window.addEventListener('load', iniciarCalculadora);
 })();
 </script>
 <script>

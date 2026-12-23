@@ -107,19 +107,19 @@
         <label for="jc-taxa">Taxa de juros (% ao mês)</label>
         <input type="number" id="jc-taxa" value="0.8" min="0" step="0.01">
 
-        <label for="jc-tempo">Período (meses)</label>
-        <input type="number" id="jc-tempo" value="60" min="1" step="1">
+        <label for="jc-tempo">Período (meses, máx. 1.200)</label>
+        <input type="number" id="jc-tempo" value="60" min="1" max="1200" step="1">
 
         <button class="btn-primary" id="jc-calc">Calcular</button>
       </div>
 
       <div class="ledger">
         <h2>Resultado</h2>
-        <div class="ledger-row"><span class="label">Total investido</span><span class="fill"></span><span class="val" id="jc-investido">—</span></div>
-        <div class="ledger-row"><span class="label">Total em juros</span><span class="fill"></span><span class="val" id="jc-juros">—</span></div>
-        <div class="ledger-row total"><span class="label">Montante final</span><span class="fill"></span><span class="val" id="jc-montante">—</span></div>
+        <div class="ledger-row"><span class="label">Total investido</span><span class="fill"></span><span class="val" id="jc-investido">R$ 23.000,00</span></div>
+        <div class="ledger-row"><span class="label">Total em juros</span><span class="fill"></span><span class="val" id="jc-juros">R$ 8.052,11</span></div>
+        <div class="ledger-row total"><span class="label">Montante final</span><span class="fill"></span><span class="val" id="jc-montante">R$ 31.052,11</span></div>
         <canvas id="growthChart" width="800" height="200"></canvas>
-<!-- dia2-jc --><div class="calc-chart"><h3>De onde vem o montante final</h3><p id="jc-composition-note">A barra separa o dinheiro que saiu do seu bolso dos juros acumulados na simulação.</p><div class="composition" id="jc-composition" role="img" aria-label="Barra dinâmica separando total depositado e juros acumulados no montante final"><span class="own" id="jc-own-bar"></span><span class="interest" id="jc-interest-bar"></span></div><div class="composition-legend"><span><strong id="jc-own-pct">—</strong> depositado por você</span><span><strong id="jc-interest-pct">—</strong> juros acumulados</span></div></div>
+<!-- dia2-jc --><div class="calc-chart"><h3>De onde vem o montante final</h3><p id="jc-composition-note">Neste prazo, os juros acumulados ainda não passam o total depositado. Aumente o prazo na simulação e veja a parte dourada crescer.</p><div class="composition" id="jc-composition" role="img" aria-label="Barra dinâmica separando total depositado e juros acumulados no montante final"><span class="own" id="jc-own-bar" style="width:74.1%"></span><span class="interest" id="jc-interest-bar" style="width:25.9%"></span></div><div class="composition-legend"><span><strong id="jc-own-pct">74,1%</strong> depositado por você</span><span><strong id="jc-interest-pct">25,9%</strong> juros acumulados</span></div></div>
         <div class="hint">A linha <strong>cheia</strong> mostra o montante total acumulado; a linha <strong>pontilhada</strong> mostra apenas o que você depositou, sem os juros.</div>
       </div>
     </div>
@@ -207,7 +207,10 @@
 /* Inicializa mesmo se o script rodar depois do DOMContentLoaded
    (ex.: prévia embutida), senão a calculadora nunca calcula. */
 (function () {
+  var calculadoraIniciada = false;
   function iniciarCalculadora() {
+    if (calculadoraIniciada || !document.getElementById('jc-capital')) return;
+    calculadoraIniciada = true;
 
   // Atualiza o ano do rodapé
   const footYearEl = document.getElementById('footYear');
@@ -229,7 +232,7 @@
     const capital = parseFloat(capitalInput ? capitalInput.value : 0) || 0;
     const aporte = parseFloat(aporteInput ? aporteInput.value : 0) || 0;
     const taxa = (parseFloat(taxaInput ? taxaInput.value : 0) || 0) / 100;
-    const meses = Math.max(1, parseInt(tempoInput ? tempoInput.value : 1) || 1);
+    const meses = Math.min(1200, Math.max(1, parseInt(tempoInput ? tempoInput.value : 1) || 1));
 
     let saldo = capital;
     let investido = capital;
@@ -259,7 +262,9 @@
     const canvas = document.getElementById('growthChart');
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    let ctx = null;
+    try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) return;
     const W = canvas.width;
     const H = canvas.height;
     ctx.clearRect(0, 0, W, H);
@@ -343,11 +348,12 @@
 
   calcJurosCompostos();
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', iniciarCalculadora);
-  } else {
-    iniciarCalculadora();
-  }
+  /* Script no fim da página: inicializa já, sem depender de evento
+     que a prévia embutida pode já ter disparado ou bloquear. As
+     tentativas seguintes são só reserva; a guarda evita duplicar. */
+  iniciarCalculadora();
+  document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  if (window.addEventListener) window.addEventListener('load', iniciarCalculadora);
 })();
 </script>
 <script>
