@@ -649,3 +649,66 @@ article.copy th { background: var(--paper); font-family: 'IBM Plex Mono', monosp
 .composition span{display:block;height:100%;min-width:0;transition:width .15s ease}
 .composition .own{background:var(--good)} .composition .interest{background:var(--brass)}
 .composition-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;margin-top:8px}
+
+/* Dia 3: menu agrupado por categoria (details/summary, sem JS) */
+nav.sitenav { position: relative; align-items: flex-start; }
+nav.sitenav .nav-cat { position: relative; }
+nav.sitenav .nav-cat summary {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  padding: 8px 12px;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+nav.sitenav .nav-cat summary::-webkit-details-marker { display: none; }
+nav.sitenav .nav-cat summary::after { content: " \25BE"; font-size: 0.7em; }
+nav.sitenav .nav-cat[open] summary::after { content: " \25B4"; }
+nav.sitenav .nav-cat summary:hover { color: var(--ink); }
+nav.sitenav .nav-cat summary:focus-visible { outline: 2px solid var(--nav-active); outline-offset: 2px; }
+nav.sitenav .nav-cat.active-cat summary {
+  color: var(--nav-active);
+  font-weight: 600;
+  border-bottom: 2px solid var(--nav-active);
+  border-radius: 4px 4px 0 0;
+}
+nav.sitenav .nav-panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 50;
+  min-width: 240px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding: 8px;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(30, 42, 24, 0.18);
+}
+/* Só o painel aberto aparece: hover/focus-within exibiam um segundo
+   painel fechado ao lado do aberto. No desktop o hover abre via JS
+   (fechando os outros); sem JS, o clique no summary abre/fecha. */
+nav.sitenav .nav-cat[open] .nav-panel { display: flex; }
+nav.sitenav .nav-panel a { white-space: nowrap; }
+nav.sitenav .nav-panel a:hover { background: var(--paper); }
+@media (max-width: 720px) {
+  nav.sitenav { flex-direction: column; align-items: stretch; gap: 2px; }
+  nav.sitenav > a, nav.sitenav .nav-cat summary { display: block; padding: 12px; font-size: 0.85rem; }
+  nav.sitenav .nav-panel {
+    position: static;
+    min-width: 0;
+    border: none;
+    border-left: 3px solid var(--paper-line);
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: 2px 0 8px 12px;
+  }
+  nav.sitenav .nav-panel a { padding: 10px 12px; white-space: normal; }
+}

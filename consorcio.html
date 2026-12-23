@@ -22,35 +22,60 @@
       <span class="mark">R</span>
       <span class="tag">Razão · ferramentas financeiras</span>
     </a>
-    <nav class="sitenav">
+    <nav class="sitenav" aria-label="Navegação principal">
         <a href="/">Início</a>
-        <a href="juros-compostos.html">Juros compostos</a>
-        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
-        <a href="financiamento-trator.html">Financiamento Trator</a>
-        <a href="cet-credito-rural.html">CET Crédito Rural</a>
-        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
-        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
-        <a href="amortizacao-extra.html">Amortização Extra</a>
-        <a href="emprestimo-pessoal.html">Empréstimo</a>
-        <a href="independencia-financeira.html">Independência Financeira</a>
-        <a href="reserva-de-emergencia.html">Reserva de Emergência</a>
-        <a href="energia-solar.html">Energia Solar</a>
-        <a href="consumo-energia-eletrica.html">Conta de Luz</a>
-        <a href="preco-medio.html">Preço Médio</a>
-        <a href="salario-liquido.html">Salário Líquido</a>
-        <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
-        <a href="decimo-terceiro.html">Décimo Terceiro</a>
-        <a href="ferias.html">Férias</a>
-        <a href="consorcio.html" class="active" aria-current="page">Consórcio</a>
-        <a href="seguro-desemprego.html">Seguro-Desemprego</a>
-        <a href="horas-extras.html">Horas Extras</a>
-        <a href="clt-vs-pj.html">CLT vs PJ</a>
-        <a href="juros-cartao-credito.html">Juros do Cartão</a>
-        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
-        <a href="conversor-moedas.html">Conversor de Moedas</a>
-        <a href="cripto-imposto.html">Cripto Imposto</a>
-        <a href="faturamento-mei.html">Faturamento MEI</a>
-        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <details class="nav-cat" name="sitenav">
+          <summary>Trabalho</summary>
+          <div class="nav-panel">
+            <a href="salario-liquido.html">Salário Líquido</a>
+            <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
+            <a href="decimo-terceiro.html">Décimo Terceiro</a>
+            <a href="ferias.html">Férias</a>
+            <a href="seguro-desemprego.html">Seguro-Desemprego</a>
+            <a href="horas-extras.html">Horas Extras</a>
+            <a href="clt-vs-pj.html">CLT vs PJ</a>
+          </div>
+        </details>
+        <details class="nav-cat active-cat" name="sitenav">
+          <summary>Crédito e Financiamento</summary>
+          <div class="nav-panel">
+            <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+            <a href="amortizacao-extra.html">Amortização Extra</a>
+            <a href="consorcio.html" class="active" aria-current="page">Consórcio</a>
+            <a href="emprestimo-pessoal.html">Empréstimo</a>
+            <a href="juros-cartao-credito.html">Juros do Cartão</a>
+            <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+            <a href="financiamento-trator.html">Financiamento Trator</a>
+            <a href="cet-credito-rural.html">CET Crédito Rural</a>
+          </div>
+        </details>
+        <details class="nav-cat" name="sitenav">
+          <summary>Investimentos</summary>
+          <div class="nav-panel">
+            <a href="juros-compostos.html">Juros Compostos</a>
+            <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+            <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+            <a href="preco-medio.html">Preço Médio</a>
+            <a href="conversor-moedas.html">Conversor de Moedas</a>
+            <a href="cripto-imposto.html">Cripto Imposto</a>
+          </div>
+        </details>
+        <details class="nav-cat" name="sitenav">
+          <summary>Planejamento</summary>
+          <div class="nav-panel">
+            <a href="reserva-de-emergencia.html">Reserva de Emergência</a>
+            <a href="independencia-financeira.html">Independência Financeira</a>
+            <a href="faturamento-mei.html">Faturamento MEI</a>
+            <a href="reforma-tributaria.html">Reforma Tributária</a>
+          </div>
+        </details>
+        <details class="nav-cat" name="sitenav">
+          <summary>Economia Doméstica</summary>
+          <div class="nav-panel">
+            <a href="energia-solar.html">Energia Solar</a>
+            <a href="consumo-energia-eletrica.html">Conta de Luz</a>
+          </div>
+        </details>
         <a href="artigos.html">Artigos</a>
       </nav>
     </div>
@@ -170,6 +195,7 @@
     <p>Esta é uma simulação educativa com valores de hoje, sem reajuste de carta e parcela por índice, sem multas, sem taxas de adesão ou de transferência de cota e sem os custos de compra do bem. A taxa de administração e o fundo de reserva são tratados como percentuais totais sobre a carta, diluídos linearmente no prazo, que é a forma mais comum de apresentação, mas o contrato pode prever outra forma de cobrança, como percentual maior nos primeiros meses. O seguro é simplificado para um valor mensal fixo; quando ele é percentual sobre o saldo devedor, o custo real diminui ao longo do plano. O efeito do lance é estimado como abatimento proporcional do saldo mantendo o prazo; as regras reais de amortização, redução de parcela ou de prazo, lance embutido e lance fixo variam por grupo e contrato. A comparação com financiamento usa a Tabela Price com taxa mensal constante e sem seguros, taxas bancárias ou avaliação do bem; para uma comparação completa de imóvel, use a calculadora de financiamento imobiliário e some os custos de cada contrato.</p>
     <p>Nada aqui prevê contemplação, lance vencedor, saúde financeira do grupo ou devolução do fundo de reserva, porque essas coisas dependem de sorteio, dos demais participantes e da administradora. Antes de contratar, leia o contrato e o regulamento do grupo, confirme o custo total por escrito e, se a decisão envolver valor alto, considere orientação de um profissional independente, sem comissão na venda. Para organizar o orçamento da parcela sem apertar o mês, combine o resultado com a <a href="salario-liquido.html">calculadora de salário líquido</a> e, se estiver juntando para o lance, com a de <a href="juros-compostos.html">juros compostos</a>. Outros guias estão na página de <a href="artigos.html">artigos e guias financeiros</a>, incluindo o comparativo de <a href="carro-assinatura-vs-financiamento.html">carro por assinatura, financiamento e consórcio</a>.</p>
 
+        <p>Para carro, compare também com o financiamento tradicional no guia <a href="artigo-financiamento-veiculo.html">financiamento de veículo: entrada, prazo e custo total</a>.</p>
     <h2>Perguntas frequentes</h2>
     <h3>Consórcio tem juros?</h3>
     <p>Não tem juros, porque não há empréstimo: o grupo junta o dinheiro e contempla um participante por vez. Mas tem custo: taxa de administração, fundo de reserva e, em muitos planos, seguro mensal. No exemplo desta página, uma carta de R$ 100.000,00 em 60 meses com 15% de administração e 2% de reserva custa R$ 117.000,00 no total, ou seja, R$ 17.000,00 em taxas. Sem juros não significa sem custo.</p>
@@ -278,6 +304,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
   calcular();
 });
+</script>
+<script>
+/* Menu agrupado: um painel por vez, fecha ao clicar fora e com Esc.
+   Sem JS, o clique no summary continua abrindo/fechando (e o atributo
+   name torna os details exclusivos nos navegadores que o suportam). */
+(function () {
+  var cats = Array.prototype.slice.call(
+    document.querySelectorAll('nav.sitenav details.nav-cat'));
+  if (!cats.length) return;
+  function closeOthers(except) {
+    cats.forEach(function (c) { if (c !== except) c.removeAttribute('open'); });
+  }
+  cats.forEach(function (cat) {
+    cat.addEventListener('toggle', function () {
+      if (cat.open) closeOthers(cat);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('nav.sitenav')) closeOthers(null);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeOthers(null);
+  });
+  if (window.matchMedia('(hover: hover) and (min-width: 721px)').matches) {
+    cats.forEach(function (cat) {
+      cat.addEventListener('mouseenter', function () {
+        closeOthers(cat);
+        cat.setAttribute('open', '');
+      });
+    });
+    var nav = document.querySelector('nav.sitenav');
+    if (nav) nav.addEventListener('mouseleave', function () { closeOthers(null); });
+  }
+})();
 </script>
 </body>
 </html>
