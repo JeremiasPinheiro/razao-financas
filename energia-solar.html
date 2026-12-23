@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+<title>Calculadora de Energia Solar 2026 — Payback e Economia — Razão</title>
+<link rel="canonical" href="https://razaofinancas.com.br/energia-solar.html">
+<meta name="description" content="Calcule quantas placas solares sua casa precisa, quanto custa o sistema, a economia mensal na conta de luz e em quantos anos ele se paga, com Fio B e custo de disponibilidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Código do Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="top">
+      <a href="/" class="brand">
+      <span class="mark">R</span>
+      <span class="tag">Razão · ferramentas financeiras</span>
+    </a>
+    <nav class="sitenav">
+        <a href="/">Início</a>
+        <a href="juros-compostos.html">Juros compostos</a>
+        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+        <a href="financiamento-trator.html">Financiamento Trator</a>
+        <a href="cet-credito-rural.html">CET Crédito Rural</a>
+        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+        <a href="amortizacao-extra.html">Amortização Extra</a>
+        <a href="emprestimo-pessoal.html">Empréstimo</a>
+        <a href="independencia-financeira.html">Independência Financeira</a>
+        <a href="reserva-de-emergencia.html">Reserva de Emergência</a>
+        <a href="energia-solar.html" class="active" aria-current="page">Energia Solar</a>
+        <a href="preco-medio.html">Preço Médio</a>
+        <a href="salario-liquido.html">Salário Líquido</a>
+        <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
+        <a href="decimo-terceiro.html">Décimo Terceiro</a>
+        <a href="ferias.html">Férias</a>
+        <a href="consorcio.html">Consórcio</a>
+        <a href="seguro-desemprego.html">Seguro-Desemprego</a>
+        <a href="horas-extras.html">Horas Extras</a>
+        <a href="clt-vs-pj.html">CLT vs PJ</a>
+        <a href="juros-cartao-credito.html">Juros do Cartão</a>
+        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+        <a href="conversor-moedas.html">Conversor de Moedas</a>
+        <a href="cripto-imposto.html">Cripto Imposto</a>
+        <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <a href="artigos.html">Artigos</a>
+      
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Calculadora · Economia doméstica</div>
+    <h1>Energia solar vale a pena? Calcule placas, custo e payback</h1>
+    <p class="lede">Informe sua conta de luz e a calculadora estima quantas placas o seu telhado precisa, quanto custa o sistema, quanto você economiza por mês já descontando o Fio B e a tarifa mínima, e em quantos anos o investimento se paga. Também compara financiar o sistema e investir o mesmo dinheiro em outra aplicação.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Seus números</h2>
+      <p class="sub">Use a média das últimas contas de luz. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
+
+      <label for="es-conta">Conta de luz média mensal (R$)</label>
+      <input type="number" id="es-conta" value="440" min="0" step="10">
+
+      <label for="es-consumo">Consumo médio mensal (kWh)</label>
+      <input type="number" id="es-consumo" value="400" min="0" step="10">
+
+      <label for="es-tarifa">Tarifa da sua conta (R$ por kWh, com impostos)</label>
+      <input type="number" id="es-tarifa" value="1.10" min="0" step="0.01">
+
+      <label for="es-regiao">Sua região, pela irradiação solar</label>
+      <select id="es-regiao">
+        <option value="139">Nordeste, sol forte (HSP 5,8)</option>
+        <option value="132">Centro-Oeste (HSP 5,5)</option>
+        <option value="120" selected>Sudeste (HSP 5,0)</option>
+        <option value="113">Norte (HSP 4,7)</option>
+        <option value="106">Sul, menos sol (HSP 4,4)</option>
+        <option value="custom">Outro, eu informo o rendimento</option>
+      </select>
+
+      <label for="es-rendimento">Geração por kWp instalado (kWh por mês)</label>
+      <input type="number" id="es-rendimento" value="120" min="0" step="1">
+
+      <label for="es-ligacao">Tipo de ligação da sua casa</label>
+      <select id="es-ligacao">
+        <option value="30">Monofásica, mínimo de 30 kWh</option>
+        <option value="50" selected>Bifásica, mínimo de 50 kWh</option>
+        <option value="100">Trifásica, mínimo de 100 kWh</option>
+      </select>
+
+      <label for="es-custo">Custo do sistema instalado (R$ por kWp)</label>
+      <input type="number" id="es-custo" value="3500" min="0" step="100">
+
+      <label for="es-injetada">Energia gerada que vai para a rede (%)</label>
+      <input type="number" id="es-injetada" value="70" min="0" max="100" step="5">
+
+      <label for="es-fiob">Parcela Fio B da sua distribuidora (R$ por kWh)</label>
+      <input type="number" id="es-fiob" value="0.30" min="0" step="0.01">
+
+      <label for="es-reajuste">Reajuste anual da tarifa de energia (%)</label>
+      <input type="number" id="es-reajuste" value="5" min="0" step="0.5">
+
+      <label for="es-taxa-fin">Financiamento do sistema, taxa (% ao mês)</label>
+      <input type="number" id="es-taxa-fin" value="1.49" min="0" step="0.01">
+
+      <label for="es-prazo-fin">Financiamento, prazo (meses)</label>
+      <input type="number" id="es-prazo-fin" value="60" min="1" step="1">
+
+      <label for="es-rend-inv">Se investir o dinheiro, rendimento (% ao mês)</label>
+      <input type="number" id="es-rend-inv" value="0.8" min="0" step="0.1">
+
+      <button type="button" class="primary" id="es-calc">Calcular meu sistema solar</button>
+    </div>
+
+    <div class="ledger">
+      <h2>Seu sistema estimado</h2>
+      <div class="ledger-row"><span class="label">Consumo considerado</span><span class="fill"></span><span class="val" id="es-r-consumo">—</span></div>
+      <div class="ledger-row"><span class="label">Geração alvo, acima do mínimo</span><span class="fill"></span><span class="val" id="es-r-alvo">—</span></div>
+      <div class="ledger-row"><span class="label">Potência necessária</span><span class="fill"></span><span class="val" id="es-r-pot-nec">—</span></div>
+      <div class="ledger-row"><span class="label">Placas de 550 W</span><span class="fill"></span><span class="val" id="es-r-placas">—</span></div>
+      <div class="ledger-row"><span class="label">Potência instalada</span><span class="fill"></span><span class="val" id="es-r-pot-inst">—</span></div>
+      <div class="ledger-row"><span class="label">Geração estimada por mês</span><span class="fill"></span><span class="val" id="es-r-geracao">—</span></div>
+      <div class="ledger-row total"><span class="label">Investimento estimado</span><span class="fill"></span><span class="val" id="es-r-invest">—</span></div>
+      <div class="ledger-row"><span class="label">Economia mensal estimada</span><span class="fill"></span><span class="val" id="es-r-economia">—</span></div>
+      <div class="ledger-row"><span class="label">Conta de luz após o solar</span><span class="fill"></span><span class="val" id="es-r-conta-depois">—</span></div>
+      <div class="ledger-row total"><span class="label">Payback, tempo para se pagar</span><span class="fill"></span><span class="val" id="es-r-payback">—</span></div>
+      <div class="ledger-row"><span class="label">Economia acumulada em 25 anos</span><span class="fill"></span><span class="val" id="es-r-eco25">—</span></div>
+      <div class="ledger-row cost"><span class="label">Parcela do financiamento</span><span class="fill"></span><span class="val" id="es-r-parcela">—</span></div>
+      <div class="ledger-row cost"><span class="label">Total pago no financiamento</span><span class="fill"></span><span class="val" id="es-r-total-fin">—</span></div>
+      <div class="ledger-row"><span class="label">Investindo o mesmo valor, em 25 anos</span><span class="fill"></span><span class="val" id="es-r-investir">—</span></div>
+      <p class="muted nota-fixa">A economia mensal já desconta o custo do Fio B sobre a energia injetada e compensada, 60% da parcela Fio B em 2026, 75% em 2027 e 90% de 2028 em diante, pela Lei 14.300, e mantém o custo de disponibilidade, a tarifa mínima de 30, 50 ou 100 kWh conforme a ligação, que continua sendo pago mesmo com solar. A simulação de 25 anos aplica degradação dos painéis de 0,5% ao ano e o reajuste anual de tarifa que você informar. É uma estimativa para decidir se vale pedir orçamento, não uma promessa de economia: o número real depende do telhado, do sombreamento, da distribuidora e do preço fechado com o instalador.</p>
+    </div>
+  </div>
+
+  <article class="copy">
+    <h2>Energia solar em casa: o que esta calculadora responde</h2>
+    <p>Instalar painéis solares é uma das maiores compras que uma família faz depois do imóvel e do carro, e a pergunta certa não é "solar é bom?", e sim "solar se paga na minha casa, com a minha conta de luz, no meu telhado e pelo preço que estão me cobrando?". Esta calculadora responde essa pergunta com os seus números: ela dimensiona o sistema pelo seu consumo, estima o investimento pelo custo por kWp que você informar, calcula a economia mensal já descontando os dois custos que muita propaganda esconde, o Fio B e a tarifa mínima, e mostra em quantos meses o sistema se paga. De quebra, compara dois caminhos que o vendedor raramente coloca na mesa: financiar o sistema pagando juros, e não instalar nada e investir o mesmo dinheiro numa aplicação de renda fixa.</p>
+    <p>Um aviso importante antes dos números: energia solar não zera a conta de luz. Quem tem ligação bifásica continua pagando o custo de disponibilidade, o mínimo faturável de 50 kWh por mês, mais a taxa de iluminação pública da cidade, mesmo que gere mais energia do que consome. E desde a Lei 14.300, de 2022, a energia que o seu sistema injeta na rede durante o dia e você compensa à noite paga uma parcela pelo uso da rede de distribuição, o chamado Fio B, que em 2026 corresponde a 60% dessa parcela tarifária, sobe para 75% em 2027 e para 90% em 2028. A energia que você consome no instante em que ela é gerada, o autoconsumo instantâneo, não paga Fio B. Uma calculadora honesta precisa descontar essas duas coisas, e é isso que esta faz.</p>
+    <p class="muted">Por Equipe Razão Finanças · Atualizado em 23 de dezembro de 2026 · Estimativa educativa com valores editáveis. Esta página não é promessa de economia nem substitui projeto e orçamento de profissional habilitado.</p>
+
+    <h2>Como usar a calculadora, campo a campo</h2>
+    <p><strong>Conta de luz média e consumo em kWh.</strong> Pegue as últimas seis ou doze contas e tire a média, porque o consumo de verão, com ar-condicionado, é bem maior que o de inverno. Você pode informar o valor em reais ou o consumo em kWh, que vem impresso na fatura; ao mudar um, o outro é recalculado pela tarifa. O kWh é o dado mais confiável, porque o valor em reais mistura bandeira tarifária e impostos do mês. <strong>Tarifa em R$ por kWh.</strong> É o preço efetivo da energia na sua casa, já com impostos. A forma simples de achar é dividir o valor total da conta pelo consumo em kWh do mesmo mês; é uma aproximação declarada, porque a fatura inclui itens fixos, mas funciona bem para estimar a economia. O campo vem com R$ 1,10, próximo da média residencial com impostos citada pela ANEEL em 2026; ajuste para a sua distribuidora, porque a tarifa varia muito entre estados.</p>
+    <p><strong>Região e geração por kWp.</strong> Um mesmo painel gera mais energia no Nordeste, onde o sol é forte o ano inteiro, do que no Sul. A calculadora usa a irradiação média da região, as horas de sol pleno por dia, o HSP, e transforma isso em geração mensal por kWp instalado. Ao escolher a região, o campo de geração por kWp é preenchido com a referência dela, de cerca de 106 kWh por mês no Sul a 139 kWh no Nordeste, e você pode editar se um instalador tiver medido o seu telhado. <strong>Tipo de ligação.</strong> Define o custo de disponibilidade que continua na conta: 30 kWh na monofásica, 50 kWh na bifásica e 100 kWh na trifásica. Por isso o sistema é dimensionado para gerar o consumo menos esse mínimo: gerar além disso só acumula crédito que vence em 60 meses.</p>
+    <p><strong>Custo por kWp instalado.</strong> É o preço total do sistema, painéis, inversor, estrutura, instalação e homologação, dividido pela potência. Levantamentos do setor em 2026, como o da Greener, apontam sistemas residenciais em torno de R$ 2,91 por Wp para 4 kWp, ou seja, perto de R$ 2.910 por kWp, com sistemas menores custando mais por kWp e orçamentos ao consumidor variando bastante conforme a região e a empresa. O campo vem com R$ 3.500 por kWp, um padrão conservador declarado: quando você tiver um orçamento real, divida o preço total pelos kWp propostos e informe o seu número, porque é ele que decide o payback. <strong>Energia injetada na rede.</strong> É a fatia da geração que você não consome na hora e manda para a rede, para compensar depois; quem fica em casa durante o dia injeta menos, quem só volta à noite injeta mais. O padrão é 70%, e só essa fatia paga o Fio B. <strong>Parcela Fio B.</strong> É o valor em R$ por kWh da parcela Fio B da tarifa da sua distribuidora, que varia por concessionária; o padrão de R$ 0,30 é uma referência editável, confira na sua fatura ou com a distribuidora.</p>
+    <p><strong>Reajuste anual da tarifa.</strong> A conta de luz sobe quase todo ano, e cada reajuste aumenta a economia do sistema já instalado. O padrão é 5% ao ano, um cenário, não uma previsão; coloque zero para ver o payback sem nenhuma ajuda de reajuste. <strong>Financiamento.</strong> Taxa mensal e prazo para simular comprar o sistema parcelado, com parcela calculada pela tabela Price; compare a parcela com a economia mensal para ver se o sistema se paga sozinho ou se você completa do bolso. <strong>Rendimento se investir.</strong> É quanto o mesmo dinheiro renderia numa aplicação, para comparar com a economia do solar em 25 anos; o padrão de 0,8% ao mês é referência editável de renda fixa pós-fixada em cenário de juros altos, antes de imposto de renda.</p>
+
+    <h2>As fórmulas usadas, passo a passo</h2>
+    <p><strong>Geração por kWp.</strong> Cada kWp instalado gera, por mês, aproximadamente o HSP da região vezes 30 dias vezes a eficiência do sistema, que esta página fixa em 80% para descontar perdas de inversor, temperatura, sujeira e cabos. No Sudeste, com HSP de 5,0, são 5,0 vezes 30 vezes 0,80, igual a 120 kWh por kWp por mês. <strong>Geração alvo.</strong> É o consumo mensal menos o custo de disponibilidade da ligação, porque o mínimo continua sendo pago de qualquer jeito. <strong>Potência necessária</strong> é a geração alvo dividida pela geração por kWp. <strong>Placas</strong> é a potência necessária dividida por 0,55 kWp, a potência de um painel comum de 550 W, arredondada para cima, porque não se instala meia placa; a <strong>potência instalada</strong> é o número de placas vezes 0,55, e a <strong>geração estimada</strong> é a potência instalada vezes a geração por kWp. O <strong>investimento</strong> é a potência instalada vezes o custo por kWp informado.</p>
+    <p><strong>Economia mensal.</strong> A energia aproveitada é o menor valor entre a geração estimada e a geração alvo, porque gerar além do consumo acima do mínimo só vira crédito acumulado. A economia bruta é a energia aproveitada vezes a tarifa. Dela se desconta o custo do Fio B: energia aproveitada vezes o percentual injetado na rede, vezes o valor da parcela Fio B, vezes o percentual da Lei 14.300 no ano, 60% em 2026, 75% em 2027 e 90% de 2028 em diante. A conta após o solar é a conta atual estimada menos a economia líquida, e nunca fica abaixo do custo de disponibilidade mais o Fio B devido. <strong>Payback</strong> é o primeiro mês em que a soma das economias mensais alcança o investimento, numa simulação mês a mês de até 25 anos que aplica degradação dos painéis de 0,5% ao ano, o reajuste anual de tarifa informado e a escada do Fio B. Se em 25 anos a soma não alcança o investimento, o payback aparece como traço, em vez de um número inventado.</p>
+    <p><strong>Financiamento.</strong> A parcela segue a tabela Price: investimento vezes a taxa mensal, dividido por 1 menos 1 mais a taxa elevado a menos o prazo. O total pago é a parcela vezes o prazo, e a diferença para o investimento é o custo dos juros. <strong>Comparar com investir.</strong> O montante é o investimento aplicado à taxa mensal informada por 300 meses, juros compostos, o mesmo mecanismo da nossa <a href="juros-compostos.html">calculadora de juros compostos</a>. Atenção à comparação: a economia acumulada do solar é a soma do que você deixa de pagar na conta ao longo de 25 anos, enquanto o montante investido é o dinheiro aplicado rendendo sem ser tocado; são naturezas diferentes e a página mostra os dois lado a lado justamente para você pensar no custo de oportunidade, não para declarar um vencedor automático. Quem instala solar também fica com o sistema no telhado ao fim do período, e quem investe mantém a liquidez para qualquer emergência, o que nos lembra que a <a href="reserva-de-emergencia.html">reserva de emergência</a> vem antes dos dois.</p>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Conta de luz</th><th>Consumo</th><th>Placas</th><th>Potência</th><th>Investimento</th><th>Economia/mês</th><th>Payback</th></tr></thead>
+        <tbody>
+          <tr><td>R$ 150,00</td><td>136 kWh</td><td>2</td><td>1,10 kWp</td><td>R$ 3.850,00</td><td>R$ 84,12</td><td>45 meses</td></tr>
+          <tr><td>R$ 300,00</td><td>273 kWh</td><td>4</td><td>2,20 kWp</td><td>R$ 7.700,00</td><td>R$ 216,94</td><td>35 meses</td></tr>
+          <tr><td>R$ 440,00, exemplo</td><td>400 kWh</td><td>6</td><td>3,30 kWp</td><td>R$ 11.550,00</td><td>R$ 340,90</td><td>34 meses</td></tr>
+          <tr><td>R$ 700,00</td><td>636 kWh</td><td>9</td><td>4,95 kWp</td><td>R$ 17.325,00</td><td>R$ 571,12</td><td>30 meses</td></tr>
+          <tr><td>R$ 1.100,00</td><td>1.000 kWh</td><td>15</td><td>8,25 kWp</td><td>R$ 28.875,00</td><td>R$ 925,30</td><td>31 meses</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A tabela usa tarifa de R$ 1,10 por kWh, ligação bifásica, geração de 120 kWh por kWp no Sudeste, custo de R$ 3.500 por kWp, 70% de energia injetada, Fio B de R$ 0,30 e reajuste de tarifa de 5% ao ano. Duas leituras importam. Primeiro, conta maior dilui o custo fixo: o payback cai de 45 meses na conta de R$ 150,00 para cerca de 30 meses nas contas maiores, porque sistema pequeno custa mais por kWp e o mínimo da ligação pesa mais. Segundo, mesmo no cenário conservador desta página, o payback fica entre dois anos e meio e quatro anos, bem abaixo da vida útil dos painéis, que passa de 25 anos; o risco do solar não é o painel durar pouco, é pagar caro demais pelo sistema ou financiar a juros altos, como mostra o exemplo abaixo.</p>
+
+    <h2>Exemplo completo resolvido</h2>
+    <p>Imagine uma casa no Sudeste com conta média de R$ 440,00 e consumo de 400 kWh por mês, ligação bifásica e tarifa efetiva de R$ 1,10 por kWh. Como o custo de disponibilidade é 50 kWh, a geração alvo é 400 menos 50, igual a 350 kWh por mês. Com geração de 120 kWh por kWp, a potência necessária é 350 dividido por 120, cerca de 2,92 kWp. Em placas de 550 W, são 6 placas, potência instalada de 3,30 kWp, geração estimada de 396 kWh por mês, um pouco acima do alvo por causa do arredondamento das placas. A R$ 3.500 por kWp, o investimento é R$ 11.550,00.</p>
+    <p>A energia aproveitada é 350 kWh, o teto do que pode ser compensado acima do mínimo. A economia bruta é 350 vezes R$ 1,10, igual a R$ 385,00. O custo do Fio B em 2026 é 350 vezes 70% injetado, vezes R$ 0,30, vezes 60%, igual a R$ 44,10. A economia líquida fica em R$ 340,90 por mês, e a conta cai de R$ 440,00 para cerca de R$ 99,10, que é o mínimo de 50 kWh mais o Fio B devido, fora a iluminação pública. Na simulação mês a mês, com degradação de 0,5% ao ano, reajuste de tarifa de 5% ao ano e a escada do Fio B subindo em 2027 e 2028, o sistema se paga em 34 meses, pouco menos de três anos, e a economia acumulada em 25 anos chega a cerca de R$ 183 mil em valores nominais. Sem nenhum reajuste de tarifa, o payback seria de 35 meses e a economia de 25 anos, de cerca de R$ 96 mil: o reajuste ajuda, mas quem paga o sistema é a economia mensal, não a inflação da conta.</p>
+    <p>Agora os dois comparativos. Financiando os R$ 11.550,00 a 1,49% ao mês em 60 meses, a parcela pela tabela Price é R$ 292,54, menor que a economia de R$ 340,90, ou seja, o sistema se paga sozinho e ainda sobram cerca de R$ 48 por mês desde o início; mas o total pago é R$ 17.552,44, mais de R$ 6.000 de juros. Se a taxa fosse 2,5% ao mês em 48 meses, a parcela subiria para R$ 415,87, acima da economia, e você completaria do bolso todo mês: financiamento caro pode transformar um bom investimento num mau negócio, o mesmo cuidado da nossa página de <a href="emprestimo-pessoal.html">empréstimo pessoal</a>. E investindo os mesmos R$ 11.550,00 a 0,8% ao mês por 25 anos, o montante seria cerca de R$ 126 mil, antes de imposto de renda, com a vantagem da liquidez. Solar e investimento não são inimigos: a ordem saudável é reserva de emergência primeiro, dívidas caras quitadas, e aí sim comparar solar com investir usando os seus números.</p>
+
+    <h2>Quando a energia solar não compensa</h2>
+    <p><strong>Conta de luz baixa.</strong> Se o seu consumo fica perto do custo de disponibilidade, quase não há o que compensar. Uma casa bifásica que consome 60 kWh por mês só tem 10 kWh acima do mínimo; mesmo uma única placa gerando 66 kWh economizaria menos de R$ 10 por mês e levaria mais de uma década para se pagar. Nesse caso, o dinheiro rende mais investido ou atacando a causa do consumo. <strong>Telhado sombreado ou mal orientado.</strong> Árvore, prédio vizinho, caixa d'água e telhado voltado para o sul derrubam a geração real abaixo da referência da região; se o instalador não mediu sombreamento, desconfie da promessa. <strong>Mudança próxima.</strong> Quem vai vender o imóvel ou mudar em dois ou três anos pode não recuperar o investimento, a menos que o sistema valorize a venda, o que não é garantido.</p>
+    <p><strong>Financiamento caro.</strong> Parcela acima da economia mensal significa pagar para ter solar; compare a taxa com o rendimento de investir e negocie, ou junte uma entrada maior. <strong>Orçamento muito acima do mercado.</strong> Se o custo por kWp proposto estiver muito acima da faixa de referência sem justificativa de equipamento ou telhado difícil, peça outros orçamentos: a diferença de preço muda o payback em anos. <strong>Consumo que vai cair.</strong> Filho que vai sair de casa, home office que vai acabar, ar-condicionado que será trocado: dimensionar pelo consumo de hoje pode deixar sistema sobrando e crédito vencendo em 60 meses. E <strong>reserva de emergência vazia</strong>: solar é investimento ilíquido preso no telhado; sem reserva, o primeiro imprevisto vira dívida cara, como mostra a <a href="juros-cartao-credito.html">calculadora de juros do cartão</a>.</p>
+
+    <h2>Erros comuns ao contratar energia solar</h2>
+    <p><strong>1. Acreditar em conta zerada.</strong> O mínimo da ligação e a iluminação pública continuam; quem promete zero está omitindo custo. <strong>2. Comparar só o preço total.</strong> Compare custo por kWp, marca e garantia de painéis e inversor, e o que está incluído, projeto, homologação, estrutura e proteções. <strong>3. Super-dimensionar o sistema.</strong> Gerar muito além do consumo acima do mínimo acumula crédito que vence em 60 meses e alonga o payback. <strong>4. Ignorar o Fio B.</strong> Simulações antigas, da regra anterior a 2023, mostravam economia maior; exija a conta com a escada da Lei 14.300.</p>
+    <p><strong>5. Não verificar a empresa e o responsável técnico.</strong> O projeto precisa ser assinado por profissional habilitado e homologado na distribuidora; peça registro, referências e contrato com prazos e garantias por escrito. <strong>6. Esquecer manutenção e troca do inversor.</strong> Painéis duram mais de 25 anos, mas o inversor costuma precisar de troca uma vez no período, e limpeza e revisão têm custo; reserve para isso. <strong>7. Financiar sem comparar a taxa.</strong> A parcela precisa caber na economia com folga, e o total pago importa tanto quanto a parcela. <strong>8. Pagar tudo adiantado.</strong> Combine pagamento por etapas, com a maior parte após instalação e homologação. <strong>9. Não guardar a documentação.</strong> Nota fiscal, garantias, projeto aprovado e termo de vistoria valem dinheiro na revenda e em qualquer problema futuro.</p>
+
+    <h2>Limitações desta calculadora</h2>
+    <p>Esta é uma estimativa de dimensionamento e payback, não um projeto de engenharia. A geração real depende da orientação e inclinação do telhado, sombreamento ao longo do dia e do ano, sujeira, temperatura e qualidade dos equipamentos; a referência regional de HSP com eficiência fixa de 80% é uma média declarada, e o seu telhado pode gerar acima ou abaixo dela. A tarifa é tratada como um preço único por kWh com impostos, mas a fatura real separa tarifa de energia, tarifa de uso da rede, bandeiras tarifárias, impostos por dentro e iluminação pública; a parcela Fio B varia por distribuidora e o campo é editável justamente por isso. O percentual do Fio B segue a escada do artigo 27 da Lei 14.300 para sistemas novos, 60% em 2026, 75% em 2027 e 90% em 2028; de 2029 em diante vale a regulação da ANEEL prevista no artigo 17, que esta página mantém em 90% como cenário declarado, não como certeza. Quem já tinha sistema ou protocolou o pedido até 7 de janeiro de 2023 tem direito adquirido à regra antiga até 2045 e terá economia maior que a calculada aqui.</p>
+    <p>A simulação mantém consumo constante por 25 anos, aplica degradação de 0,5% ao ano e o reajuste de tarifa informado, e não inclui custo de troca do inversor, manutenção, seguro, eventual reforço de telhado nem o valor de revenda do imóvel com o sistema. O comparativo de investir não desconta imposto de renda sobre o rendimento nem considera que a economia mensal do solar também poderia ser investida mês a mês. Custos por kWp de referência vêm de levantamentos do setor de 2026 e variam por região, tamanho do sistema e empresa; só o orçamento fechado para o seu telhado decide. Nada aqui é promessa de economia nem recomendação de compra: use o resultado para saber se vale pedir orçamentos e para conferir as contas de quem vende.</p>
+
+    <h2>Fontes e outras calculadoras relacionadas</h2>
+    <p>Referências usadas nesta página: Lei 14.300, de 2022, artigos 17, 26 e 27, com a escada do Fio B de 15% em 2023 até 90% em 2028 para sistemas novos e direito adquirido até 2045 para quem protocolou até 7 de janeiro de 2023; custo de disponibilidade do grupo B de 30, 50 e 100 kWh conforme a ligação, e bandeiras tarifárias, conforme a ANEEL; créditos de energia válidos por 60 meses; custos de sistemas residenciais em 2026 de levantamentos do setor, como Greener e Radar Solfácil, com orçamentos ao consumidor variando por região. Para continuar as contas, veja a <a href="reserva-de-emergencia.html">calculadora de reserva de emergência</a> antes de imobilizar dinheiro no telhado, a de <a href="juros-compostos.html">juros compostos</a> para o comparativo de investir, a de <a href="emprestimo-pessoal.html">empréstimo pessoal</a> para o custo do financiamento e a de <a href="consorcio.html">consórcio</a> como outra forma de juntar o valor. Mais textos estão na página de <a href="artigos.html">artigos</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Quantas placas solares preciso para uma conta de R$ 440?</h3>
+    <p>No exemplo desta página, consumo de 400 kWh, ligação bifásica e geração de 120 kWh por kWp no Sudeste, são 6 placas de 550 W, potência instalada de 3,30 kWp e geração estimada de 396 kWh por mês. No Nordeste, com mais sol, o mesmo consumo pediria 5 placas; no Sul, 7. Informe seu consumo e região na calculadora.</p>
+    <h3>Energia solar zera a conta de luz?</h3>
+    <p>Não. O custo de disponibilidade continua sendo pago, 30 kWh na ligação monofásica, 50 kWh na bifásica e 100 kWh na trifásica, além da taxa de iluminação pública e do Fio B sobre a energia injetada e compensada. No exemplo, a conta cai de R$ 440,00 para cerca de R$ 99,10, uma redução de quase 80%, mas não a zero.</p>
+    <h3>O que é o Fio B e quanto ele custa?</h3>
+    <p>É a parcela da tarifa que paga o uso da rede de distribuição quando você injeta energia de dia e compensa à noite. Pela Lei 14.300, sistemas novos pagam 60% dessa parcela em 2026, 75% em 2027 e 90% em 2028, só sobre a energia injetada e compensada, não sobre o autoconsumo instantâneo. O valor em R$ por kWh varia por distribuidora; no exemplo, R$ 0,30 com 70% de injeção custa R$ 44,10 por mês.</p>
+    <h3>Em quanto tempo o sistema solar se paga?</h3>
+    <p>Depende do tamanho da conta, da tarifa, do sol da região e do preço pago por kWp. Nos cenários desta página, com custo conservador de R$ 3.500 por kWp, o payback fica entre 30 e 45 meses conforme a conta. Conta baixa, telhado sombreado ou orçamento caro alongam muito esse prazo, e é por isso que a calculadora usa os seus números, sem prometer resultado.</p>
+    <h3>Vale a pena financiar o sistema solar?</h3>
+    <p>Vale quando a parcela fica abaixo da economia mensal com folga e o total de juros não come o ganho. No exemplo, financiar a 1,49% ao mês em 60 meses dá parcela de R$ 292,54 contra economia de R$ 340,90, mas o total pago passa de R$ 17.500. A 2,5% ao mês, a parcela supera a economia e o negócio piora. Compare sempre taxa, prazo e total pago.</p>
+    <h3>Solar ou investir o dinheiro: o que rende mais?</h3>
+    <p>Depende da conta de luz, do preço do sistema e do rendimento da aplicação. No exemplo, a economia acumulada em 25 anos é cerca de R$ 183 mil nominais com reajuste de tarifa, contra cerca de R$ 126 mil investindo o mesmo valor a 0,8% ao mês, antes de imposto. Mas o investimento mantém liquidez para emergências, e o solar fica preso no telhado. A ordem saudável é reserva primeiro, depois comparar com os seus números.</p>
+  </article>
+
+  <footer class="sitefoot">
+    <div class="footer-links">
+      <a href="sobre.html">Quem Somos</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Razão — feito com HTML, CSS e JS puro.</span>
+      <span id="footYear"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const footYearEl = document.getElementById('footYear');
+  if (footYearEl) {
+    footYearEl.textContent = new Date().getFullYear();
+  }
+
+  function formatarBRL(valor) {
+    return (valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function arredondar(valor) {
+    return Math.round((valor + 1e-9) * 100) / 100;
+  }
+
+  function numero(id) {
+    const el = document.getElementById(id);
+    return el ? (parseFloat(el.value) || 0) : 0;
+  }
+
+  function fmt(valor, casas) {
+    return valor.toFixed(casas).replace('.', ',');
+  }
+
+  // Percentual do Fio B da Lei 14.300, art. 27, para sistemas novos:
+  // 2026 = 60%, 2027 = 75%, 2028 em diante = 90% (cenário declarado
+  // para 2029+, quando vale a regulação da ANEEL do art. 17).
+  function pctFioB(anoSimulacao) {
+    if (anoSimulacao <= 1) return 0.60;
+    if (anoSimulacao === 2) return 0.75;
+    return 0.90;
+  }
+
+  function calcular() {
+    const consumo = Math.max(0, numero('es-consumo'));
+    const tarifa = Math.max(0, numero('es-tarifa'));
+    const rendimentoKwp = Math.max(0, numero('es-rendimento'));
+    const minimo = Math.max(0, numero('es-ligacao'));
+    const custoKwp = Math.max(0, numero('es-custo'));
+    const pctInjetada = Math.min(100, Math.max(0, numero('es-injetada'))) / 100;
+    const fioB = Math.max(0, numero('es-fiob'));
+    const reajuste = Math.max(0, numero('es-reajuste')) / 100;
+    const taxaFin = Math.max(0, numero('es-taxa-fin')) / 100;
+    const prazoFin = Math.max(1, Math.round(numero('es-prazo-fin')) || 1);
+    const rendInv = Math.max(0, numero('es-rend-inv')) / 100;
+    const degradacao = 0.005; // 0,5% ao ano, declarado na página
+
+    const alvo = Math.max(0, consumo - minimo);
+    const potNecessaria = rendimentoKwp > 0 ? alvo / rendimentoKwp : 0;
+    const placas = potNecessaria > 0 ? Math.ceil(potNecessaria / 0.55) : 0;
+    const potInstalada = placas * 0.55;
+    const geracao = potInstalada * rendimentoKwp;
+    const investimento = arredondar(potInstalada * custoKwp);
+
+    // Economia líquida de um mês da simulação (1 a 300), já com
+    // degradação, reajuste de tarifa e escada do Fio B.
+    function economiaMes(mes) {
+      const ano = Math.floor((mes - 1) / 12) + 1;
+      const ger = geracao * Math.pow(1 - degradacao, ano - 1);
+      const aproveitada = Math.min(ger, alvo);
+      const fatorTarifa = Math.pow(1 + reajuste, ano - 1);
+      const bruta = aproveitada * tarifa * fatorTarifa;
+      const custoFioB = aproveitada * pctInjetada * fioB * pctFioB(ano) * fatorTarifa;
+      return bruta - custoFioB;
+    }
+
+    const economiaMensal = arredondar(economiaMes(1));
+    const contaAtual = consumo * tarifa;
+    const contaDepois = arredondar(Math.max(0, contaAtual - economiaMensal));
+
+    let acumulado = 0;
+    let payback = null;
+    for (let mes = 1; mes <= 300; mes++) {
+      acumulado += economiaMes(mes);
+      if (payback === null && investimento > 0 && acumulado >= investimento) {
+        payback = mes;
+      }
+    }
+    const economia25 = arredondar(acumulado);
+
+    const parcela = investimento > 0
+      ? (taxaFin > 0 ? investimento * taxaFin / (1 - Math.pow(1 + taxaFin, -prazoFin)) : investimento / prazoFin)
+      : 0;
+    const totalFin = arredondar(parcela * prazoFin);
+    const montanteInvestir = arredondar(investimento * Math.pow(1 + rendInv, 300));
+
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set('es-r-consumo', fmt(consumo, 0) + ' kWh');
+    set('es-r-alvo', fmt(alvo, 0) + ' kWh');
+    set('es-r-pot-nec', fmt(potNecessaria, 2) + ' kWp');
+    set('es-r-placas', placas + (placas === 1 ? ' placa' : ' placas'));
+    set('es-r-pot-inst', fmt(potInstalada, 2) + ' kWp');
+    set('es-r-geracao', fmt(geracao, 0) + ' kWh');
+    set('es-r-invest', formatarBRL(investimento));
+    set('es-r-economia', formatarBRL(economiaMensal));
+    set('es-r-conta-depois', formatarBRL(contaDepois));
+    set('es-r-payback', payback === null ? '—' : payback + ' meses');
+    set('es-r-eco25', formatarBRL(economia25));
+    set('es-r-parcela', formatarBRL(arredondar(parcela)));
+    set('es-r-total-fin', formatarBRL(totalFin));
+    set('es-r-investir', formatarBRL(montanteInvestir));
+  }
+
+  // Conta e consumo se recalculam um pelo outro usando a tarifa.
+  const contaEl = document.getElementById('es-conta');
+  const consumoEl = document.getElementById('es-consumo');
+  if (contaEl) {
+    contaEl.addEventListener('input', () => {
+      const tarifa = numero('es-tarifa');
+      if (tarifa > 0 && consumoEl) {
+        consumoEl.value = Math.round((parseFloat(contaEl.value) || 0) / tarifa);
+      }
+      calcular();
+    });
+  }
+  if (consumoEl) {
+    consumoEl.addEventListener('input', () => {
+      const tarifa = numero('es-tarifa');
+      if (contaEl) {
+        contaEl.value = Math.round((parseFloat(consumoEl.value) || 0) * tarifa);
+      }
+      calcular();
+    });
+  }
+
+  // Trocar a região preenche a geração por kWp de referência;
+  // o campo continua editável depois.
+  const regiao = document.getElementById('es-regiao');
+  if (regiao) {
+    regiao.addEventListener('change', () => {
+      if (regiao.value !== 'custom') {
+        const rendEl = document.getElementById('es-rendimento');
+        if (rendEl) rendEl.value = regiao.value;
+      }
+      calcular();
+    });
+  }
+
+  const campos = document.querySelectorAll('#es-tarifa, #es-rendimento, #es-ligacao, #es-custo, #es-injetada, #es-fiob, #es-reajuste, #es-taxa-fin, #es-prazo-fin, #es-rend-inv');
+  campos.forEach(campo => {
+    campo.addEventListener('input', calcular);
+    campo.addEventListener('change', calcular);
+  });
+
+  const btn = document.getElementById('es-calc');
+  if (btn) btn.addEventListener('click', calcular);
+
+  calcular();
+});
+</script>
+</body>
+</html>
