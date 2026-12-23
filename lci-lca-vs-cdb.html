@@ -275,6 +275,7 @@ article.copy p.muted {
     <div class="eyebrow">Renda Fixa & Investimentos</div>
     <h1>Comparador LCI/LCA vs CDB</h1>
     <p class="lede">Compare o rendimento líquido real entre títulos isentos de Imposto de Renda (LCI/LCA) e opções tributadas (CDB) aplicando a tabela regressiva oficial.</p>
+      <p class="byline">Por Equipe Razão Finanças · Atualizado em 23 de dezembro de 2026</p>
   </section>
 
   <main class="calc">
@@ -411,6 +412,7 @@ article.copy p.muted {
       <a href="sobre.html">Quem Somos</a>
       <a href="privacidade.html">Política de Privacidade</a>
       <a href="termos.html">Termos de Uso</a>
+      <a href="mailto:contatorazaofinancas@gmail.com">Contato</a>
     </div>
     <div class="footer-bottom">
       <span>Razão — feito com HTML, CSS e JS puro.</span>
@@ -484,6 +486,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.getElementById('btn-calcular').addEventListener('click', calcularComparacao);
+  // Recalcula enquanto digita, como nas calculadoras novas
+  document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', calcularComparacao);
+    el.addEventListener('change', calcularComparacao);
+  });
+
   calcularComparacao();
 });
 </script>

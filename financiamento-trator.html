@@ -348,6 +348,7 @@ table.mini td {
     <div class="eyebrow">Calculadora</div>
     <h1>Simulador de financiamento de trator agrícola</h1>
     <p class="lede">Simule as parcelas de um financiamento de máquina agrícola nas linhas de crédito rural, comparando os sistemas SAC e Price.</p>
+      <p class="byline">Por Equipe Razão Finanças · Atualizado em 23 de dezembro de 2026</p>
   </section>
 
   <main class="calc">
@@ -468,6 +469,7 @@ table.mini td {
       <a href="sobre.html">Quem Somos</a>
       <a href="privacidade.html">Política de Privacidade</a>
       <a href="termos.html">Termos de Uso</a>
+      <a href="mailto:contatorazaofinancas@gmail.com">Contato</a>
     </div>
     <div class="footer-bottom">
       <span>Razão — feito com HTML, CSS e JS puro.</span>
@@ -615,6 +617,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Cálculo automático inicial
+  // Recalcula enquanto digita, como nas calculadoras novas
+  document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', calcTrator);
+    el.addEventListener('change', calcTrator);
+  });
+
   calcTrator();
 });
 </script>

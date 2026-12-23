@@ -275,6 +275,7 @@ article.copy p.muted {
     <div class="eyebrow">Veículos & Decisão Financeira</div>
     <h1>Carro por Assinatura vs Financiamento</h1>
     <p class="lede">Calcule o custo real total de posse (IPVA, seguro, juros, manutenção e desvalorização) e descubra se a assinatura compensa financeiramente.</p>
+      <p class="byline">Por Equipe Razão Finanças · Atualizado em 23 de dezembro de 2026</p>
   </section>
 
   <main class="calc">
@@ -435,6 +436,7 @@ article.copy p.muted {
       <a href="sobre.html">Quem Somos</a>
       <a href="privacidade.html">Política de Privacidade</a>
       <a href="termos.html">Termos de Uso</a>
+      <a href="mailto:contatorazaofinancas@gmail.com">Contato</a>
     </div>
     <div class="footer-bottom">
       <span>Razão — feito com HTML, CSS e JS puro.</span>
@@ -518,6 +520,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.getElementById('btn-calcular').addEventListener('click', calcularComparacao);
+  // Recalcula enquanto digita, como nas calculadoras novas
+  document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', calcularComparacao);
+    el.addEventListener('change', calcularComparacao);
+  });
+
   calcularComparacao();
 });
 </script>
