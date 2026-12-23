@@ -94,6 +94,7 @@
         <div class="ledger-row"><span class="label">Total em juros</span><span class="fill"></span><span class="val" id="jc-juros">—</span></div>
         <div class="ledger-row total"><span class="label">Montante final</span><span class="fill"></span><span class="val" id="jc-montante">—</span></div>
         <canvas id="growthChart" width="800" height="200"></canvas>
+<!-- dia2-jc --><div class="calc-chart"><h3>De onde vem o montante final</h3><p id="jc-composition-note">A barra separa o dinheiro que saiu do seu bolso dos juros acumulados na simulação.</p><div class="composition" id="jc-composition" role="img" aria-label="Barra dinâmica separando total depositado e juros acumulados no montante final"><span class="own" id="jc-own-bar"></span><span class="interest" id="jc-interest-bar"></span></div><div class="composition-legend"><span><strong id="jc-own-pct">—</strong> depositado por você</span><span><strong id="jc-interest-pct">—</strong> juros acumulados</span></div></div>
         <div class="hint">A linha <strong>cheia</strong> mostra o montante total acumulado; a linha <strong>pontilhada</strong> mostra apenas o que você depositou, sem os juros.</div>
       </div>
     </div>
@@ -222,6 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (montanteEl) montanteEl.textContent = formatarBRL(saldo);
 
     drawGrowthChart(series);
+    drawComposition(series, investido, juros, saldo);
   }
 
   function drawGrowthChart(series) {
@@ -277,6 +279,21 @@ document.addEventListener('DOMContentLoaded', () => {
       else ctx.lineTo(x(i), y(s.saldo));
     });
     ctx.stroke();
+  }
+
+
+  function drawComposition(series, investido, juros, saldo) {
+    const own=document.getElementById('jc-own-bar'), intr=document.getElementById('jc-interest-bar');
+    if(!own||!intr) return;
+    const ownPct=saldo>0?Math.max(0,Math.min(100,investido/saldo*100)):100;
+    own.style.width=ownPct+'%'; intr.style.width=(100-ownPct)+'%';
+    document.getElementById('jc-own-pct').textContent=ownPct.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+    document.getElementById('jc-interest-pct').textContent=(100-ownPct).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+    const cross=series.findIndex(p=>p.saldo-p.investido>p.investido);
+    const note=document.getElementById('jc-composition-note');
+    if(note) note.textContent = cross>0
+      ? 'No mês '+cross+', os juros acumulados passam a ser maiores que tudo que você depositou. É o ponto em que o tempo começa a pesar mais que o aporte, nesta simulação.'
+      : 'Neste prazo, os juros acumulados ainda não passam o total depositado. Aumente o prazo na simulação e veja a parte dourada crescer.';
   }
 
   // Evento do botão Calcular
