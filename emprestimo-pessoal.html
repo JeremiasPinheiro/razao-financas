@@ -251,6 +251,7 @@ article p { margin: 0 0 14px; color: var(--ink); }
     <div class="eyebrow">Calculadora</div>
     <h1>Simulador de Empréstimo Pessoal</h1>
     <p>Calcule o valor das parcelas, o custo total dos juros e o Custo Efetivo Total (CET) aproximado do seu empréstimo.</p>
+      <p class="byline">Por Equipe Razão Finanças · Atualizado em 23 de dezembro de 2026</p>
   </section>
 
   <div class="grid">
@@ -367,6 +368,7 @@ article p { margin: 0 0 14px; color: var(--ink); }
       <a href="sobre.html">Quem Somos</a>
       <a href="privacidade.html">Política de Privacidade</a>
       <a href="termos.html">Termos de Uso</a>
+      <a href="mailto:contatorazaofinancas@gmail.com">Contato</a>
     </div>
     <div class="footer-bottom">
       <span>Razão — feito com HTML, CSS e JS puro.</span>
@@ -414,6 +416,12 @@ document.addEventListener('DOMContentLoaded', () => {
       calcEmprestimo();
     });
   }
+  // Recalcula enquanto digita, como nas calculadoras novas
+  document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', calcEmprestimo);
+    el.addEventListener('change', calcEmprestimo);
+  });
+
 
   calcEmprestimo();
 });

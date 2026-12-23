@@ -275,6 +275,7 @@ article.copy p.muted {
     <div class="eyebrow">Calculadora Agrícola</div>
     <h1>Simulador de CET do Crédito Rural</h1>
     <p class="lede">Descubra o custo real do financiamento da sua safra ou máquinas rurais, incluindo juros, TAC, seguros e elaboração de projeto técnico.</p>
+      <p class="byline">Por Equipe Razão Finanças · Atualizado em 23 de dezembro de 2026</p>
   </section>
 
   <main class="calc">
@@ -419,6 +420,7 @@ article.copy p.muted {
       <a href="sobre.html">Quem Somos</a>
       <a href="privacidade.html">Política de Privacidade</a>
       <a href="termos.html">Termos de Uso</a>
+      <a href="mailto:contatorazaofinancas@gmail.com">Contato</a>
     </div>
     <div class="footer-bottom">
       <span>Razão — feito com HTML, CSS e JS puro.</span>
@@ -467,6 +469,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.getElementById('btn-calcular').addEventListener('click', calcularCET);
+  // Recalcula enquanto digita, como nas calculadoras novas
+  document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', calcularCET);
+    el.addEventListener('change', calcularCET);
+  });
+
   calcularCET();
 });
 </script>

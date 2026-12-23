@@ -7,10 +7,10 @@
   <!-- Favicon para eliminar o erro 404 no console -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>R</text></svg>">
 
-  <title>Razão - Ferramentas Financeiras</title>
+  <title>Simulador de Financiamento Imobiliário SAC e Price — Razão</title>
   <link rel="canonical" href="https://razaofinancas.com.br/financiamento-imobiliario.html">
 
-  <meta name="description" content="Calculadoras e ferramentas financeiras gratuitas: juros compostos, financiamento imobiliario, conversor de moedas e simulador agrícola.">
+  <meta name="description" content="Simule o financiamento do seu imóvel nos sistemas SAC e Price: compare parcela inicial, total de juros e saldo devedor para o mesmo valor, taxa e prazo.">
   <link rel="stylesheet" href="style.css">
   
   <style></style>
@@ -63,6 +63,7 @@
     <div class="eyebrow">Calculadora</div>
     <h1>Simulador de financiamento imobiliário</h1>
     <p class="lede">Compare os sistemas SAC e Price para o mesmo imóvel e veja o impacto de cada um na parcela e no total de juros pagos.</p>
+      <p class="byline">Por Equipe Razão Finanças · Atualizado em 23 de dezembro de 2026</p>
   </section>
 
   <main class="calc">
@@ -184,6 +185,7 @@
       <a href="sobre.html">Quem Somos</a>
       <a href="privacidade.html">Política de Privacidade</a>
       <a href="termos.html">Termos de Uso</a>
+      <a href="mailto:contatorazaofinancas@gmail.com">Contato</a>
     </div>
     <div class="footer-bottom">
       <span>Razão — feito com HTML, CSS e JS puro.</span>
@@ -327,6 +329,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Cálculo inicial automático
+  // Recalcula enquanto digita, como nas calculadoras novas
+  document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', calcFinanciamento);
+    el.addEventListener('change', calcFinanciamento);
+  });
+
   calcFinanciamento();
 });
 </script>
