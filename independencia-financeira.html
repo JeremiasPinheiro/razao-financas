@@ -156,17 +156,26 @@ button.primary:hover { background: var(--brass-dark) !important; }
 /* Tabela e Resultados */
 .ledger-row { 
   display: flex; 
+  flex-wrap: wrap;
   justify-content: space-between; 
-  gap: 8px; 
+  gap: 2px 8px; 
   padding: 8px 0; 
   border-bottom: 1px dotted var(--paper-line); 
   font-size: 0.92rem; 
 }
 
+.ledger-row > span:first-child { flex: 1 1 140px; min-width: 0; }
 .ledger-row .val { 
   font-family: 'IBM Plex Mono', monospace; 
   font-variant-numeric: tabular-nums; 
   font-weight: 600; 
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: auto;
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .ledger-row.total .val { color: var(--good); font-size: 1.05rem; }
@@ -282,20 +291,20 @@ article p { margin: 0 0 14px; color: var(--ink); }
   <div class="grid">
     <div class="card">
       <h2>Seus dados</h2>
-      <label for="if-renda">Renda mensal desejada (R$)</label>
-      <input type="number" id="if-renda" value="8000" min="0" step="100">
+      <label for="if-renda">Renda mensal desejada (R$, máx. R$ 1 milhão)</label>
+      <input type="number" id="if-renda" value="8000" min="0" max="1000000" step="100">
       
       <label for="if-idadeatual">Idade atual</label>
-      <input type="number" id="if-idadeatual" value="30" min="16" step="1">
+      <input type="number" id="if-idadeatual" value="30" min="16" max="100" step="1">
       
       <label for="if-idadealvo">Idade desejada para se aposentar</label>
-      <input type="number" id="if-idadealvo" value="55" min="17" step="1">
+      <input type="number" id="if-idadealvo" value="55" min="17" max="110" step="1">
       
-      <label for="if-patrimonio">Patrimônio atual (R$)</label>
-      <input type="number" id="if-patrimonio" value="30000" min="0" step="1000">
+      <label for="if-patrimonio">Patrimônio atual (R$, máx. R$ 100 milhões)</label>
+      <input type="number" id="if-patrimonio" value="30000" min="0" max="100000000" step="1000">
       
-      <label for="if-taxa">Rendimento real estimado (% a.a. acima da inflação)</label>
-      <input type="number" id="if-taxa" value="5" min="0" step="0.1">
+      <label for="if-taxa">Rendimento real estimado (% a.a. acima da inflação, máx. 15% a.a.)</label>
+      <input type="number" id="if-taxa" value="5" min="0" max="15" step="0.1">
       
       <button type="button" class="primary" id="if-calc">Calcular</button>
     </div>
@@ -402,11 +411,11 @@ article p { margin: 0 0 14px; color: var(--ink); }
     const taxaEl = document.getElementById('if-taxa');
     if (!rendaEl || !idadeAtualEl || !idadeAlvoEl || !patrimonioEl || !taxaEl) return;
 
-    const renda = parseFloat(rendaEl.value) || 0;
-    const idadeAtual = parseFloat(idadeAtualEl.value) || 0;
-    const idadeAlvo = parseFloat(idadeAlvoEl.value) || 0;
-    const patrimonio = parseFloat(patrimonioEl.value) || 0;
-    const taxaAno = (parseFloat(taxaEl.value) || 0) / 100;
+    const renda = Math.min(1000000, Math.max(0, parseFloat(rendaEl.value) || 0));
+    const idadeAtual = Math.min(100, Math.max(0, parseFloat(idadeAtualEl.value) || 0));
+    const idadeAlvo = Math.min(110, Math.max(0, parseFloat(idadeAlvoEl.value) || 0));
+    const patrimonio = Math.min(100000000, Math.max(0, parseFloat(patrimonioEl.value) || 0));
+    const taxaAno = Math.min(15, Math.max(0, parseFloat(taxaEl.value) || 0)) / 100;
     const taxaMes = Math.pow(1 + taxaAno, 1/12) - 1;
 
     const anos = Math.max(0, idadeAlvo - idadeAtual);

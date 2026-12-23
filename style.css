@@ -330,8 +330,9 @@ button[type="submit"]:hover {
 
 .ledger-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
+  gap: 2px 8px;
   padding: 8px 0;
   border-bottom: 1px dotted var(--paper-line);
   font-size: 0.92rem;
@@ -340,11 +341,13 @@ button[type="submit"]:hover {
 .ledger-row .label {
   color: var(--ink-soft);
   white-space: normal;
+  flex: 1 1 140px;
+  min-width: 0;
 }
 
 .ledger-row .fill {
-  flex: 1;
-  min-width: 16px;
+  flex: 1 1 16px;
+  min-width: 0;
   border-bottom: 1px dotted var(--paper-line);
   transform: translateY(-4px);
   opacity: 0;
@@ -355,7 +358,12 @@ button[type="submit"]:hover {
   font-family: 'IBM Plex Mono', monospace;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-  white-space: nowrap;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .ledger-row.total .val {

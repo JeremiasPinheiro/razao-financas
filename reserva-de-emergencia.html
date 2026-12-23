@@ -92,8 +92,8 @@
       <h2>Seus números</h2>
       <p class="sub">Informe o custo de vida essencial e quanto consegue guardar por mês. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
 
-      <label for="re-custo">Custo de vida mensal essencial (R$)</label>
-      <input type="number" id="re-custo" value="3000" min="0" step="50">
+      <label for="re-custo">Custo de vida mensal essencial (R$, máx. R$ 1 milhão)</label>
+      <input type="number" id="re-custo" value="3000" min="0" max="1000000" step="50">
 
       <label for="re-perfil">Seu perfil de renda</label>
       <select id="re-perfil">
@@ -103,17 +103,17 @@
         <option value="custom">Outro, eu defino os meses</option>
       </select>
 
-      <label for="re-meses">Meses de cobertura da reserva</label>
-      <input type="number" id="re-meses" value="6" min="0" step="1">
+      <label for="re-meses">Meses de cobertura da reserva (máx. 60)</label>
+      <input type="number" id="re-meses" value="6" min="0" max="60" step="1">
 
-      <label for="re-guardado">Quanto você já tem guardado para isso (R$)</label>
-      <input type="number" id="re-guardado" value="2000" min="0" step="50">
+      <label for="re-guardado">Quanto você já tem guardado para isso (R$, máx. R$ 10 milhões)</label>
+      <input type="number" id="re-guardado" value="2000" min="0" max="10000000" step="50">
 
-      <label for="re-aporte">Quanto consegue guardar por mês (R$)</label>
-      <input type="number" id="re-aporte" value="500" min="0" step="10">
+      <label for="re-aporte">Quanto consegue guardar por mês (R$, máx. R$ 1 milhão)</label>
+      <input type="number" id="re-aporte" value="500" min="0" max="1000000" step="10">
 
-      <label for="re-rendimento">Rendimento estimado da reserva (% ao mês)</label>
-      <input type="number" id="re-rendimento" value="0.8" min="0" step="0.1">
+      <label for="re-rendimento">Rendimento estimado da reserva (% ao mês, máx. 2% a.m.)</label>
+      <input type="number" id="re-rendimento" value="0.8" min="0" max="2" step="0.1">
 
       <button type="button" class="primary" id="re-calc">Calcular minha reserva</button>
     </div>
@@ -217,7 +217,11 @@
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+(function () {
+  var calculadoraIniciada = false;
+  function iniciarCalculadora() {
+    if (calculadoraIniciada || !document.getElementById('re-custo')) return;
+    calculadoraIniciada = true;
   const footYearEl = document.getElementById('footYear');
   if (footYearEl) {
     footYearEl.textContent = new Date().getFullYear();
@@ -254,11 +258,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function calcular() {
-    const custo = Math.max(0, numero('re-custo'));
-    const cobertura = Math.max(0, numero('re-meses'));
-    const guardado = Math.max(0, numero('re-guardado'));
-    const aporte = Math.max(0, numero('re-aporte'));
-    const taxa = Math.max(0, numero('re-rendimento')) / 100;
+    const custo = Math.min(1000000, Math.max(0, numero('re-custo')));
+    const cobertura = Math.min(60, Math.max(0, numero('re-meses')));
+    const guardado = Math.min(10000000, Math.max(0, numero('re-guardado')));
+    const aporte = Math.min(1000000, Math.max(0, numero('re-aporte')));
+    const taxa = Math.min(2, Math.max(0, numero('re-rendimento'))) / 100;
 
     const meta = arredondar(custo * cobertura);
     const falta = arredondar(Math.max(0, meta - guardado));
@@ -309,7 +313,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btn) btn.addEventListener('click', calcular);
 
   calcular();
-});
+  }
+  iniciarCalculadora();
+  document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  if (window.addEventListener) window.addEventListener('load', iniciarCalculadora);
+})();
 </script>
 <script>
 /* Menu agrupado: um painel por vez, fecha ao clicar fora e com Esc.
