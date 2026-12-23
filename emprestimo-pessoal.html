@@ -372,6 +372,13 @@ article p { margin: 0 0 14px; color: var(--ink); }
 
         <p>Se o empréstimo é para quitar o cartão, compare antes os caminhos no guia <a href="artigo-divida-cartao-credito.html">como sair da dívida do cartão de crédito</a>, que mostra quando trocar a dívida compensa.</p>
         <p>Quem já tem financiamento imobiliário pode reduzir a parcela sem novo empréstimo, como mostra <a href="artigo-portabilidade-financiamento.html">portabilidade de financiamento passo a passo</a>.</p>
+    <h2>Fontes oficiais</h2>
+    <p>Confira as regras e os valores vigentes nas fontes oficiais abaixo. Esta página é uma simulação educativa e não substitui a conferência da norma atualizada nem a orientação de um profissional.</p>
+    <ul>
+      <li><a href="https://www.bcb.gov.br/estabilidadefinanceira/txjuros">Banco Central — taxas de juros de operações de crédito</a>: taxas médias divulgadas por modalidade.</li>
+      <li><a href="https://www.bcb.gov.br/meubc/faqs/s/taxas-de-juros">Banco Central — Meu BC, taxas de juros</a>: orientação oficial sobre taxas e custo do crédito.</li>
+    </ul>
+
     <h2>Perguntas frequentes</h2>
     <h3>Por que a parcela é fixa, mas os juros de cada mês diminuem?</h3>
     <p>Porque os juros incidem sobre o saldo devedor, que cai a cada pagamento. Na Tabela Price, a parcela constante é composta por uma parte crescente de amortização e uma parte decrescente de juros, como mostrou o exemplo mês a mês.</p>
@@ -405,7 +412,10 @@ article p { margin: 0 0 14px; color: var(--ink); }
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+/* Inicializa mesmo se o script rodar depois do DOMContentLoaded
+   (ex.: prévia embutida), senão a calculadora nunca calcula. */
+(function () {
+  function iniciarCalculadora() {
   const footYearEl = document.getElementById('footYear');
   if (footYearEl) {
     footYearEl.textContent = new Date().getFullYear();
@@ -451,7 +461,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   calcEmprestimo();
-});
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  } else {
+    iniciarCalculadora();
+  }
+})();
 </script>
 <script>
 /* Menu agrupado: um painel por vez, fecha ao clicar fora e com Esc.

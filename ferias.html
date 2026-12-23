@@ -182,6 +182,14 @@
     <h2>Limitações desta calculadora</h2>
     <p>Esta é uma estimativa educativa com as tabelas de INSS e IRRF de 2026 e a redução do Imposto de Renda da Lei 15.270/2025, nos mesmos critérios da nossa calculadora de salário líquido. A média de variáveis é a informada por você; a empresa apura a média oficial com os valores efetivamente pagos no período aquisitivo, e pequenas diferenças de arredondamento e de apuração são normais. A calculadora não verifica se o seu direito é de 30, 24, 18 ou 12 dias por causa de faltas, nem se os dias vendidos respeitam o limite de um terço do seu direito total além do teto de 10 dias e da soma máxima de 30 dias: informe os dias conforme o seu direito real. Férias coletivas, férias em dobro por atraso da concessão, adiantamento da primeira parcela do décimo terceiro junto com as férias, pensão alimentícia judicial, empréstimos consignados e outros descontos autorizados podem alterar o líquido e não são calculados automaticamente aqui. Trabalhadores domésticos, rurais, avulsos, intermitentes e servidores públicos têm regras próprias que podem diferir. As tabelas mudam com reajustes do salário mínimo e alterações na legislação, então confira o ano das tabelas antes de comparar com recibos antigos.</p>
     <p>O valor oficial é sempre o do recibo de férias e do demonstrativo de pagamento da empresa. Se encontrar diferença relevante, peça ao departamento pessoal a memória de cálculo, com a média de variáveis utilizada, os dias de direito e a separação entre férias gozadas, terço, abono e terço do abono; a maioria das divergências se resolve nessa conferência. Para planejar o uso do dinheiro, combine o resultado com a <a href="juros-compostos.html">calculadora de juros compostos</a> para ver quanto o terço renderia se fosse guardado, e evite antecipar férias ou décimo terceiro no banco sem comparar o custo na <a href="emprestimo-pessoal.html">calculadora de empréstimo pessoal</a>, porque a antecipação cobra juros sobre um valor que você receberia de graça em poucas semanas. Outros guias estão na página de <a href="artigos.html">artigos e guias financeiros</a>.</p>
+    <h2>Fontes oficiais</h2>
+    <p>Confira as regras e os valores vigentes nas fontes oficiais abaixo. Esta página é uma simulação educativa e não substitui a conferência da norma atualizada nem a orientação de um profissional.</p>
+    <ul>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm">Planalto — Consolidação das Leis do Trabalho (Decreto-Lei nº 5.452/1943)</a>: regras trabalhistas, férias, aviso prévio e rescisão.</li>
+      <li><a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal">INSS — tabela de contribuição mensal</a>: faixas e teto de contribuição vigentes.</li>
+      <li><a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/exemplos-de-aplicacao-da-lei-15-270-2025">Receita Federal — exemplos de aplicação da Lei 15.270/2025</a>: redução do IRRF mensal e desconto simplificado.</li>
+    </ul>
+
 
     <h2>Perguntas frequentes</h2>
     <h3>Quanto recebo de férias com salário de R$ 3.000?</h3>
@@ -213,7 +221,10 @@
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+/* Inicializa mesmo se o script rodar depois do DOMContentLoaded
+   (ex.: prévia embutida), senão a calculadora nunca calcula. */
+(function () {
+  function iniciarCalculadora() {
   const footYearEl = document.getElementById('footYear');
   if (footYearEl) {
     footYearEl.textContent = new Date().getFullYear();
@@ -325,7 +336,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btn) btn.addEventListener('click', calcular);
 
   calcular();
-});
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  } else {
+    iniciarCalculadora();
+  }
+})();
 </script>
 <script>
 /* Menu agrupado: um painel por vez, fecha ao clicar fora e com Esc.

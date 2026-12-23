@@ -204,7 +204,10 @@
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+/* Inicializa mesmo se o script rodar depois do DOMContentLoaded
+   (ex.: prévia embutida), senão a calculadora nunca calcula. */
+(function () {
+  function iniciarCalculadora() {
 
   // Atualiza o ano do rodapé
   const footYearEl = document.getElementById('footYear');
@@ -339,7 +342,13 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   calcJurosCompostos();
-});
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarCalculadora);
+  } else {
+    iniciarCalculadora();
+  }
+})();
 </script>
 <script>
 /* Menu agrupado: um painel por vez, fecha ao clicar fora e com Esc.
