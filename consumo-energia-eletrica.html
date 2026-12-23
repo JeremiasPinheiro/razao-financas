@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+<title>Calculadora de Consumo de Energia Elétrica — Conta de Luz por Aparelho — Razão</title>
+<link rel="canonical" href="https://razaofinancas.com.br/consumo-energia-eletrica.html">
+<meta name="description" content="Calcule quantos kWh cada aparelho da sua casa consome, quanto isso custa na conta de luz com bandeira tarifária e custo de disponibilidade, e descubra o maior vilão do consumo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Código do Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="top">
+      <a href="/" class="brand">
+      <span class="mark">R</span>
+      <span class="tag">Razão · ferramentas financeiras</span>
+    </a>
+    <nav class="sitenav">
+        <a href="/">Início</a>
+        <a href="juros-compostos.html">Juros compostos</a>
+        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+        <a href="financiamento-trator.html">Financiamento Trator</a>
+        <a href="cet-credito-rural.html">CET Crédito Rural</a>
+        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+        <a href="amortizacao-extra.html">Amortização Extra</a>
+        <a href="emprestimo-pessoal.html">Empréstimo</a>
+        <a href="independencia-financeira.html">Independência Financeira</a>
+        <a href="reserva-de-emergencia.html">Reserva de Emergência</a>
+        <a href="energia-solar.html">Energia Solar</a>
+        <a href="consumo-energia-eletrica.html" class="active" aria-current="page">Conta de Luz</a>
+        <a href="preco-medio.html">Preço Médio</a>
+        <a href="salario-liquido.html">Salário Líquido</a>
+        <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
+        <a href="decimo-terceiro.html">Décimo Terceiro</a>
+        <a href="ferias.html">Férias</a>
+        <a href="consorcio.html">Consórcio</a>
+        <a href="seguro-desemprego.html">Seguro-Desemprego</a>
+        <a href="horas-extras.html">Horas Extras</a>
+        <a href="clt-vs-pj.html">CLT vs PJ</a>
+        <a href="juros-cartao-credito.html">Juros do Cartão</a>
+        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+        <a href="conversor-moedas.html">Conversor de Moedas</a>
+        <a href="cripto-imposto.html">Cripto Imposto</a>
+        <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <a href="artigos.html">Artigos</a>
+      
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Calculadora · Economia doméstica</div>
+    <h1>Quanto cada aparelho gasta? Calcule o consumo e a conta de luz</h1>
+    <p class="lede">Informe a potência, as horas de uso e a tarifa da sua conta: a calculadora mostra quantos kWh cada aparelho consome por mês, quanto isso custa com a bandeira tarifária e o custo de disponibilidade, e qual é o maior vilão da sua conta de luz.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Sua tarifa e seus aparelhos</h2>
+      <p class="sub">Em cada aparelho, os quatro campos são: potência em watts, horas por dia, dias por mês e quantidade. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
+
+      <label for="ce-tarifa">Tarifa da sua conta (R$ por kWh, com impostos)</label>
+      <input type="number" id="ce-tarifa" value="0.90" min="0" step="0.01">
+
+      <label for="ce-bandeira">Bandeira tarifária do mês</label>
+      <select id="ce-bandeira">
+        <option value="0" selected>Verde, sem adicional</option>
+        <option value="1.885">Amarela, R$ 1,885 a cada 100 kWh</option>
+        <option value="4.463">Vermelha patamar 1, R$ 4,463 a cada 100 kWh</option>
+        <option value="7.877">Vermelha patamar 2, R$ 7,877 a cada 100 kWh</option>
+        <option value="custom">Outro valor, eu informo abaixo</option>
+      </select>
+
+      <label for="ce-bandeira-valor">Adicional da bandeira (R$ a cada 100 kWh, sem tributos)</label>
+      <input type="number" id="ce-bandeira-valor" value="0" min="0" step="0.001">
+
+      <label for="ce-impostos">Impostos por dentro da conta, ICMS, PIS e COFINS (%)</label>
+      <input type="number" id="ce-impostos" value="25" min="0" max="90" step="1">
+
+      <label for="ce-ligacao">Tipo de ligação da sua casa</label>
+      <select id="ce-ligacao">
+        <option value="30">Monofásica, mínimo de 30 kWh</option>
+        <option value="50" selected>Bifásica, mínimo de 50 kWh</option>
+        <option value="100">Trifásica, mínimo de 100 kWh</option>
+      </select>
+
+      <label for="ce-iluminacao">Taxa de iluminação pública da sua cidade (R$ por mês)</label>
+      <input type="number" id="ce-iluminacao" value="0" min="0" step="1">
+
+      <label>Chuveiro elétrico</label>
+      <div class="row-inline">
+        <div><input type="number" id="ce-a0-w" value="5500" min="0" step="1" aria-label="Chuveiro elétrico: potência em watts"></div>
+        <div><input type="number" id="ce-a0-h" value="0.5" min="0" step="0.25" aria-label="Chuveiro elétrico: horas por dia"></div>
+        <div><input type="number" id="ce-a0-d" value="30" min="0" step="1" aria-label="Chuveiro elétrico: dias por mês"></div>
+        <div><input type="number" id="ce-a0-q" value="1" min="0" step="1" aria-label="Chuveiro elétrico: quantidade"></div>
+      </div>
+      <label>Ar-condicionado</label>
+      <div class="row-inline">
+        <div><input type="number" id="ce-a1-w" value="1200" min="0" step="1" aria-label="Ar-condicionado: potência em watts"></div>
+        <div><input type="number" id="ce-a1-h" value="8" min="0" step="0.25" aria-label="Ar-condicionado: horas por dia"></div>
+        <div><input type="number" id="ce-a1-d" value="30" min="0" step="1" aria-label="Ar-condicionado: dias por mês"></div>
+        <div><input type="number" id="ce-a1-q" value="1" min="0" step="1" aria-label="Ar-condicionado: quantidade"></div>
+      </div>
+      <label>Geladeira (horas efetivas)</label>
+      <div class="row-inline">
+        <div><input type="number" id="ce-a2-w" value="150" min="0" step="1" aria-label="Geladeira (horas efetivas): potência em watts"></div>
+        <div><input type="number" id="ce-a2-h" value="10" min="0" step="0.25" aria-label="Geladeira (horas efetivas): horas por dia"></div>
+        <div><input type="number" id="ce-a2-d" value="30" min="0" step="1" aria-label="Geladeira (horas efetivas): dias por mês"></div>
+        <div><input type="number" id="ce-a2-q" value="1" min="0" step="1" aria-label="Geladeira (horas efetivas): quantidade"></div>
+      </div>
+      <label>Máquina de lavar</label>
+      <div class="row-inline">
+        <div><input type="number" id="ce-a3-w" value="500" min="0" step="1" aria-label="Máquina de lavar: potência em watts"></div>
+        <div><input type="number" id="ce-a3-h" value="1" min="0" step="0.25" aria-label="Máquina de lavar: horas por dia"></div>
+        <div><input type="number" id="ce-a3-d" value="12" min="0" step="1" aria-label="Máquina de lavar: dias por mês"></div>
+        <div><input type="number" id="ce-a3-q" value="1" min="0" step="1" aria-label="Máquina de lavar: quantidade"></div>
+      </div>
+      <label>TV</label>
+      <div class="row-inline">
+        <div><input type="number" id="ce-a4-w" value="100" min="0" step="1" aria-label="TV: potência em watts"></div>
+        <div><input type="number" id="ce-a4-h" value="5" min="0" step="0.25" aria-label="TV: horas por dia"></div>
+        <div><input type="number" id="ce-a4-d" value="30" min="0" step="1" aria-label="TV: dias por mês"></div>
+        <div><input type="number" id="ce-a4-q" value="1" min="0" step="1" aria-label="TV: quantidade"></div>
+      </div>
+      <label>Lâmpada LED</label>
+      <div class="row-inline">
+        <div><input type="number" id="ce-a5-w" value="9" min="0" step="1" aria-label="Lâmpada LED: potência em watts"></div>
+        <div><input type="number" id="ce-a5-h" value="6" min="0" step="0.25" aria-label="Lâmpada LED: horas por dia"></div>
+        <div><input type="number" id="ce-a5-d" value="30" min="0" step="1" aria-label="Lâmpada LED: dias por mês"></div>
+        <div><input type="number" id="ce-a5-q" value="5" min="0" step="1" aria-label="Lâmpada LED: quantidade"></div>
+      </div>
+      <label>Ventilador</label>
+      <div class="row-inline">
+        <div><input type="number" id="ce-a6-w" value="75" min="0" step="1" aria-label="Ventilador: potência em watts"></div>
+        <div><input type="number" id="ce-a6-h" value="8" min="0" step="0.25" aria-label="Ventilador: horas por dia"></div>
+        <div><input type="number" id="ce-a6-d" value="30" min="0" step="1" aria-label="Ventilador: dias por mês"></div>
+        <div><input type="number" id="ce-a6-q" value="1" min="0" step="1" aria-label="Ventilador: quantidade"></div>
+      </div>
+      <label>Computador</label>
+      <div class="row-inline">
+        <div><input type="number" id="ce-a7-w" value="200" min="0" step="1" aria-label="Computador: potência em watts"></div>
+        <div><input type="number" id="ce-a7-h" value="6" min="0" step="0.25" aria-label="Computador: horas por dia"></div>
+        <div><input type="number" id="ce-a7-d" value="22" min="0" step="1" aria-label="Computador: dias por mês"></div>
+        <div><input type="number" id="ce-a7-q" value="1" min="0" step="1" aria-label="Computador: quantidade"></div>
+      </div>
+      <label>Micro-ondas</label>
+      <div class="row-inline">
+        <div><input type="number" id="ce-a8-w" value="1200" min="0" step="1" aria-label="Micro-ondas: potência em watts"></div>
+        <div><input type="number" id="ce-a8-h" value="0.25" min="0" step="0.25" aria-label="Micro-ondas: horas por dia"></div>
+        <div><input type="number" id="ce-a8-d" value="30" min="0" step="1" aria-label="Micro-ondas: dias por mês"></div>
+        <div><input type="number" id="ce-a8-q" value="1" min="0" step="1" aria-label="Micro-ondas: quantidade"></div>
+      </div>
+      <label>Ferro de passar</label>
+      <div class="row-inline">
+        <div><input type="number" id="ce-a9-w" value="1000" min="0" step="1" aria-label="Ferro de passar: potência em watts"></div>
+        <div><input type="number" id="ce-a9-h" value="0.5" min="0" step="0.25" aria-label="Ferro de passar: horas por dia"></div>
+        <div><input type="number" id="ce-a9-d" value="8" min="0" step="1" aria-label="Ferro de passar: dias por mês"></div>
+        <div><input type="number" id="ce-a9-q" value="1" min="0" step="1" aria-label="Ferro de passar: quantidade"></div>
+      </div>
+
+      <label for="ce-custom-nome">Aparelho personalizado, nome</label>
+      <input type="text" id="ce-custom-nome" value="Personalizado" maxlength="24">
+      <div class="row-inline">
+        <div><input type="number" id="ce-custom-w" value="1000" min="0" step="1" aria-label="Aparelho personalizado: potência em watts"></div>
+        <div><input type="number" id="ce-custom-h" value="1" min="0" step="0.25" aria-label="Aparelho personalizado: horas por dia"></div>
+        <div><input type="number" id="ce-custom-d" value="30" min="0" step="1" aria-label="Aparelho personalizado: dias por mês"></div>
+        <div><input type="number" id="ce-custom-q" value="0" min="0" step="1" aria-label="Aparelho personalizado: quantidade"></div>
+      </div>
+      <p class="hint">O aparelho personalizado só entra na conta quando a quantidade for maior que zero. Para tirar qualquer aparelho da lista, coloque a quantidade em zero.</p>
+
+      <button type="button" class="primary" id="ce-calc">Calcular minha conta de luz</button>
+    </div>
+
+    <div class="ledger">
+      <h2>Sua conta estimada</h2>
+      <div class="ledger-row"><span class="label">Consumo total dos aparelhos</span><span class="fill"></span><span class="val" id="ce-r-consumo">—</span></div>
+      <div class="ledger-row"><span class="label">Consumo faturável, com o mínimo</span><span class="fill"></span><span class="val" id="ce-r-faturavel">—</span></div>
+      <div class="ledger-row"><span class="label">Custo da energia</span><span class="fill"></span><span class="val" id="ce-r-energia">—</span></div>
+      <div class="ledger-row cost"><span class="label">Adicional da bandeira, com impostos</span><span class="fill"></span><span class="val" id="ce-r-bandeira">—</span></div>
+      <div class="ledger-row"><span class="label">Iluminação pública informada</span><span class="fill"></span><span class="val" id="ce-r-iluminacao">—</span></div>
+      <div class="ledger-row total"><span class="label">Conta estimada do mês</span><span class="fill"></span><span class="val" id="ce-r-conta">—</span></div>
+      <div class="ledger-row"><span class="label">Custo por dia</span><span class="fill"></span><span class="val" id="ce-r-dia">—</span></div>
+      <div class="ledger-row"><span class="label">Custo em 12 meses iguais</span><span class="fill"></span><span class="val" id="ce-r-ano">—</span></div>
+      <div class="ledger-row cost"><span class="label">Maior vilão do consumo</span><span class="fill"></span><span class="val" id="ce-r-vilao">—</span></div>
+      <div class="ledger-row"><span class="label">Parte do maior vilão</span><span class="fill"></span><span class="val" id="ce-r-vilao-pct">—</span></div>
+      <div class="ledger-row"><span class="label">Custo do maior vilão no mês</span><span class="fill"></span><span class="val" id="ce-r-vilao-custo">—</span></div>
+      <div class="ledger-row"><span class="label">Tarifa efetiva final da conta</span><span class="fill"></span><span class="val" id="ce-r-efetiva">—</span></div>
+      <p class="muted nota-fixa">A tarifa informada já deve estar com impostos, como sai da divisão do valor da conta pelos kWh da fatura. O adicional da bandeira publicado pela ANEEL vem sem tributos, por isso a calculadora divide esse adicional por 1 menos o percentual de impostos informado, porque ICMS, PIS e COFINS são cobrados por dentro. Se a sua tarifa já inclui a bandeira do mês, deixe a bandeira em verde para não contar duas vezes. O consumo faturável nunca fica abaixo do custo de disponibilidade da ligação, 30, 50 ou 100 kWh. É uma estimativa: aparelhos com compressor ou termostato, como geladeira e ar-condicionado, não trabalham na potência máxima o tempo todo.</p>
+      <div class="table-wrap">
+        <table class="mini">
+          <thead><tr><th>Aparelho</th><th>kWh/mês</th><th>Custo/mês</th><th>Parte</th></tr></thead>
+          <tbody id="ce-tabela"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <article class="copy">
+    <h2>Conta de luz por aparelho: o que esta calculadora responde</h2>
+    <p>Quando a conta de luz vem alta, a pergunta que importa não é só quanto veio, e sim quem gastou. Foi o chuveiro, o ar-condicionado, a geladeira velha, ou um pouco de cada um? Esta calculadora monta a conta aparelho por aparelho: você informa a potência em watts, quantas horas por dia cada um fica ligado, quantos dias por mês e a quantidade, e ela devolve o consumo em kWh e o custo em reais de cada um, o total do mês e do ano, e o nome do maior vilão, com a fatia dele no consumo. Com esse mapa na mão, economizar deixa de ser chute: você ataca primeiro onde o dinheiro realmente está indo, em vez de desligar lâmpada LED enquanto o ar-condicionado trabalha oito horas por dia.</p>
+    <p>A conta de luz parece um mistério, mas ela é só uma multiplicação com alguns acréscimos. A distribuidora mede quantos quilowatts-hora a sua casa consumiu no mês e cobra um preço por cada um. Sobre esse consumo pode incidir o adicional da bandeira tarifária, que sinaliza o custo de gerar energia naquele mês. Dentro do preço final estão os impostos, ICMS do estado e PIS e COFINS federais, cobrados por dentro, ou seja, embutidos no valor que você paga. E existe um mínimo faturável, o custo de disponibilidade, que você paga mesmo consumindo pouco. Esta página separa essas peças para você entender a fatura e conferir se o valor cobrado faz sentido.</p>
+    <p class="muted">Por Equipe Razão Finanças · Atualizado em 23 de dezembro de 2026 · Estimativa educativa com valores editáveis. Confira sempre a tarifa e a bandeira na sua fatura e nos canais da ANEEL e da sua distribuidora.</p>
+
+    <h2>Como usar a calculadora, campo a campo</h2>
+    <p><strong>Tarifa em R$ por kWh, com impostos.</strong> É o preço efetivo da energia na sua casa. A forma simples de achar é pegar uma fatura recente, dividir o valor total da conta pelo consumo em kWh do mesmo mês e informar o resultado. É uma aproximação declarada, porque a fatura mistura itens fixos como a iluminação pública, mas funciona bem para estimar o custo de cada aparelho. O campo vem com R$ 0,90, uma referência editável: a tarifa varia muito entre distribuidoras e estados, então ajuste para a sua. Quem quiser mais precisão pode somar as linhas de consumo da fatura, normalmente divididas em tarifa de energia e tarifa de uso do sistema de distribuição, e dividir pelos kWh.</p>
+    <p><strong>Bandeira tarifária do mês.</strong> Escolha a bandeira vigente, anunciada todo mês pela ANEEL e impressa na fatura. Os valores de referência desta página são os vigentes conferidos em dezembro de 2026, quando a bandeira estava verde, sem adicional: amarela de R$ 1,885 a cada 100 kWh, vermelha patamar 1 de R$ 4,463 e vermelha patamar 2 de R$ 7,877, todos sem tributos. Ao escolher a bandeira, o campo do adicional é preenchido e continua editável, porque a ANEEL pode atualizar os valores. Atenção a um detalhe: se você calculou a tarifa dividindo uma conta que já tinha bandeira vermelha, o adicional já está dentro da tarifa; nesse caso deixe a bandeira em verde aqui, para não contar duas vezes.</p>
+    <p><strong>Impostos por dentro.</strong> O adicional da bandeira publicado pela ANEEL vem sem tributos, mas na sua fatura ele chega com ICMS, PIS e COFINS embutidos. Como esses impostos são cobrados por dentro, o acréscimo final não é o adicional vezes 1 mais o imposto, e sim o adicional dividido por 1 menos o percentual de impostos. Com 25% de impostos, por exemplo, cada R$ 0,75 de bandeira sem tributo vira R$ 1,00 na conta. O campo vem com 25%, uma referência editável: a alíquota de ICMS sobre energia varia por estado e por faixa de consumo, então ajuste se você souber a sua. <strong>Tipo de ligação.</strong> Define o custo de disponibilidade, o mínimo faturável: 30 kWh na monofásica, 50 kWh na bifásica e 100 kWh na trifásica. Se os aparelhos somarem menos que o mínimo, a conta é calculada sobre o mínimo. <strong>Iluminação pública.</strong> É a taxa municipal que vem na fatura, varia por cidade e muitas vezes por faixa de consumo; informe o valor da sua conta, ou deixe zero para ver só o custo da energia.</p>
+    <p><strong>Aparelhos.</strong> Cada linha tem quatro campos, nesta ordem: potência em watts, horas de uso por dia, dias de uso por mês e quantidade. A potência vem na etiqueta do aparelho, no manual ou na etiqueta de eficiência do Inmetro; os valores que já vêm preenchidos são potências típicas de mercado, edite para os seus. As horas são o tempo real de uso: um chuveiro de 5.500 W usado meia hora por dia entra como 0,5 hora. Para geladeira, use horas efetivas de compressor, não 24 horas, porque ela liga e desliga para manter a temperatura; o campo já vem com 10 horas efetivas como referência, e a etiqueta Procel, que informa o consumo em kWh por mês, é a melhor conferência. Para tirar um aparelho da conta, coloque a quantidade em zero. E há uma linha de aparelho personalizado, com nome editável, para o que não está na lista: aquecedor, bomba de piscina, carregador de carro elétrico, o que for.</p>
+
+    <h2>A fórmula do consumo, passo a passo</h2>
+    <p>O consumo de cada aparelho segue uma fórmula só: <strong>kWh por mês igual a potência em watts, vezes horas por dia, vezes dias por mês, vezes quantidade, dividido por 1.000</strong>. A divisão por mil transforma watts em quilowatts, e multiplicar pelas horas transforma potência em energia, que é o que a distribuidora mede e cobra. Um chuveiro elétrico de 5.500 W ligado meia hora por dia durante 30 dias consome 5.500 vezes 0,5 vezes 30 dividido por 1.000, igual a 82,5 kWh no mês. A R$ 0,90 por kWh, são R$ 74,25 por mês só de banho, sem bandeira. É por isso que chuveiro elétrico aparece sempre entre os vilões: a potência é enorme, mesmo que o uso seja curto.</p>
+    <p>Some os kWh de todos os aparelhos e você tem o consumo total estimado da casa. O <strong>consumo faturável</strong> é o maior valor entre esse total e o custo de disponibilidade da ligação. O <strong>custo da energia</strong> é o consumo faturável vezes a tarifa informada. O <strong>adicional da bandeira</strong> é o consumo faturável vezes o adicional por kWh da bandeira, dividido por 1 menos o percentual de impostos, porque o valor da ANEEL vem sem tributos e a cobrança é por dentro. A <strong>conta estimada</strong> soma energia, bandeira e iluminação pública informada. O custo por dia é a conta dividida por 30, e o custo em 12 meses é a conta vezes 12, supondo meses iguais, o que serve para dimensionar o gasto anual, não para prever o verão. O <strong>maior vilão</strong> é o aparelho com mais kWh, e a parte dele é o consumo dele dividido pelo total. A tarifa efetiva final é a conta estimada dividida pelo consumo faturável, útil para comparar com a tarifa que você informou e ver quanto bandeira e taxas pesam.</p>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Aparelho</th><th>Potência</th><th>Uso no exemplo</th><th>kWh/mês</th><th>Custo/mês</th></tr></thead>
+        <tbody>
+          <tr><td>Ar-condicionado</td><td>1.200 W</td><td>8 h/dia, 30 dias</td><td>288,0</td><td>R$ 259,20</td></tr>
+          <tr><td>Chuveiro elétrico</td><td>5.500 W</td><td>0,5 h/dia, 30 dias</td><td>82,5</td><td>R$ 74,25</td></tr>
+          <tr><td>Geladeira</td><td>150 W</td><td>10 h efetivas/dia, 30 dias</td><td>45,0</td><td>R$ 40,50</td></tr>
+          <tr><td>Computador</td><td>200 W</td><td>6 h/dia, 22 dias</td><td>26,4</td><td>R$ 23,76</td></tr>
+          <tr><td>Ventilador</td><td>75 W</td><td>8 h/dia, 30 dias</td><td>18,0</td><td>R$ 16,20</td></tr>
+          <tr><td>TV</td><td>100 W</td><td>5 h/dia, 30 dias</td><td>15,0</td><td>R$ 13,50</td></tr>
+          <tr><td>Micro-ondas</td><td>1.200 W</td><td>0,25 h/dia, 30 dias</td><td>9,0</td><td>R$ 8,10</td></tr>
+          <tr><td>5 lâmpadas LED</td><td>9 W cada</td><td>6 h/dia, 30 dias</td><td>8,1</td><td>R$ 7,29</td></tr>
+          <tr><td>Máquina de lavar</td><td>500 W</td><td>1 h/dia, 12 dias</td><td>6,0</td><td>R$ 5,40</td></tr>
+          <tr><td>Ferro de passar</td><td>1.000 W</td><td>0,5 h/dia, 8 dias</td><td>4,0</td><td>R$ 3,60</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A tabela usa tarifa de R$ 0,90 por kWh e bandeira verde. A leitura que importa: potência alta com pouco uso, como micro-ondas e ferro, pesa menos que potência média com uso longo, como ar-condicionado e geladeira. E iluminação LED, que muita gente trata como vilã, custa centavos por dia: trocar lâmpada ajuda, mas quem decide a conta é o aparelho que esquenta ou esfria, chuveiro, ar-condicionado, aquecedor, forno elétrico e secadora.</p>
+
+    <h2>Exemplo completo resolvido</h2>
+    <p>Imagine a casa da tabela acima, com todos aqueles aparelhos e usos. Somando os consumos, são 502 kWh no mês. A ligação é bifásica, mínimo de 50 kWh, então o consumo faturável é os próprios 502 kWh. Com tarifa de R$ 0,90 por kWh, o custo da energia é 502 vezes R$ 0,90, igual a R$ 451,80. Em bandeira verde, sem adicional e sem iluminação pública informada, a conta estimada é R$ 451,80, ou R$ 15,06 por dia e R$ 5.421,60 em doze meses iguais. O maior vilão é o ar-condicionado, com 288 kWh, 57,4% do consumo e R$ 259,20 do total: mais da metade da conta é um aparelho só. Reduzir o ar de oito para seis horas por dia cortaria 72 kWh e cerca de R$ 64,80 por mês, mais do que zerar TV, ventilador, micro-ondas, lâmpadas, máquina e ferro juntos.</p>
+    <p>Agora a mesma casa em bandeira vermelha patamar 2, adicional de R$ 7,877 a cada 100 kWh sem tributos. O adicional bruto é 502 vezes R$ 0,07877, igual a R$ 39,54. Com impostos de 25% por dentro, divide-se por 0,75 e o acréscimo na fatura vira R$ 52,72, levando a conta a R$ 504,52. Na bandeira amarela, o acréscimo seria R$ 12,62, e na vermelha patamar 1, R$ 29,87, sempre com os mesmos 25% de impostos. É por isso que mês de bandeira vermelha assusta: o adicional incide sobre cada kWh consumido, então quem consome muito paga muito mais pelo mesmo sinal de escassez. E um caso de borda: uma casa que some só 20 kWh de aparelhos, em ligação bifásica, paga pelo mínimo de 50 kWh, ou seja, R$ 45,00 de energia à tarifa de R$ 0,90, mesmo tendo consumido menos da metade disso. Casa de temporada e imóvel vazio pagam esse mínimo todo mês, mais a iluminação pública.</p>
+    <p>Com o mapa pronto, o próximo passo natural é decidir o que fazer com os vilões. Se o consumo é alto e constante, vale simular na nossa <a href="energia-solar.html">calculadora de energia solar</a> se gerar a própria energia se paga, já descontando Fio B e tarifa mínima. Se a conta aperta o orçamento, o valor mensal dela entra no custo de vida essencial da <a href="reserva-de-emergencia.html">calculadora de reserva de emergência</a>. E trocar aparelho velho por um eficiente é uma compra que se avalia como investimento: compare o preço com a economia mensal usando a <a href="juros-compostos.html">calculadora de juros compostos</a> para o dinheiro que sobra.</p>
+
+    <h2>As bandeiras tarifárias, explicadas</h2>
+    <p>As bandeiras são um sinal de preço criado pela ANEEL para mostrar, mês a mês, quanto custa gerar a energia que o país consome. Na bandeira verde, as condições de geração são favoráveis, geralmente com reservatórios cheios, e não há adicional. Na amarela, as condições são menos favoráveis e entra um adicional pequeno por kWh. Nas vermelhas, patamares 1 e 2, a geração está mais cara, com acionamento de termelétricas, e o adicional é maior. A bandeira é anunciada no fim de cada mês para o mês seguinte e vale para todo o país, com exceções de sistemas isolados, e o valor aparece discriminado na fatura.</p>
+    <p>Dois cuidados ao usar a bandeira na conta. Primeiro, os valores publicados pela ANEEL são sem tributos: na fatura, ICMS, PIS e COFINS incidem por dentro também sobre o adicional, então o acréscimo real é maior que o valor de tabela, como mostra o exemplo. Segundo, a bandeira não é multa nem punição: é parte do preço da energia daquele mês, e o adicional arrecadado cobre o custo maior de geração. Para o orçamento da casa, a lição prática é que em mês de bandeira vermelha cada kWh economizado vale mais, porque você evita tarifa e adicional ao mesmo tempo. Quem tem tarifa social, aliás, tem desconto sobre a tarifa e também é alcançado pelas bandeiras, com regras próprias que esta calculadora não aplica.</p>
+
+    <h2>Erros comuns ao estimar o consumo</h2>
+    <p><strong>1. Usar 24 horas para a geladeira.</strong> A potência da etiqueta é a do compressor ligado, e ele desliga ao atingir a temperatura. Multiplicar 150 W por 24 horas superestima o consumo em mais do dobro; use horas efetivas ou o kWh por mês da etiqueta Procel. <strong>2. Esquecer a quantidade.</strong> Cinco lâmpadas, dois ventiladores e três carregadores somam; o campo de quantidade existe para isso. <strong>3. Confundir potência com consumo.</strong> Um aparelho de 1.200 W não gasta R$ 1.200, nem 1.200 kWh: ele consome 1,2 kWh por hora ligada, e o custo depende das horas e da tarifa. <strong>4. Usar a tarifa sem impostos.</strong> A tarifa da distribuidora sem tributos é bem menor que o preço final por kWh; para custo real, use a tarifa efetiva da fatura.</p>
+    <p><strong>5. Contar a bandeira duas vezes.</strong> Se a tarifa veio de uma conta com bandeira vermelha dividida pelos kWh, o adicional já está dentro dela. <strong>6. Ignorar o custo de disponibilidade.</strong> Em casa de baixo consumo, o mínimo da ligação pode ser a maior parte da conta, e economizar abaixo dele não reduz a fatura. <strong>7. Esquecer o stand-by e os esquecidos.</strong> TV, micro-ondas, carregadores e o segundo freezer na garagem consomem o mês inteiro; some um aparelho personalizado para eles. <strong>8. Comparar meses diferentes sem olhar os dias de leitura.</strong> Fatura de 35 dias de consumo parece aumento de tarifa, mas é só período maior; confira as datas de leitura na conta. <strong>9. Achar que ar-condicionado inverter gasta a potência cheia sempre.</strong> Ele modula o compressor e consome menos que o modelo comum nas mesmas horas; ajuste as horas efetivas ou a potência média para não superestimar.</p>
+
+    <h2>Limitações desta calculadora</h2>
+    <p>Esta é uma estimativa por aparelho, não uma medição. O consumo real varia com o modelo, a idade e o estado do aparelho, a temperatura ambiente, o ajuste do termostato e o modo de uso: um ar-condicionado em quarto com porta aberta trabalha muito mais que o mesmo aparelho em ambiente fechado e isolado. Aparelhos com compressor, termostato ou motor, como geladeira, ar-condicionado, máquina de lavar e bomba, não ficam na potência máxima o tempo todo, e as horas efetivas são uma aproximação declarada; um medidor de tomada dá o valor exato de cada um. A tarifa é tratada como preço único por kWh com impostos, mas a fatura real separa tarifa de energia, tarifa de uso da rede, bandeira, impostos por dentro e iluminação pública, e algumas distribuidoras têm tarifa branca, com preço diferente por horário, que esta página não simula.</p>
+    <p>Os valores de bandeira são os vigentes conferidos em dezembro de 2026, bandeira verde naquele mês, e podem ser atualizados pela ANEEL; o campo é editável justamente para isso. O percentual de impostos é uma referência editável, porque o ICMS sobre energia varia por estado e faixa de consumo, e PIS e COFINS variam por mês conforme o regime da distribuidora. Não entram desconto de tarifa social, isenções, multas, juros de atraso, parcelamentos de contas antigas nem créditos de geração distribuída de quem tem energia solar, caso em que a conta segue as regras de compensação da Lei 14.300 explicadas na calculadora de energia solar. Use o resultado para encontrar os vilões e conferir a ordem de grandeza da fatura, não como valor exato a pagar.</p>
+
+    <h2>Fontes e outras calculadoras relacionadas</h2>
+    <p>Referências usadas nesta página: bandeiras tarifárias e valores adicionais sem tributos conforme a ANEEL, verde sem adicional, amarela de R$ 1,885, vermelha patamar 1 de R$ 4,463 e vermelha patamar 2 de R$ 7,877 a cada 100 kWh, com bandeira verde em dezembro de 2026; custo de disponibilidade do grupo B de 30, 50 e 100 kWh conforme a ligação monofásica, bifásica ou trifásica; impostos ICMS, PIS e COFINS cobrados por dentro da fatura; consumo de referência de aparelhos pela etiqueta de eficiência do Inmetro e do Procel. Para continuar, veja a <a href="energia-solar.html">calculadora de energia solar</a> se o consumo for alto, o <a href="artigo-energia-solar.html">artigo sobre energia solar</a>, a <a href="reserva-de-emergencia.html">reserva de emergência</a> para o custo de vida essencial e a página de <a href="artigos.html">artigos</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Como calcular o consumo de um aparelho em kWh?</h3>
+    <p>Multiplique a potência em watts pelas horas de uso por dia, pelos dias de uso no mês e pela quantidade, e divida por 1.000. Um chuveiro de 5.500 W usado meia hora por dia em 30 dias consome 82,5 kWh no mês. Depois multiplique os kWh pela tarifa da sua conta para ter o custo em reais.</p>
+    <h3>Qual aparelho gasta mais energia em casa?</h3>
+    <p>Em geral, os que esquentam ou esfriam com uso longo: ar-condicionado, chuveiro elétrico, aquecedor, forno elétrico e secadora. No exemplo desta página, o ar-condicionado responde por 57,4% do consumo. Lâmpada LED e TV pesam pouco perto deles, mesmo ligadas muitas horas.</p>
+    <h3>Quanto custa 1 kWh na minha conta?</h3>
+    <p>Depende da distribuidora, dos impostos do estado e da bandeira do mês. A forma prática de descobrir é dividir o valor total de uma fatura pelo consumo em kWh do mesmo mês. Esse é o preço efetivo que você deve informar na calculadora para estimar o custo de cada aparelho.</p>
+    <h3>O que é o custo de disponibilidade?</h3>
+    <p>É o mínimo faturável mensal da ligação: 30 kWh na monofásica, 50 kWh na bifásica e 100 kWh na trifásica. Mesmo consumindo menos, ou gerando a própria energia com painéis solares, você paga esse mínimo, mais a iluminação pública. Por isso imóvel vazio continua recebendo conta.</p>
+    <h3>Como a bandeira vermelha entra na conta?</h3>
+    <p>Ela adiciona um valor por kWh consumido: na vermelha patamar 2, R$ 7,877 a cada 100 kWh sem tributos. Como os impostos são por dentro, o acréscimo na fatura é esse adicional dividido por 1 menos o percentual de impostos. Numa casa de 502 kWh com 25% de impostos, são R$ 52,72 a mais no mês.</p>
+    <h3>Por que minha conta veio maior que a estimativa?</h3>
+    <p>As causas mais comuns são período de leitura maior que 30 dias, bandeira mais cara no mês, aparelho esquecido ligado, geladeira ou freezer com problema trabalhando sem parar, e tarifa efetiva maior que a informada. Confira datas de leitura, bandeira e kWh na fatura e compare com a soma dos aparelhos; diferença grande e persistente merece contato com a distribuidora e, se preciso, um eletricista para verificar fuga de corrente.</p>
+  </article>
+
+  <footer class="sitefoot">
+    <div class="footer-links">
+      <a href="sobre.html">Quem Somos</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Razão — feito com HTML, CSS e JS puro.</span>
+      <span id="footYear"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const footYearEl = document.getElementById('footYear');
+  if (footYearEl) footYearEl.textContent = new Date().getFullYear();
+
+  function formatarBRL(v) { return (v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+  function numero(id) { const el = document.getElementById(id); return el ? (parseFloat(el.value) || 0) : 0; }
+  function fmt(v, casas) { return v.toFixed(casas).replace('.', ','); }
+
+  const NOMES = ['Chuveiro elétrico', 'Ar-condicionado', 'Geladeira', 'Máquina de lavar', 'TV', 'Lâmpada LED', 'Ventilador', 'Computador', 'Micro-ondas', 'Ferro de passar'];
+
+  function calcular() {
+    const tarifa = Math.max(0, numero('ce-tarifa'));
+    const bandeira100 = Math.max(0, numero('ce-bandeira-valor'));
+    const impostos = Math.min(90, Math.max(0, numero('ce-impostos'))) / 100;
+    const minimo = Math.max(0, numero('ce-ligacao'));
+    const iluminacao = Math.max(0, numero('ce-iluminacao'));
+
+    const itens = [];
+    for (let i = 0; i < NOMES.length; i++) {
+      const w = Math.max(0, numero('ce-a' + i + '-w'));
+      const h = Math.max(0, numero('ce-a' + i + '-h'));
+      const d = Math.max(0, numero('ce-a' + i + '-d'));
+      const q = Math.max(0, numero('ce-a' + i + '-q'));
+      itens.push({ nome: NOMES[i], kwh: w * h * d * q / 1000 });
+    }
+    const nomeCustom = (document.getElementById('ce-custom-nome').value || 'Personalizado').trim() || 'Personalizado';
+    const kwhCustom = Math.max(0, numero('ce-custom-w')) * Math.max(0, numero('ce-custom-h')) *
+      Math.max(0, numero('ce-custom-d')) * Math.max(0, numero('ce-custom-q')) / 1000;
+    itens.push({ nome: nomeCustom, kwh: kwhCustom });
+
+    const total = itens.reduce((s, it) => s + it.kwh, 0);
+    const faturavel = Math.max(total, minimo);
+    const custoEnergia = faturavel * tarifa;
+    const custoBandeira = faturavel * (bandeira100 / 100) / (1 - impostos);
+    const conta = custoEnergia + custoBandeira + iluminacao;
+
+    const ordenados = itens.slice().sort((a, b) => b.kwh - a.kwh);
+    const vilao = ordenados[0] || { nome: '—', kwh: 0 };
+    const vilaoPct = total > 0 ? vilao.kwh / total * 100 : 0;
+
+    document.getElementById('ce-r-consumo').textContent = fmt(total, 1) + ' kWh';
+    document.getElementById('ce-r-faturavel').textContent = fmt(faturavel, 1) + ' kWh';
+    document.getElementById('ce-r-energia').textContent = formatarBRL(custoEnergia);
+    document.getElementById('ce-r-bandeira').textContent = formatarBRL(custoBandeira);
+    document.getElementById('ce-r-iluminacao').textContent = formatarBRL(iluminacao);
+    document.getElementById('ce-r-conta').textContent = formatarBRL(conta);
+    document.getElementById('ce-r-dia').textContent = formatarBRL(conta / 30);
+    document.getElementById('ce-r-ano').textContent = formatarBRL(conta * 12);
+    document.getElementById('ce-r-vilao').textContent = vilao.kwh > 0 ? vilao.nome.slice(0, 18) : '—';
+    document.getElementById('ce-r-vilao-pct').textContent = fmt(vilaoPct, 1) + '%';
+    document.getElementById('ce-r-vilao-custo').textContent = formatarBRL(vilao.kwh * tarifa);
+    document.getElementById('ce-r-efetiva').textContent = faturavel > 0 ? 'R$ ' + fmt(conta / faturavel, 2) : '—';
+
+    const tbody = document.getElementById('ce-tabela');
+    tbody.innerHTML = ordenados.filter(it => it.kwh > 0).map(it =>
+      '<tr><td>' + it.nome.replace(/</g, '&lt;') + '</td><td>' + fmt(it.kwh, 1) + '</td><td>' +
+      formatarBRL(it.kwh * tarifa) + '</td><td>' + fmt(total > 0 ? it.kwh / total * 100 : 0, 1) + '%</td></tr>'
+    ).join('');
+  }
+
+  const bandeiraEl = document.getElementById('ce-bandeira');
+  bandeiraEl.addEventListener('change', () => {
+    if (bandeiraEl.value !== 'custom') {
+      document.getElementById('ce-bandeira-valor').value = bandeiraEl.value;
+    }
+    calcular();
+  });
+  document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', calcular);
+    el.addEventListener('change', calcular);
+  });
+  document.getElementById('ce-calc').addEventListener('click', calcular);
+  calcular();
+});
+</script>
+</body>
+</html>
