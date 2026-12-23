@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23FBFAF6' stroke='%231E2A18' stroke-width='2'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='bold' font-size='20' fill='%231E2A18'>R</text></svg>">
+<title>Calculadora de Reserva de Emergência 2026 — Quanto Guardar? — Razão</title>
+<link rel="canonical" href="https://razaofinancas.com.br/reserva-de-emergencia.html">
+<meta name="description" content="Calcule o tamanho ideal da sua reserva de emergência pelo custo de vida e pelo perfil de renda, quanto falta guardar e em quantos meses você chega lá.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Código do Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="top">
+      <a href="/" class="brand">
+      <span class="mark">R</span>
+      <span class="tag">Razão · ferramentas financeiras</span>
+    </a>
+    <nav class="sitenav">
+        <a href="/">Início</a>
+        <a href="juros-compostos.html">Juros compostos</a>
+        <a href="financiamento-imobiliario.html">Financiamento Imobiliário</a>
+        <a href="financiamento-trator.html">Financiamento Trator</a>
+        <a href="cet-credito-rural.html">CET Crédito Rural</a>
+        <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a>
+        <a href="carro-assinatura-vs-financiamento.html">Carro por Assinatura</a>
+        <a href="amortizacao-extra.html">Amortização Extra</a>
+        <a href="emprestimo-pessoal.html">Empréstimo</a>
+        <a href="independencia-financeira.html">Independência Financeira</a>
+        <a href="reserva-de-emergencia.html" class="active" aria-current="page">Reserva de Emergência</a>
+        <a href="preco-medio.html">Preço Médio</a>
+        <a href="salario-liquido.html">Salário Líquido</a>
+        <a href="rescisao-trabalhista.html">Rescisão Trabalhista</a>
+        <a href="decimo-terceiro.html">Décimo Terceiro</a>
+        <a href="ferias.html">Férias</a>
+        <a href="consorcio.html">Consórcio</a>
+        <a href="seguro-desemprego.html">Seguro-Desemprego</a>
+        <a href="horas-extras.html">Horas Extras</a>
+        <a href="clt-vs-pj.html">CLT vs PJ</a>
+        <a href="juros-cartao-credito.html">Juros do Cartão</a>
+        <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>
+        <a href="conversor-moedas.html">Conversor de Moedas</a>
+        <a href="cripto-imposto.html">Cripto Imposto</a>
+        <a href="faturamento-mei.html">Faturamento MEI</a>
+        <a href="reforma-tributaria.html">Reforma Tributária</a>
+        <a href="artigos.html">Artigos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Calculadora</div>
+    <h1>Reserva de emergência: quanto guardar e em quanto tempo?</h1>
+    <p class="lede">A reserva de emergência é o dinheiro que paga suas contas se a renda parar por alguns meses. Esta calculadora mostra o tamanho ideal da reserva pelo seu custo de vida e pelo seu perfil de renda, quanto ainda falta guardar e em quantos meses você chega lá com o aporte que cabe no seu bolso.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Seus números</h2>
+      <p class="sub">Informe o custo de vida essencial e quanto consegue guardar por mês. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
+
+      <label for="re-custo">Custo de vida mensal essencial (R$)</label>
+      <input type="number" id="re-custo" value="3000" min="0" step="50">
+
+      <label for="re-perfil">Seu perfil de renda</label>
+      <select id="re-perfil">
+        <option value="3">Servidor público estável (3 meses)</option>
+        <option value="6" selected>CLT, emprego com carteira (6 meses)</option>
+        <option value="12">Autônomo, MEI ou renda variável (12 meses)</option>
+        <option value="custom">Outro, eu defino os meses</option>
+      </select>
+
+      <label for="re-meses">Meses de cobertura da reserva</label>
+      <input type="number" id="re-meses" value="6" min="0" step="1">
+
+      <label for="re-guardado">Quanto você já tem guardado para isso (R$)</label>
+      <input type="number" id="re-guardado" value="2000" min="0" step="50">
+
+      <label for="re-aporte">Quanto consegue guardar por mês (R$)</label>
+      <input type="number" id="re-aporte" value="500" min="0" step="10">
+
+      <label for="re-rendimento">Rendimento estimado da reserva (% ao mês)</label>
+      <input type="number" id="re-rendimento" value="0.8" min="0" step="0.1">
+
+      <button type="button" class="primary" id="re-calc">Calcular minha reserva</button>
+    </div>
+
+    <div class="ledger">
+      <h2>Sua reserva estimada</h2>
+      <div class="ledger-row total"><span class="label">Reserva ideal, sua meta</span><span class="fill"></span><span class="val" id="re-r-meta">—</span></div>
+      <div class="ledger-row"><span class="label">Meses de cobertura</span><span class="fill"></span><span class="val" id="re-r-cobertura">—</span></div>
+      <div class="ledger-row"><span class="label">Você já tem guardado</span><span class="fill"></span><span class="val" id="re-r-guardado">—</span></div>
+      <div class="ledger-row cost"><span class="label">Quanto ainda falta</span><span class="fill"></span><span class="val" id="re-r-falta">—</span></div>
+      <div class="ledger-row"><span class="label">Percentual da meta já guardado</span><span class="fill"></span><span class="val" id="re-r-pct">—</span></div>
+      <div class="ledger-row"><span class="label">Aporte mensal</span><span class="fill"></span><span class="val" id="re-r-aporte">—</span></div>
+      <div class="ledger-row"><span class="label">Aporte como percentual do custo de vida</span><span class="fill"></span><span class="val" id="re-r-aporte-pct">—</span></div>
+      <div class="ledger-row total"><span class="label">Meses até atingir a meta</span><span class="fill"></span><span class="val" id="re-r-meses">—</span></div>
+      <div class="ledger-row"><span class="label">Isso equivale a, em anos</span><span class="fill"></span><span class="val" id="re-r-anos">—</span></div>
+      <div class="ledger-row"><span class="label">Total que você vai aportar</span><span class="fill"></span><span class="val" id="re-r-aportado">—</span></div>
+      <div class="ledger-row"><span class="label">Rendimento acumulado no caminho</span><span class="fill"></span><span class="val" id="re-r-rendimento">—</span></div>
+      <div class="ledger-row total"><span class="label">Saldo ao atingir a meta</span><span class="fill"></span><span class="val" id="re-r-saldo">—</span></div>
+      <p class="muted nota-fixa">A simulação rende o saldo do mês anterior à taxa informada e soma o aporte no fim de cada mês, até o saldo alcançar a meta. Se você já tem a meta guardada, o prazo é zero. Se o aporte é zero e o rendimento também, a meta nunca é atingida e o prazo aparece como traço. O rendimento é uma estimativa editável, não uma promessa: aplicações de liquidez diária variam com a Selic e o CDI e têm imposto de renda sobre o ganho, como explicado nas limitações abaixo.</p>
+    </div>
+  </div>
+
+  <article class="copy">
+    <h2>Para que serve a reserva de emergência</h2>
+    <p>A reserva de emergência é a primeira meta de qualquer planejamento financeiro, antes de investir para objetivos de longo prazo. Ela é um colchão de dinheiro guardado para cobrir o custo de vida durante alguns meses se a renda parar ou cair de repente: perda do emprego, doença na família, conserto caro do carro, um cliente grande que some da carteira do autônomo. Sem esse colchão, o imprevisto vira dívida, e dívida de emergência costuma ser a mais cara que existe, como mostra a nossa <a href="juros-cartao-credito.html">calculadora de juros do cartão de crédito</a>: uma fatura não paga pode custar o dobro do valor original. Com a reserva, o mesmo imprevisto vira apenas um saque planejado, e a vida segue sem juros.</p>
+    <p>O tamanho certo da reserva depende de quão estável é a sua renda, e é aí que entra a regra dos meses de cobertura. A referência mais usada no Brasil é guardar 3 meses do custo de vida para quem tem renda muito estável, como servidor público efetivo; 6 meses para quem trabalha com carteira assinada, que ainda conta com FGTS e seguro-desemprego como rede de proteção; e 12 meses para autônomo, MEI, profissional liberal ou quem vive de comissão, porque a renda varia e não há rede trabalhista por trás. São referências, não leis: quem é o único provedor da casa, tem filhos ou trabalha num setor que demite muito pode mirar acima da referência do seu perfil, e o campo de meses desta calculadora é editável justamente para isso.</p>
+    <p>Repare que a conta usa o custo de vida essencial, não a renda nem o gasto total. Essencial é o que continua existindo numa emergência: moradia, contas da casa, mercado, transporte, saúde, escola dos filhos e parcelas que não dá para cortar. Viagem, restaurante, streaming e compras por impulso saem da conta, porque numa emergência de verdade esses gastos são os primeiros a parar. Usar o gasto total infla a meta e desanima; usar só o essencial mostra um número alcançável, que é o ponto desta página: transformar uma preocupação vaga, "preciso guardar dinheiro", num plano concreto com valor, aporte mensal e prazo.</p>
+    <p class="muted">Por Equipe Razão Finanças · Atualizado em 23 de dezembro de 2026 · Estimativa educativa com rendimento mensal editável. Esta página não é recomendação de investimento nem promessa de rentabilidade.</p>
+
+    <h2>Como usar a calculadora, campo a campo</h2>
+    <p><strong>Custo de vida mensal essencial.</strong> Some o que sua casa gasta por mês com o que não pode parar: aluguel ou parcela do imóvel, condomínio, luz, água, internet, mercado, transporte, plano de saúde ou remédios, escola e parcelas em andamento. Se não souber o número, pegue os extratos dos últimos três meses e some só essas categorias. Quem divide as contas pode informar só a sua parte. <strong>Seu perfil de renda.</strong> Escolha a opção mais próxima da sua realidade; ela preenche automaticamente os meses de cobertura com a referência do perfil, 3, 6 ou 12 meses. <strong>Meses de cobertura.</strong> É o tamanho da reserva em meses de custo de vida. Você pode ajustar para cima ou para baixo: 9 meses, por exemplo, é um meio-termo comum para CLT único provedor. A meta é simplesmente o custo mensal multiplicado por esses meses.</p>
+    <p><strong>Quanto você já tem guardado.</strong> Informe só o dinheiro que já está separado para emergências, em poupança, CDB de liquidez diária, Tesouro Selic ou conta remunerada. Não conte o limite do cartão, o cheque especial nem dinheiro já comprometido com outra meta, como a entrada de um imóvel. <strong>Quanto consegue guardar por mês.</strong> É o aporte mensal realista, aquele que sobra depois das contas sem apertar a ponto de você desistir no terceiro mês. Se a renda varia, use um valor conservador, dos meses fracos. <strong>Rendimento estimado.</strong> O campo vem com 0,8% ao mês, uma referência editável para aplicações pós-fixadas de liquidez diária em cenário de juros altos. Se o dinheiro fica na poupança, use algo perto de 0,5% ao mês; se fica parado na conta corrente, use zero e veja o prazo sem ajuda dos juros. A taxa real varia com a Selic e o CDI e o ganho paga imposto de renda, então trate o campo como cenário, não como garantia.</p>
+    <p>O resultado mostra a meta, quanto falta, o percentual já guardado, em quantos meses você chega lá e quanto desse caminho vem do seu bolso e quanto vem do rendimento. Se o prazo parecer longo demais, você tem três alavancas: aumentar o aporte, aceitar uma meta inicial menor, por exemplo começar com 3 meses e depois subir para 6, ou revisar o custo essencial para cortar o que não é essencial de verdade. A calculadora recalcula na hora a cada número que você muda, então dá para testar os cenários antes de decidir.</p>
+
+    <h2>As fórmulas usadas, passo a passo</h2>
+    <p><strong>Meta da reserva.</strong> Reserva ideal é custo de vida mensal essencial vezes meses de cobertura. Com custo de R$ 3.000,00 e perfil CLT de 6 meses, a meta é R$ 18.000,00. <strong>Quanto falta</strong> é a meta menos o que você já tem guardado, nunca abaixo de zero. <strong>Percentual da meta</strong> é o valor guardado dividido pela meta, vezes 100. <strong>Aporte como percentual do custo de vida</strong> é o aporte mensal dividido pelo custo essencial, vezes 100; ele mostra o esforço do plano em relação ao tamanho das suas contas.</p>
+    <p><strong>Meses até atingir.</strong> A simulação roda mês a mês, sempre na mesma ordem: primeiro o saldo do mês anterior rende à taxa informada, depois o aporte do mês é somado, no fim do mês. Em símbolos, saldo novo igual a saldo anterior vezes 1 mais a taxa mensal, mais o aporte. O prazo é o primeiro mês em que o saldo alcança ou passa a meta. Essa ordem, rendimento sobre o saldo anterior e aporte no fim do mês, é a convenção declarada desta página; aportar no começo do mês renderia um pouco mais e encurtaria o prazo em no máximo um mês nos cenários típicos. Sem rendimento, a conta vira uma divisão simples: meses igual a quanto falta dividido pelo aporte, arredondado para cima.</p>
+    <p><strong>Total aportado e rendimento acumulado.</strong> O total aportado é o aporte mensal vezes o número de meses até a meta. O rendimento acumulado é o saldo final menos o valor que você já tinha guardado, menos o total aportado; é a parte da meta que os juros construíram por você. O saldo ao atingir costuma passar um pouco da meta, porque o último aporte entra inteiro de uma vez. Se você já tem a meta guardada, o prazo é zero e o saldo final é o valor guardado. Se o aporte é zero e o rendimento é zero, o saldo nunca cresce e a calculadora mostra o prazo como traço, em vez de inventar um número. A simulação tem um limite de 600 meses, 50 anos, apenas como trava de segurança do cálculo.</p>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Cenário</th><th>Custo essencial</th><th>Meses</th><th>Meta</th><th>Já guardado</th><th>Aporte</th><th>Prazo</th></tr></thead>
+        <tbody>
+          <tr><td>Servidor estável</td><td>R$ 4.000,00</td><td>3</td><td>R$ 12.000,00</td><td>R$ 1.000,00</td><td>R$ 800,00</td><td>14 meses</td></tr>
+          <tr><td>CLT, exemplo desta página</td><td>R$ 3.000,00</td><td>6</td><td>R$ 18.000,00</td><td>R$ 2.000,00</td><td>R$ 500,00</td><td>28 meses</td></tr>
+          <tr><td>CLT começando do zero</td><td>R$ 3.500,00</td><td>6</td><td>R$ 21.000,00</td><td>R$ 0,00</td><td>R$ 700,00</td><td>27 meses</td></tr>
+          <tr><td>Autônomo ou MEI</td><td>R$ 3.500,00</td><td>12</td><td>R$ 42.000,00</td><td>R$ 5.000,00</td><td>R$ 1.000,00</td><td>32 meses</td></tr>
+          <tr><td>CLT sem rendimento</td><td>R$ 3.000,00</td><td>6</td><td>R$ 18.000,00</td><td>R$ 2.000,00</td><td>R$ 500,00</td><td>32 meses</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A tabela usa rendimento de 0,8% ao mês, exceto o servidor, com 0,7%, e a última linha, sem rendimento, para isolar o efeito dos juros. Três leituras importam. Primeiro, o perfil muda tudo: o mesmo custo de R$ 3.500,00 pede meta de R$ 21.000,00 para o CLT e de R$ 42.000,00 para o autônomo, porque a rede de proteção por trás é diferente. Segundo, começar com alguma coisa guardada e aportar todo mês encurta muito o caminho: o CLT do exemplo sai de R$ 2.000,00 e chega em 28 meses guardando R$ 500,00. Terceiro, o rendimento ajuda, mas quem constrói a reserva é o aporte: sem rendimento o mesmo plano leva 32 meses, só 4 a mais. Não espere a aplicação perfeita para começar; comece o aporte e ajuste onde guardar depois.</p>
+
+    <h2>Exemplo completo resolvido</h2>
+    <p>Imagine uma pessoa CLT com custo de vida essencial de R$ 3.000,00 por mês. Pelo perfil, a cobertura de referência é 6 meses, então a meta é R$ 3.000,00 vezes 6, igual a R$ 18.000,00. Ela já tem R$ 2.000,00 guardados, ou seja, 11,1% da meta, e faltam R$ 16.000,00. Guardando R$ 500,00 por mês, que é 16,7% do custo de vida, numa aplicação que rende 0,8% ao mês sobre o saldo, a simulação mês a mês chega à meta em 28 meses, pouco mais de dois anos e quatro meses. O saldo ao atingir é R$ 18.122,19, um pouco acima da meta por causa do último aporte inteiro.</p>
+    <p>Desse caminho, R$ 14.000,00 saem do bolso dela, 28 aportes de R$ 500,00, e R$ 2.122,19 vêm do rendimento acumulado sobre o saldo que foi crescendo. A evolução ano a ano mostra o efeito bola de neve em miniatura: ao fim de 12 meses o saldo é R$ 8.471,85; ao fim de 24 meses, R$ 15.593,07; e no mês 28 a meta é atingida. Se o dinheiro ficasse parado, sem rendimento, os mesmos R$ 500,00 mensais levariam 32 meses. A diferença de 4 meses é o presente dos juros compostos, o mesmo mecanismo da nossa <a href="juros-compostos.html">calculadora de juros compostos</a>, trabalhando a favor em vez de contra.</p>
+    <p>Agora veja o plano com as alavancas. Se essa pessoa recebesse um aumento e subisse o aporte para R$ 800,00, o prazo cairia para cerca de 19 meses. Se decidisse mirar primeiro uma meta parcial de 3 meses, R$ 9.000,00, chegaria lá em cerca de 13 meses e já teria uma proteção real enquanto continua até os 6 meses. E se perdesse o emprego no meio do caminho, a reserva parcial somada ao FGTS e ao seguro-desemprego, que você pode estimar na <a href="seguro-desemprego.html">calculadora de seguro-desemprego</a>, cobriria vários meses de contas sem dívida. É esse o sentido da reserva: ela não precisa estar completa para já proteger.</p>
+
+    <h2>Onde guardar a reserva</h2>
+    <p>A ordem de prioridade para o dinheiro da reserva é liquidez primeiro, segurança depois e rendimento por último, exatamente o contrário de um investimento de longo prazo. Liquidez diária significa poder sacar no mesmo dia ou no dia útil seguinte, sem multa e sem vender nada com prejuízo. As opções mais usadas no Brasil com esse perfil são o Tesouro Selic, título público pós-fixado com liquidez diária, e CDBs de liquidez diária de bancos sólidos, que rendem um percentual do CDI e contam com a cobertura do Fundo Garantidor de Créditos, o FGC, de até R$ 250 mil por CPF por instituição, com teto de R$ 1 milhão a cada quatro anos. A poupança também tem liquidez imediata, mas rende menos e só credita o rendimento no aniversário mensal do depósito, o que pode custar o ganho do mês num saque de emergência.</p>
+    <p>O que evitar: deixar a reserva em aplicação com prazo de carência ou vencimento longo, em fundo com taxa alta que come o rendimento, ou em qualquer ativo que oscila, como ações e fundos imobiliários, porque a emergência pode chegar justamente no mês em que o preço caiu. Também vale separar a reserva do dinheiro do dia a dia, em conta ou aplicação própria, para não gastar por engano; e, para quem é MEI ou autônomo, separar a reserva pessoal do caixa da empresa, porque são proteções diferentes. Nada disso é recomendação de um produto específico: compare liquidez, risco e rendimento líquido de imposto entre as opções do seu banco ou corretora, e desconfie de qualquer promessa de rendimento alto com liquidez diária, porque ela não existe sem risco escondido. Para comparar rendimentos líquidos, veja a página <a href="lci-lca-vs-cdb.html">LCI/LCA vs CDB</a> e a <a href="tesouro-vs-poupanca.html">Tesouro vs Poupança</a>.</p>
+
+    <h2>Erros comuns ao montar a reserva</h2>
+    <p><strong>1. Usar a renda em vez do custo essencial.</strong> A meta fica maior que o necessário e o plano parece impossível. <strong>2. Contar limite de cartão como reserva.</strong> Limite é dívida disponível, não dinheiro guardado, e sai caro justamente na emergência. <strong>3. Esperar sobrar no fim do mês.</strong> O aporte precisa sair logo que a renda entra, como uma conta fixa; o que sobra no fim quase nunca sobra. <strong>4. Guardar onde não dá para sacar.</strong> Reserva presa em carência ou em ativo que oscila não cumpre o papel quando o imprevisto chega.</p>
+    <p><strong>5. Mirar a meta cheia e desistir no caminho.</strong> Comece com 1 mês, depois 3, depois a meta do perfil; cada etapa já protege. <strong>6. Usar a reserva para consumo planejado.</strong> Viagem e troca de celular são metas próprias, com poupança separada; misturar esvazia a proteção. <strong>7. Não repor depois de usar.</strong> Usou a reserva numa emergência real, o plano recomeça no mês seguinte até voltar à meta. <strong>8. Esquecer de atualizar a meta.</strong> Se o custo de vida subiu, com filho novo ou aluguel maior, a meta sobe junto; revise uma vez por ano. <strong>9. Comparar com a reserva dos outros.</strong> O número certo é o do seu custo e do seu perfil, não o de um vídeo na internet.</p>
+
+    <h2>Limitações desta calculadora</h2>
+    <p>Esta é uma simulação educativa com aporte e rendimento constantes. Na vida real, o aporte falha em alguns meses, a renda do autônomo oscila, o custo de vida sobe com a inflação e o rendimento de aplicações pós-fixadas varia com a Selic e o CDI ao longo dos anos, então o prazo real pode ser maior ou menor que o calculado. A calculadora não desconta o imposto de renda sobre o rendimento, que em CDB e Tesouro segue a tabela regressiva de 22,5% a 15% sobre o ganho conforme o prazo, nem taxas de custódia ou de administração; por isso, se quiser um cenário mais conservador, reduza um pouco a taxa mensal informada. Também não considera reajuste do aporte ao longo do tempo: quem aumenta o aporte a cada aumento de salário chega antes do prazo mostrado.</p>
+    <p>As referências de 3, 6 e 12 meses são regras práticas de planejamento, não uma norma oficial nem uma garantia de que esse valor baste para qualquer emergência. Situações como doença longa, processo judicial ou perda de renda por mais tempo que o previsto podem exigir mais, e cada família deve ajustar os meses à sua realidade. O rendimento inicial de 0,8% ao mês é apenas um cenário editável, não promessa de rentabilidade de nenhum produto. Nada aqui é recomendação de investimento; para decisões relevantes, considere orientação profissional habilitada. Arredondamentos de centavos podem diferir dos extratos da sua instituição.</p>
+
+    <h2>Fontes e outras calculadoras relacionadas</h2>
+    <p>Referências usadas nesta página: regras práticas de meses de cobertura por perfil de renda, amplamente usadas em educação financeira no Brasil; cobertura do Fundo Garantidor de Créditos de até R$ 250 mil por CPF por instituição, com teto de R$ 1 milhão a cada quatro anos, conforme as regras do FGC; tabela regressiva de imposto de renda sobre rendimentos de renda fixa, de 22,5% a 15% conforme o prazo. Para continuar as contas, veja a <a href="juros-compostos.html">calculadora de juros compostos</a> para o crescimento do saldo, a de <a href="independencia-financeira.html">independência financeira</a> para a meta seguinte depois da reserva, a de <a href="salario-liquido.html">salário líquido</a> para saber quanto da renda o aporte representa e a de <a href="seguro-desemprego.html">seguro-desemprego</a> para estimar a rede de proteção do CLT. Mais textos estão na página de <a href="artigos.html">artigos</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <h3>Quanto devo ter de reserva de emergência?</h3>
+    <p>A referência mais usada é 3 meses do custo de vida essencial para servidor público estável, 6 meses para quem trabalha CLT e 12 meses para autônomo, MEI ou renda variável. Com custo essencial de R$ 3.000,00, isso dá metas de R$ 9.000,00, R$ 18.000,00 e R$ 36.000,00, respectivamente. Ajuste os meses à sua realidade no campo da calculadora.</p>
+    <h3>Reserva de emergência é sobre a renda ou sobre os gastos?</h3>
+    <p>Sobre os gastos essenciais. A reserva existe para pagar as contas que continuam numa emergência, moradia, mercado, transporte, saúde, e não para manter o padrão de vida inteiro. Usar a renda infla a meta e torna o plano mais difícil sem necessidade.</p>
+    <h3>Onde guardar a reserva de emergência?</h3>
+    <p>Em aplicação de liquidez diária e baixo risco, como Tesouro Selic ou CDB de liquidez diária de banco sólido, coberto pelo FGC até R$ 250 mil por CPF por instituição. Evite carência, vencimento longo e ativos que oscilam, como ações, porque a emergência pode chegar num mês de queda.</p>
+    <h3>Em quanto tempo consigo montar a reserva?</h3>
+    <p>Depende da meta, do que você já tem e do aporte mensal. No exemplo desta página, meta de R$ 18.000,00, R$ 2.000,00 já guardados e aporte de R$ 500,00 rendendo 0,8% ao mês, o prazo é 28 meses. Sem rendimento, seriam 32 meses: quem constrói a reserva é o aporte, o rendimento só acelera.</p>
+    <h3>Devo quitar dívidas ou montar a reserva primeiro?</h3>
+    <p>Em geral, monte primeiro uma reserva mínima, de 1 mês de custo essencial, para não voltar à dívida no primeiro imprevisto; depois ataque as dívidas caras, como cartão e cheque especial; e então complete a reserva até a meta do seu perfil. Dívida barata e controlada pode conviver com o aporte da reserva.</p>
+    <h3>Posso usar a reserva para qualquer imprevisto?</h3>
+    <p>A reserva é para emergência de verdade: perda de renda, saúde, conserto essencial. Consumo planejado, como viagem ou celular novo, deve ter poupança própria. E depois de usar a reserva, reponha o valor nos meses seguintes até voltar à meta.</p>
+  </article>
+
+  <footer class="sitefoot">
+    <div class="footer-links">
+      <a href="sobre.html">Quem Somos</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Razão — feito com HTML, CSS e JS puro.</span>
+      <span id="footYear"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const footYearEl = document.getElementById('footYear');
+  if (footYearEl) {
+    footYearEl.textContent = new Date().getFullYear();
+  }
+
+  function formatarBRL(valor) {
+    return (valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function arredondar(valor) {
+    return Math.round((valor + 1e-9) * 100) / 100;
+  }
+
+  function numero(id) {
+    const el = document.getElementById(id);
+    return el ? (parseFloat(el.value) || 0) : 0;
+  }
+
+  function pct(valor) {
+    return valor.toFixed(1).replace('.', ',') + '%';
+  }
+
+  // Simulação mês a mês: o saldo anterior rende à taxa mensal e o
+  // aporte entra no fim do mês. Retorna meses até a meta (null se
+  // nunca atingir em 600 meses) e o saldo final.
+  function simular(meta, guardado, aporte, taxa) {
+    let saldo = guardado;
+    if (saldo >= meta) return { meses: 0, saldo: saldo };
+    for (let mes = 1; mes <= 600; mes++) {
+      saldo = saldo * (1 + taxa) + aporte;
+      if (saldo >= meta) return { meses: mes, saldo: saldo };
+    }
+    return { meses: null, saldo: saldo };
+  }
+
+  function calcular() {
+    const custo = Math.max(0, numero('re-custo'));
+    const cobertura = Math.max(0, numero('re-meses'));
+    const guardado = Math.max(0, numero('re-guardado'));
+    const aporte = Math.max(0, numero('re-aporte'));
+    const taxa = Math.max(0, numero('re-rendimento')) / 100;
+
+    const meta = arredondar(custo * cobertura);
+    const falta = arredondar(Math.max(0, meta - guardado));
+    const pctMeta = meta > 0 ? (guardado / meta) * 100 : 100;
+    const pctAporte = custo > 0 ? (aporte / custo) * 100 : 0;
+
+    const resultado = simular(meta, guardado, aporte, taxa);
+    const meses = resultado.meses;
+    const saldoFinal = arredondar(resultado.saldo);
+    const totalAportado = meses === null ? null : arredondar(aporte * meses);
+    const rendimento = meses === null ? null : arredondar(saldoFinal - guardado - totalAportado);
+
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set('re-r-meta', formatarBRL(meta));
+    set('re-r-cobertura', cobertura + (cobertura === 1 ? ' mês' : ' meses'));
+    set('re-r-guardado', formatarBRL(guardado));
+    set('re-r-falta', formatarBRL(falta));
+    set('re-r-pct', pct(pctMeta));
+    set('re-r-aporte', formatarBRL(aporte));
+    set('re-r-aporte-pct', pct(pctAporte));
+    set('re-r-meses', meses === null ? '—' : meses + (meses === 1 ? ' mês' : ' meses'));
+    set('re-r-anos', meses === null ? '—' : (meses / 12).toFixed(1).replace('.', ',') + ' anos');
+    set('re-r-aportado', totalAportado === null ? '—' : formatarBRL(totalAportado));
+    set('re-r-rendimento', rendimento === null ? '—' : formatarBRL(rendimento));
+    set('re-r-saldo', meses === null ? '—' : formatarBRL(saldoFinal));
+  }
+
+  // Trocar o perfil preenche os meses de cobertura de referência;
+  // o campo continua editável depois.
+  const perfil = document.getElementById('re-perfil');
+  if (perfil) {
+    perfil.addEventListener('change', () => {
+      if (perfil.value !== 'custom') {
+        const mesesEl = document.getElementById('re-meses');
+        if (mesesEl) mesesEl.value = perfil.value;
+      }
+      calcular();
+    });
+  }
+
+  const campos = document.querySelectorAll('#re-custo, #re-meses, #re-guardado, #re-aporte, #re-rendimento');
+  campos.forEach(campo => {
+    campo.addEventListener('input', calcular);
+    campo.addEventListener('change', calcular);
+  });
+
+  const btn = document.getElementById('re-calc');
+  if (btn) btn.addEventListener('click', calcular);
+
+  calcular();
+});
+</script>
+</body>
+</html>
