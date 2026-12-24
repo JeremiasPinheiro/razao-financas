@@ -390,6 +390,15 @@ article.copy li {
     }
   });
 
+  // Recalcula enquanto digita, como nas demais calculadoras do site
+  ['rt-valor', 'rt-cbs', 'rt-ibs', 'rt-is', 'rt-credito'].forEach((id) => {
+    const campo = document.getElementById(id);
+    if (campo) {
+      campo.addEventListener('input', calcularTributos);
+      campo.addEventListener('change', calcularTributos);
+    }
+  });
+
   function calcularTributos() {
     const valorInformado = Math.max(0, parseFloat(document.getElementById('rt-valor').value) || 0);
     const pCbs = Math.max(0, parseFloat(cbsInput.value) || 0);
