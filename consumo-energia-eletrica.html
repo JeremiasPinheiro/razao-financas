@@ -206,23 +206,23 @@
 
     <div class="ledger">
       <h2>Sua conta estimada</h2>
-      <div class="ledger-row"><span class="label">Consumo total dos aparelhos</span><span class="fill"></span><span class="val" id="ce-r-consumo">—</span></div>
-      <div class="ledger-row"><span class="label">Consumo faturável, com o mínimo</span><span class="fill"></span><span class="val" id="ce-r-faturavel">—</span></div>
-      <div class="ledger-row"><span class="label">Custo da energia</span><span class="fill"></span><span class="val" id="ce-r-energia">—</span></div>
-      <div class="ledger-row cost"><span class="label">Adicional da bandeira, com impostos</span><span class="fill"></span><span class="val" id="ce-r-bandeira">—</span></div>
-      <div class="ledger-row"><span class="label">Iluminação pública informada</span><span class="fill"></span><span class="val" id="ce-r-iluminacao">—</span></div>
-      <div class="ledger-row total"><span class="label">Conta estimada do mês</span><span class="fill"></span><span class="val" id="ce-r-conta">—</span></div>
-      <div class="ledger-row"><span class="label">Custo por dia</span><span class="fill"></span><span class="val" id="ce-r-dia">—</span></div>
-      <div class="ledger-row"><span class="label">Custo em 12 meses iguais</span><span class="fill"></span><span class="val" id="ce-r-ano">—</span></div>
-      <div class="ledger-row cost"><span class="label">Maior vilão do consumo</span><span class="fill"></span><span class="val" id="ce-r-vilao">—</span></div>
-      <div class="ledger-row"><span class="label">Parte do maior vilão</span><span class="fill"></span><span class="val" id="ce-r-vilao-pct">—</span></div>
-      <div class="ledger-row"><span class="label">Custo do maior vilão no mês</span><span class="fill"></span><span class="val" id="ce-r-vilao-custo">—</span></div>
-      <div class="ledger-row"><span class="label">Tarifa efetiva final da conta</span><span class="fill"></span><span class="val" id="ce-r-efetiva">—</span></div>
+      <div class="ledger-row"><span class="label">Consumo total dos aparelhos</span><span class="fill"></span><span class="val" id="ce-r-consumo">502,0 kWh</span></div>
+      <div class="ledger-row"><span class="label">Consumo faturável, com o mínimo</span><span class="fill"></span><span class="val" id="ce-r-faturavel">502,0 kWh</span></div>
+      <div class="ledger-row"><span class="label">Custo da energia</span><span class="fill"></span><span class="val" id="ce-r-energia">R$ 451,80</span></div>
+      <div class="ledger-row cost"><span class="label">Adicional da bandeira, com impostos</span><span class="fill"></span><span class="val" id="ce-r-bandeira">R$ 0,00</span></div>
+      <div class="ledger-row"><span class="label">Iluminação pública informada</span><span class="fill"></span><span class="val" id="ce-r-iluminacao">R$ 0,00</span></div>
+      <div class="ledger-row total"><span class="label">Conta estimada do mês</span><span class="fill"></span><span class="val" id="ce-r-conta">R$ 451,80</span></div>
+      <div class="ledger-row"><span class="label">Custo por dia</span><span class="fill"></span><span class="val" id="ce-r-dia">R$ 15,06</span></div>
+      <div class="ledger-row"><span class="label">Custo em 12 meses iguais</span><span class="fill"></span><span class="val" id="ce-r-ano">R$ 5.421,60</span></div>
+      <div class="ledger-row cost"><span class="label">Maior vilão do consumo</span><span class="fill"></span><span class="val" id="ce-r-vilao">Ar-condicionado</span></div>
+      <div class="ledger-row"><span class="label">Parte do maior vilão</span><span class="fill"></span><span class="val" id="ce-r-vilao-pct">57,4%</span></div>
+      <div class="ledger-row"><span class="label">Custo do maior vilão no mês</span><span class="fill"></span><span class="val" id="ce-r-vilao-custo">R$ 259,20</span></div>
+      <div class="ledger-row"><span class="label">Tarifa efetiva final da conta</span><span class="fill"></span><span class="val" id="ce-r-efetiva">R$ 0,90</span></div>
       <p class="muted nota-fixa">A tarifa informada já deve estar com impostos, como sai da divisão do valor da conta pelos kWh da fatura. O adicional da bandeira publicado pela ANEEL vem sem tributos, por isso a calculadora divide esse adicional por 1 menos o percentual de impostos informado, porque ICMS, PIS e COFINS são cobrados por dentro. Se a sua tarifa já inclui a bandeira do mês, deixe a bandeira em verde para não contar duas vezes. O consumo faturável nunca fica abaixo do custo de disponibilidade da ligação, 30, 50 ou 100 kWh. É uma estimativa: aparelhos com compressor ou termostato, como geladeira e ar-condicionado, não trabalham na potência máxima o tempo todo.</p>
       <div class="table-wrap">
         <table class="mini">
           <thead><tr><th>Aparelho</th><th>kWh/mês</th><th>Custo/mês</th><th>Parte</th></tr></thead>
-          <tbody id="ce-tabela"></tbody>
+          <tbody id="ce-tabela"><tr><td>Chuveiro elétrico</td><td>82,5</td><td>R$ 74,25</td><td>16,4%</td></tr><tr><td>Ar-condicionado</td><td>288,0</td><td>R$ 259,20</td><td>57,4%</td></tr><tr><td>Geladeira</td><td>45,0</td><td>R$ 40,50</td><td>9,0%</td></tr><tr><td>Máquina de lavar</td><td>6,0</td><td>R$ 5,40</td><td>1,2%</td></tr><tr><td>TV</td><td>15,0</td><td>R$ 13,50</td><td>3,0%</td></tr><tr><td>Lâmpada LED</td><td>8,1</td><td>R$ 7,29</td><td>1,6%</td></tr><tr><td>Ventilador</td><td>18,0</td><td>R$ 16,20</td><td>3,6%</td></tr><tr><td>Computador</td><td>26,4</td><td>R$ 23,76</td><td>5,3%</td></tr><tr><td>Micro-ondas</td><td>9,0</td><td>R$ 8,10</td><td>1,8%</td></tr><tr><td>Ferro de passar</td><td>4,0</td><td>R$ 3,60</td><td>0,8%</td></tr><tr><td>Personalizado</td><td>0,0</td><td>R$ 0,00</td><td>0,0%</td></tr></tbody>
         </table>
       </div>
     </div>
