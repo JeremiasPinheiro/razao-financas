@@ -337,7 +337,17 @@ dl.faq dd {
 
 /* Rodapé */
 
-
+/* Correções de acessibilidade visual (auditoria do conversor):
+   mesmo dourado das outras calculadoras, contraste 4,96:1 */
+:root{--brass:#8F6524}
+.brand .tag,.eyebrow,footer,.status{font-size:.75rem}
+table.mini th,th{font-size:.75rem}
+button.primary,.btn-tipo-cotacao{min-height:44px}
+input[type=number]:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--brass-dark);outline-offset:1px}
+.validacao{font-size:.8rem;color:var(--alert);min-height:1.2em;margin-top:6px}
+@media (max-width:720px){
+  input[type=number],select{font-size:16px !important;min-height:44px}
+}
 </style>
 <!-- Código do Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
@@ -421,14 +431,15 @@ dl.faq dd {
       <h2>Conversor de moedas</h2>
       <div class="sub">Escolha as moedas e a taxa para atualizar a simulação.</div>
 
-      <label>Tipo de Operação</label>
-      <div class="tipo-cotacao-group">
-        <button type="button" class="btn-tipo-cotacao active" data-tipo="bid" id="btn-compra">Compra (Bid)</button>
-        <button type="button" class="btn-tipo-cotacao" data-tipo="ask" id="btn-venda">Venda (Ask)</button>
+      <label id="tipo-operacao-label">Tipo de Operação</label>
+      <div class="tipo-cotacao-group" role="group" aria-labelledby="tipo-operacao-label">
+        <button type="button" class="btn-tipo-cotacao active" data-tipo="bid" id="btn-compra" aria-pressed="true">Compra (Bid)</button>
+        <button type="button" class="btn-tipo-cotacao" data-tipo="ask" id="btn-venda" aria-pressed="false">Venda (Ask)</button>
       </div>
 
       <label for="cb-valor">Valor a Converter</label>
-      <input type="number" id="cb-valor" value="100" min="0" step="any" placeholder="Digite o valor">
+      <input type="number" id="cb-valor" value="100" min="0" step="any" placeholder="Digite o valor" aria-describedby="cb-validacao">
+      <div class="validacao" id="cb-validacao" aria-live="polite"></div>
 
       <div class="row-inline">
         <div>
@@ -456,15 +467,15 @@ dl.faq dd {
       </div>
 
       <button type="button" class="primary" id="cb-calc">Atualizar Cotação</button>
-      <div class="status" id="cb-status">Carregando cotações em tempo real...</div>
+      <div class="status" id="cb-status" aria-live="polite">Carregando cotações em tempo real...</div>
     </div>
 
     <div class="ledger">
       <h2>Resultado da Conversão</h2>
-      <div class="ledger-row total"><span>Valor Convertido</span><span class="val" id="cb-resultado">—</span></div>
+      <div class="ledger-row total"><span>Valor Convertido</span><span class="val" id="cb-resultado" aria-live="polite">—</span></div>
       <div class="ledger-row"><span>Taxa Aplicada</span><span class="val" id="cb-taxa">—</span></div>
       <div class="ledger-row"><span>Última Atualização</span><span class="val" id="cb-hora">—</span></div>
-      <div class="hint">Os dados são obtidos diretamente das **APIs oficiais de câmbio comercial** em tempo real para operações de <strong id="hint-tipo">Compra</strong>.</div>
+      <div class="hint">Os dados são obtidos das <strong>APIs de câmbio comercial</strong> para operações de <strong id="hint-tipo">Compra</strong>. Se as APIs falharem, a página avisa e usa valores de referência fixos.</div>
     </div>
   </div>
 
@@ -494,11 +505,11 @@ dl.faq dd {
     <h3>3. Transações em Cartão de Crédito e Débito Internacional</h3>
     <p>Ao realizar compras internacionais via cartão de crédito ou plataformas de pagamentos online, a conversão final costuma incluir três elementos principais: a taxa PAX/comercial definida pelo emissor do cartão, a margem de spread do banco emissor (que varia de 0% a 6% dependendo da instituição) e o Imposto sobre Operações Financeiras (IOF) regulamentado pela legislação tributária brasileira.</p>
 
-    <h2>Entenda a Matimática da Conversão Cruzada de Moedas</h2>
+    <h2>Entenda a Matemática da Conversão Cruzada de Moedas</h2>
     <p>Quando se converte uma moeda que não é o Real diretamente para outra moeda estrangeira — por exemplo, convertendo Dólar Americano (USD) para Euro (EUR) ou Libra Esterlina (GBP) para Iene Japonês (JPY) —, o sistema realiza um cálculo matemático de <strong>cotação cruzada (Cross Rate)</strong>.</p>
     <p>A taxa de câmbio cruzada é calculada convertendo primeiro a moeda de origem para a moeda de referência base (BRL) e, em seguida, dividindo o resultado pela cotação em BRL da moeda de destino. A fórmula matemática aplicada pelo nosso algoritmo segue o modelo:</p>
     
-    <p>$$\text{Taxa Cruzada} = \frac{\text{Cotação}_{\text{Origem em BRL}}}{\text{Cotação}_{\text{Destino em BRL}}}$$</p>
+    <p><strong>Taxa cruzada = cotação da moeda de origem em BRL ÷ cotação da moeda de destino em BRL.</strong></p>
 
     <p>Dessa forma, garantimos que a paridade entre moedas internacionais permaneça rigorosamente alinhada com as cotações globais de mercado, sem distorções operacionais.</p>
 
@@ -582,6 +593,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Estado global do conversor
   let tipoCotacaoAtual = 'bid'; // 'bid' = Compra, 'ask' = Venda
+  // Origem e horário real da cotação exibida (honestidade da informação)
+  let fonteCotacao = 'referencia'; // 'awesome' | 'secundaria' | 'referencia'
+  let horariosCotacao = {}; // moeda -> Date do create_date da AwesomeAPI
+  let horarioSecundaria = null; // Date da atualização diária da fonte secundária
 
   // Tabela interna de taxas de conversão (Valores padrão base para resiliência)
   let cotacoesEmBRL = {
@@ -600,6 +615,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let sucesso = false;
+    let fonteSucesso = null;
 
     // Tentativa 1: AwesomeAPI (Cotações diretas em BRL para Compra e Venda)
     try {
@@ -626,7 +642,18 @@ document.addEventListener('DOMContentLoaded', () => {
           cotacoesEmBRL.ask['ARS'] = parseFloat(data.ARSBRL.ask) || cotacoesEmBRL.ask['ARS'];
           cotacoesEmBRL.ask['JPY'] = parseFloat(data.JPYBRL.ask) || cotacoesEmBRL.ask['JPY'];
 
+          // Horário real de cada cotação, informado pela própria API
+          horariosCotacao = {};
+          [['USD', data.USDBRL], ['EUR', data.EURBRL], ['GBP', data.GBPBRL],
+           ['ARS', data.ARSBRL], ['JPY', data.JPYBRL]].forEach(([moeda, par]) => {
+            if (par && par.create_date) {
+              const quando = new Date(par.create_date.replace(' ', 'T'));
+              if (!isNaN(quando)) horariosCotacao[moeda] = quando;
+            }
+          });
+
           sucesso = true;
+          fonteSucesso = 'awesome';
         }
       }
     } catch (e) {
@@ -655,21 +682,31 @@ document.addEventListener('DOMContentLoaded', () => {
             cotacoesEmBRL.bid['ARS'] = ars; cotacoesEmBRL.ask['ARS'] = ars * 1.002;
             cotacoesEmBRL.bid['JPY'] = jpy; cotacoesEmBRL.ask['JPY'] = jpy * 1.002;
 
+            // Fonte diária: guarda o horário real da última atualização dela
+            horarioSecundaria = dataFb.time_last_update_utc
+              ? new Date(dataFb.time_last_update_utc) : null;
+
             sucesso = true;
+            fonteSucesso = 'secundaria';
           }
         }
       } catch (errFb) {
-        console.warn('APIs de câmbio indisponíveis; exibindo últimas cotações armazenadas.', errFb);
+        console.warn('APIs de câmbio indisponíveis; exibindo valores de referência fixos.', errFb);
       }
     }
 
-    // Atualiza o status visual
+    fonteCotacao = sucesso ? fonteSucesso : 'referencia';
+
+    // Atualiza o status visual com a origem real dos números
     if (statusEl) {
-      if (sucesso) {
-        statusEl.textContent = 'Cotações em tempo real (' + new Date().toLocaleTimeString('pt-BR') + ')';
+      if (fonteCotacao === 'awesome') {
+        statusEl.textContent = 'Cotações em tempo real da AwesomeAPI.';
+        statusEl.classList.remove('err');
+      } else if (fonteCotacao === 'secundaria') {
+        statusEl.textContent = 'Fonte principal indisponível: cotação diária da fonte secundária, com venda estimada (+0,2%).';
         statusEl.classList.remove('err');
       } else {
-        statusEl.textContent = 'Exibindo últimas cotações armazenadas.';
+        statusEl.textContent = 'APIs indisponíveis: exibindo valores de referência fixos, sem cotação atual.';
         statusEl.classList.add('err');
       }
     }
@@ -683,9 +720,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const deInput = document.getElementById('cb-de');
     const paraInput = document.getElementById('cb-para');
 
-    const valor = parseFloat(valorInput ? valorInput.value : 0) || 0;
+    const bruto = valorInput ? valorInput.value.trim() : '';
+    const valor = parseFloat(bruto);
     const de = deInput ? deInput.value : 'USD';
     const para = paraInput ? paraInput.value : 'BRL';
+
+    // Validação: vazio ou negativo não converte, avisa em vez de mostrar número
+    const elValidacao = document.getElementById('cb-validacao');
+    const invalido = bruto === '' || isNaN(valor) || valor < 0;
+    if (elValidacao) {
+      elValidacao.textContent = bruto === '' || isNaN(valor)
+        ? 'Digite um valor para converter.'
+        : (valor < 0 ? 'O valor não pode ser negativo.' : '');
+    }
+    if (valorInput) {
+      if (invalido) valorInput.setAttribute('aria-invalid', 'true');
+      else valorInput.removeAttribute('aria-invalid');
+    }
 
     const taxasAtuais = cotacoesEmBRL[tipoCotacaoAtual] || cotacoesEmBRL.bid;
 
@@ -700,13 +751,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const taxaDireta = valorDeEmBRL / valorParaEmBRL;
 
     // Formatação inteligente das casas decimais
-    const casasDecimaisResultado = (para === 'JPY' || para === 'ARS') && resultado > 100 ? 2 : (resultado < 0.01 ? 4 : 2);
+    const casasDecimaisResultado = resultado === 0 ? 2 : ((para === 'JPY' || para === 'ARS') && resultado > 100 ? 2 : (resultado > 0 && resultado < 0.01 ? 4 : 2));
     const resultadoFormatado = resultado.toLocaleString('pt-BR', { 
       minimumFractionDigits: casasDecimaisResultado, 
       maximumFractionDigits: casasDecimaisResultado 
     });
 
-    const casasDecimaisTaxa = taxaDireta < 0.001 ? 6 : (taxaDireta < 0.1 ? 4 : 4);
+    const casasDecimaisTaxa = taxaDireta < 0.01 ? 6 : 4;
     const taxaFormatada = taxaDireta.toLocaleString('pt-BR', { 
       minimumFractionDigits: casasDecimaisTaxa, 
       maximumFractionDigits: casasDecimaisTaxa 
@@ -720,9 +771,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const rotuloOperacao = tipoCotacaoAtual === 'bid' ? 'Compra' : 'Venda';
 
-    if (elResultado) elResultado.textContent = `${para} ${resultadoFormatado}`;
+    if (elResultado) elResultado.textContent = invalido ? '—' : `${para} ${resultadoFormatado}`;
     if (elTaxa) elTaxa.textContent = `1 ${de} = ${taxaFormatada} ${para} (${rotuloOperacao})`;
-    if (elHora) elHora.textContent = new Date().toLocaleTimeString('pt-BR');
+    if (elHora) {
+      // Horário real da cotação, nunca a hora da consulta disfarçada
+      if (fonteCotacao === 'awesome') {
+        const relevantes = [de, para].filter(m => m !== 'BRL' && horariosCotacao[m])
+          .map(m => horariosCotacao[m]);
+        if (relevantes.length) {
+          const maisAntiga = new Date(Math.min(...relevantes.map(d => d.getTime())));
+          elHora.textContent = maisAntiga.toLocaleString('pt-BR',
+            { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        } else {
+          elHora.textContent = '—';
+        }
+      } else if (fonteCotacao === 'secundaria' && horarioSecundaria && !isNaN(horarioSecundaria)) {
+        elHora.textContent = horarioSecundaria.toLocaleString('pt-BR',
+          { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      } else {
+        elHora.textContent = 'Sem cotação atual';
+      }
+    }
     if (elHintTipo) elHintTipo.textContent = rotuloOperacao;
   }
 
@@ -735,6 +804,8 @@ document.addEventListener('DOMContentLoaded', () => {
       tipoCotacaoAtual = 'bid';
       btnCompra.classList.add('active');
       btnVenda.classList.remove('active');
+      btnCompra.setAttribute('aria-pressed', 'true');
+      btnVenda.setAttribute('aria-pressed', 'false');
       converterMoeda();
     });
 
@@ -742,6 +813,8 @@ document.addEventListener('DOMContentLoaded', () => {
       tipoCotacaoAtual = 'ask';
       btnVenda.classList.add('active');
       btnCompra.classList.remove('active');
+      btnVenda.setAttribute('aria-pressed', 'true');
+      btnCompra.setAttribute('aria-pressed', 'false');
       converterMoeda();
     });
   }
