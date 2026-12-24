@@ -303,6 +303,33 @@ table.mini td {
 </style>
 <!-- Código do Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Razão Finanças">
+<meta property="og:title" content="Simulador de financiamento de trator agrícola — Razão">
+<meta property="og:description" content="Simule o financiamento de um trator agrícola nas linhas de crédito rural (Moderfrota, Pronaf) com sistema SAC ou Price, parcela, prazo e total de juros.">
+<meta property="og:url" content="https://razaofinancas.com.br/financiamento-trator.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulador de financiamento de trator agrícola", "url": "https://razaofinancas.com.br/financiamento-trator.html", "description": "Simule o financiamento de um trator agrícola nas linhas de crédito rural (Moderfrota, Pronaf) com sistema SAC ou Price, parcela, prazo e total de juros.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+<style data-correcoes-auditoria>
+/* Correções da auditoria visual 24/12/2026: contraste, toque, foco e fontes mínimas */
+:root{--brass:#8F6524}
+.brand .tag,.eyebrow,footer{font-size:.75rem}
+table.mini th,th{font-size:.75rem}
+input[type=number]:focus,input[type=text]:focus,select:focus,textarea:focus{outline:2px solid var(--brass-dark);outline-offset:1px}
+@media (max-width:720px){
+  input[type=number],input[type=text],select,textarea{font-size:16px !important}
+  .btn-primary,button.primary,button[type="submit"],.toggle button,.funcoes-group button,.tipo-cotacao-group button,.modo-toggle button,.btn-funcao,.btn-tipo-cotacao,.modo-btn{min-height:44px}
+}
+</style>
+<style data-correcoes-tabela>
+@media (max-width:560px){
+  .table-wrap{position:relative}
+  .table-wrap.table-hint::before{content:"Arraste a tabela para o lado \2192";display:block;font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--ink-soft);margin:0 0 6px}
+  .table-wrap table{font-size:.72rem}
+  .table-wrap th{font-size:.75rem;padding:6px 3px;white-space:normal}
+  .table-wrap td{padding:6px 2px;white-space:nowrap}
+}
+</style>
 </head>
 <body>
 
@@ -420,7 +447,7 @@ table.mini td {
         <div class="ledger-row cost"><span class="label">Total pago em juros</span><span class="fill"></span><span class="val" id="tr-jurospagos">R$ 120.000,00</span></div>
         <div class="ledger-row total"><span class="label">Total pago (financiado)</span><span class="fill"></span><span class="val" id="tr-totalpago">R$ 360.000,00</span></div>
 
-        <div class="table-wrap">
+        <div class="table-wrap table-hint">
           <table class="mini" id="tr-tabela">
             <thead><tr><th>Ano</th><th>Amortização</th><th>Juros</th><th>Parcela anual</th><th>Saldo devedor</th></tr></thead>
             <tbody>

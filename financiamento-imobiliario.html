@@ -18,6 +18,33 @@
   <!-- Código do Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395"
        crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Razão Finanças">
+<meta property="og:title" content="Simulador de Financiamento Imobiliário SAC e Price — Razão">
+<meta property="og:description" content="Simule o financiamento do seu imóvel nos sistemas SAC e Price: compare parcela inicial, total de juros e saldo devedor para o mesmo valor, taxa e prazo.">
+<meta property="og:url" content="https://razaofinancas.com.br/financiamento-imobiliario.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulador de Financiamento Imobiliário SAC e Price", "url": "https://razaofinancas.com.br/financiamento-imobiliario.html", "description": "Simule o financiamento do seu imóvel nos sistemas SAC e Price: compare parcela inicial, total de juros e saldo devedor para o mesmo valor, taxa e prazo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+<style data-correcoes-auditoria>
+/* Correções da auditoria visual 24/12/2026: contraste, toque, foco e fontes mínimas */
+:root{--brass:#8F6524}
+.brand .tag,.eyebrow,footer{font-size:.75rem}
+table.mini th,th{font-size:.75rem}
+input[type=number]:focus,input[type=text]:focus,select:focus,textarea:focus{outline:2px solid var(--brass-dark);outline-offset:1px}
+@media (max-width:720px){
+  input[type=number],input[type=text],select,textarea{font-size:16px !important}
+  .btn-primary,button.primary,button[type="submit"],.toggle button,.funcoes-group button,.tipo-cotacao-group button,.modo-toggle button,.btn-funcao,.btn-tipo-cotacao,.modo-btn{min-height:44px}
+}
+</style>
+<style data-correcoes-tabela>
+@media (max-width:560px){
+  .table-wrap{position:relative}
+  .table-wrap.table-hint::before{content:"Arraste a tabela para o lado \2192";display:block;font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--ink-soft);margin:0 0 6px}
+  .table-wrap table{font-size:.72rem}
+  .table-wrap th{font-size:.75rem;padding:6px 3px;white-space:normal}
+  .table-wrap td{padding:6px 2px;white-space:nowrap}
+}
+</style>
 </head>
 <body>
 
@@ -126,7 +153,7 @@
         <div class="ledger-row cost"><span class="label">Total pago em juros</span><span class="fill"></span><span class="val" id="fi-jurospagos">R$ 422.269,57</span></div>
         <div class="ledger-row total"><span class="label">Total pago (financiado)</span><span class="fill"></span><span class="val" id="fi-totalpago">R$ 702.269,57</span></div>
 
-        <div class="table-wrap">
+        <div class="table-wrap table-hint">
           <table class="mini" id="fi-tabela">
             <thead><tr><th>Mês</th><th>Amortização</th><th>Juros</th><th>Parcela</th><th>Saldo devedor</th></tr></thead>
             <tbody><tr><td>1ª</td><td>R$ 777,78</td><td>R$ 2.339,44</td><td>R$ 3.117,22</td><td>R$ 279.222,22</td></tr><tr><td>2ª</td><td>R$ 777,78</td><td>R$ 2.332,95</td><td>R$ 3.110,72</td><td>R$ 278.444,44</td></tr><tr><td>3ª</td><td>R$ 777,78</td><td>R$ 2.326,45</td><td>R$ 3.104,22</td><td>R$ 277.666,67</td></tr><tr><td>4ª</td><td>R$ 777,78</td><td>R$ 2.319,95</td><td>R$ 3.097,73</td><td>R$ 276.888,89</td></tr><tr><td>5ª</td><td>R$ 777,78</td><td>R$ 2.313,45</td><td>R$ 3.091,23</td><td>R$ 276.111,11</td></tr><tr><td>6ª</td><td>R$ 777,78</td><td>R$ 2.306,95</td><td>R$ 3.084,73</td><td>R$ 275.333,33</td></tr><tr class="gap"><td colspan="5">...</td></tr><tr><td>355ª</td><td>R$ 777,78</td><td>R$ 38,99</td><td>R$ 816,77</td><td>R$ 3.888,89</td></tr><tr><td>356ª</td><td>R$ 777,78</td><td>R$ 32,49</td><td>R$ 810,27</td><td>R$ 3.111,11</td></tr><tr><td>357ª</td><td>R$ 777,78</td><td>R$ 25,99</td><td>R$ 803,77</td><td>R$ 2.333,33</td></tr><tr><td>358ª</td><td>R$ 777,78</td><td>R$ 19,50</td><td>R$ 797,27</td><td>R$ 1.555,56</td></tr><tr><td>359ª</td><td>R$ 777,78</td><td>R$ 13,00</td><td>R$ 790,77</td><td>R$ 777,78</td></tr><tr><td>360ª</td><td>R$ 777,78</td><td>R$ 6,50</td><td>R$ 784,28</td><td>R$ 0,00</td></tr></tbody>
