@@ -245,6 +245,24 @@ td { text-align: right; padding: 8px 10px; font-family: 'IBM Plex Mono', monospa
 </style>
 <!-- Código do Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Razão Finanças">
+<meta property="og:title" content="Calculadora de Preço Médio de Ações e FIIs — Razão">
+<meta property="og:description" content="Calcule o preço médio de aquisição das suas ações ou fundos imobiliários a partir de múltiplas compras, com quantidade total e investimento acumulado.">
+<meta property="og:url" content="https://razaofinancas.com.br/preco-medio.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de Preço Médio de Ações e FIIs", "url": "https://razaofinancas.com.br/preco-medio.html", "description": "Calcule o preço médio de aquisição das suas ações ou fundos imobiliários a partir de múltiplas compras, com quantidade total e investimento acumulado.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+<style data-correcoes-auditoria>
+/* Correções da auditoria visual 24/12/2026: contraste, toque, foco e fontes mínimas */
+:root{--brass:#8F6524}
+.brand .tag,.eyebrow,footer{font-size:.75rem}
+table.mini th,th{font-size:.75rem}
+input[type=number]:focus,input[type=text]:focus,select:focus,textarea:focus{outline:2px solid var(--brass-dark);outline-offset:1px}
+@media (max-width:720px){
+  input[type=number],input[type=text],select,textarea{font-size:16px !important}
+  .btn-primary,button.primary,button[type="submit"],.toggle button,.funcoes-group button,.tipo-cotacao-group button,.modo-toggle button,.btn-funcao,.btn-tipo-cotacao,.modo-btn{min-height:44px}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -442,10 +460,10 @@ td { text-align: right; padding: 8px 10px; font-family: 'IBM Plex Mono', monospa
     div.className = 'lote';
     div.dataset.id = id;
     div.innerHTML = `
-      <div><label>Quantidade</label><input type="number" class="pm-qtd-input" min="0" step="1" value="${qtd}"></div>
-      <div><label>Preço unitário (R$)</label><input type="number" class="pm-preco-input" min="0" step="0.01" value="${preco}"></div>
-      <div><label>Total do lote</label><input type="text" class="pm-lote-total" value="—" readonly tabindex="-1"></div>
-      <button type="button" class="remove" title="Remover">✕</button>
+      <div><label for="pm-qtd-${id}">Quantidade</label><input type="number" id="pm-qtd-${id}" class="pm-qtd-input" min="0" step="1" value="${qtd}"></div>
+      <div><label for="pm-preco-${id}">Preço unitário (R$)</label><input type="number" id="pm-preco-${id}" class="pm-preco-input" min="0" step="0.01" value="${preco}"></div>
+      <div><label for="pm-total-${id}">Total do lote</label><input type="text" id="pm-total-${id}" class="pm-lote-total" value="—" readonly tabindex="-1"></div>
+      <button type="button" class="remove" title="Remover lote" aria-label="Remover lote">✕</button>
     `;
     const removeBtn = div.querySelector('.remove');
     if (removeBtn) removeBtn.addEventListener('click', () => { div.remove(); calcular(); });
