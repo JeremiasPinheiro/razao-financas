@@ -168,9 +168,9 @@ input[type=number]:focus,input[type=text]:focus,select:focus,textarea:focus{outl
       <table class="mini">
         <thead><tr><th>Média dos 3 salários</th><th>Faixa</th><th>Parcela</th><th>Total em 4 parcelas</th><th>Total em 5 parcelas</th></tr></thead>
         <tbody>
-          <tr><td>R$ 1.743,00</td><td>1ª, com piso</td><td>R$ 1.743,00</td><td>R$ 6.484,00</td><td>R$ 8.105,00</td></tr>
-          <tr><td>R$ 2.000,00</td><td>1ª, com piso</td><td>R$ 1.743,00</td><td>R$ 6.484,00</td><td>R$ 8.105,00</td></tr>
-          <tr><td>R$ 2.100,00</td><td>1ª</td><td>R$ 1.680,00</td><td>R$ 6.720,00</td><td>R$ 8.400,00</td></tr>
+          <tr><td>R$ 1.743,00</td><td>1ª, com piso</td><td>R$ 1.743,00</td><td>R$ 6.972,00</td><td>R$ 8.715,00</td></tr>
+          <tr><td>R$ 2.000,00</td><td>1ª, com piso</td><td>R$ 1.743,00</td><td>R$ 6.972,00</td><td>R$ 8.715,00</td></tr>
+          <tr><td>R$ 2.100,00</td><td>1ª, com piso</td><td>R$ 1.743,00</td><td>R$ 6.972,00</td><td>R$ 8.715,00</td></tr>
           <tr><td>R$ 2.222,17</td><td>1ª, limite</td><td>R$ 1.777,74</td><td>R$ 7.110,96</td><td>R$ 8.888,70</td></tr>
           <tr><td>R$ 3.000,00</td><td>2ª</td><td>R$ 2.166,66</td><td>R$ 8.666,64</td><td>R$ 10.833,30</td></tr>
           <tr><td>R$ 3.703,99</td><td>2ª, limite</td><td>R$ 2.518,65</td><td>R$ 10.074,60</td><td>R$ 12.593,25</td></tr>
@@ -204,7 +204,7 @@ input[type=number]:focus,input[type=text]:focus,select:focus,textarea:focus{outl
 
         <p>O seguro cobre alguns meses; para não depender só dele, monte a sua <a href="artigo-reserva-de-emergencia.html">reserva de emergência</a> enquanto estiver empregado.</p>
     <h2>Perguntas frequentes</h2>
-    <h3>Qual é o valor mínimo e máximo da parcela em 2026?</h3>
+    <h3>Qual é o valor mínimo e máximo da parcela em 2027?</h3>
     <p>O mínimo é o salário mínimo de 2027, R$ 1.743,00, e o máximo provisório, pela tabela de 2026, é o teto de R$ 2.518,65, aguardando a tabela oficial de 2027. Entre esses dois valores, a parcela sai da média dos três últimos salários aplicada às faixas da tabela oficial: 80% da média até R$ 2.222,17; R$ 1.777,74 mais 50% do excedente entre R$ 2.222,18 e R$ 3.703,99; e o teto fixo acima disso.</p>
     <h3>Quantas parcelas eu recebo?</h3>
     <p>De 3 a 5, conforme os meses trabalhados com carteira nos últimos 36 meses e o número da solicitação. Com 24 meses ou mais, são 5 parcelas em qualquer solicitação. Com 12 a 23 meses, são 4. A faixa de 3 parcelas existe na segunda solicitação, de 9 a 11 meses, e da terceira em diante, de 6 a 11 meses. Abaixo do mínimo de cada solicitação, não há direito.</p>
@@ -253,8 +253,8 @@ document.addEventListener('DOMContentLoaded', () => {
     return el ? (parseFloat(el.value) || 0) : 0;
   }
 
-  // Tabela oficial 2026, vigente desde 11/01/2026 (MTE):
-  // piso R$ 1.743,00; teto R$ 2.518,65.
+  // Faixas/teto oficiais de 2026 (MTE), provisórios em jan/2027;
+  // piso de 2027 (salário mínimo) R$ 1.743,00; teto de 2026 R$ 2.518,65.
   const PISO = 1743.00;
   const TETO = 2518.65;
   const LIMITE1 = 2222.17;
