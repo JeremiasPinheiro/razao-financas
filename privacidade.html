@@ -137,7 +137,7 @@
   </style>
 
   <!-- Script do Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
+  <script data-consent-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4283089731677395" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -210,7 +210,7 @@
   <section class="hero">
     <div class="eyebrow">Institucional</div>
     <h1>Política de Privacidade</h1>
-    <p class="lede">Última atualização: 28 de dezembro de 2026.</p>
+    <p class="lede">Última atualização: 1º de janeiro de 2027.</p>
   </section>
 
   <main>
@@ -222,7 +222,7 @@
       <p>A calculadora de conversão de moedas consulta a AwesomeAPI para obter a cotação atual e, se ela falhar, a ExchangeRate-API como fonte reserva. Nenhum valor digitado por você é enviado: a requisição pede somente as cotações publicadas. Como em qualquer acesso à internet, o serviço consultado recebe dados técnicos da conexão, como endereço IP e informações do navegador, e trata esses dados segundo a própria política de privacidade.</p>
 
       <h2>Cookies e publicidade</h2>
-      <p>Este site pode exibir anúncios fornecidos pelo Google AdSense. O Google e seus parceiros publicitários podem usar cookies e identificadores semelhantes para exibir anúncios com base nas suas visitas a este e a outros sites. Você pode gerenciar suas preferências de anúncios personalizados diretamente nas <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configurações de Anúncios do Google</a>. Para mais detalhes sobre como o Google usa dados de sites que utilizam seus serviços, consulte a página <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Como o Google usa dados de sites parceiros</a>.</p>
+      <p>Este site pode exibir anúncios fornecidos pelo Google AdSense, e o código de anúncios só é carregado depois que você aceita no aviso de cookies exibido na página; se você recusar, nenhum script de publicidade é carregado e as calculadoras continuam funcionando normalmente. O Google e seus parceiros publicitários podem usar cookies e identificadores semelhantes para exibir anúncios com base nas suas visitas a este e a outros sites. Você pode gerenciar suas preferências de anúncios personalizados diretamente nas <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configurações de Anúncios do Google</a>. Para mais detalhes sobre como o Google usa dados de sites que utilizam seus serviços, consulte a página <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Como o Google usa dados de sites parceiros</a>.</p>
 
       <h2>Links de afiliados</h2>
       <p>Atualmente, o Razão não publica links de afiliados nem recomendações comerciais remuneradas. Se isso mudar, a indicação será identificada na própria página e esta política será atualizada antes da publicação, explicando quais dados o parceiro pode receber quando você clicar.</p>
@@ -248,6 +248,7 @@
 
       <h2>Cookies: o que são e quais podem ser usados</h2>
       <p>Cookies são pequenos arquivos que sites e serviços de terceiros podem gravar no seu navegador para lembrar preferências, medir audiência ou exibir publicidade. O Razão, por si só, não depende de cookies próprios para as calculadoras funcionarem: você pode bloquear cookies no navegador e continuar usando as ferramentas, porque os cálculos acontecem localmente. Os cookies que podem estar presentes durante a sua visita vêm dos serviços de publicidade operados por terceiros, em especial o Google. O Razão não instala ferramenta própria de medição de audiência, como Google Analytics, nem pixel de rede social.</p>
+      <p>Para você decidir antes de qualquer cookie de publicidade, o site exibe um aviso de consentimento com os botões Aceitar e Recusar em igual destaque. Enquanto você não aceitar, o script do Google AdSense não é carregado e nenhum cookie de publicidade é ativado por este site. A sua escolha fica guardada apenas no seu aparelho e pode ser revista ou revogada a qualquer momento pelo botão “Preferências de cookies” no rodapé de qualquer página: ao recusar depois de ter aceitado, os anúncios deixam de ser carregados nas próximas páginas que você abrir.</p>
       <p>No caso da publicidade, o Google AdSense e seus parceiros podem usar cookies, incluindo o cookie DoubleClick, e identificadores semelhantes para exibir anúncios, limitar a repetição de um mesmo anúncio, medir o desempenho das campanhas e, quando permitido pelas suas configurações, personalizar os anúncios com base nas suas visitas a este e a outros sites. Essa personalização é controlada pelo Google e pelas suas preferências, não pelo Razão: nós não recebemos a lista de sites que você visitou nem o perfil que o Google possa ter associado ao seu navegador. O que o Razão recebe da rede de anúncios são apenas relatórios agregados e estatísticos, como quantidade de exibições e cliques, sem identificação individual dos visitantes.</p>
 
       <h2>Como gerenciar cookies e anúncios personalizados</h2>
@@ -287,6 +288,7 @@
       <a href="privacidade.html" class="current active">Política de Privacidade</a>
       <a href="termos.html">Termos de Uso</a>
       <a href="contato.html">Contato</a>
+      <button type="button" data-rf-preferencias>Preferências de cookies</button>
     </div>
     <div class="footer-bottom">
       <span>Razão — feito com HTML, CSS e JS puro.</span>
@@ -337,5 +339,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 })();
 </script>
+  <script src="consentimento.js" defer></script>
 </body>
 </html>
