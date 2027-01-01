@@ -107,7 +107,7 @@ input[type=number]:focus,input[type=text]:focus,select:focus,textarea:focus{outl
 
   <div class="grid">
     <div class="card">
-      <h2>Seus dados</h2>
+      <p class="muted"><strong>Atualização de janeiro de 2027:</strong> salário mínimo de R$ 1.743,00 (Decreto nº 13.219/2026). A tabela do INSS de 2027 ainda não foi publicada pela portaria interministerial de janeiro; até lá vale nesta calculadora a tabela oficial de 2026, sem estimativas.</p><h2>Seus dados</h2>
       <p class="sub">Informe a proposta CLT e a proposta PJ. O cálculo roda no seu navegador; nenhum dado é enviado para servidor.</p>
 
       <label for="cp-salario">Salário bruto CLT mensal (R$)</label>
@@ -129,7 +129,7 @@ input[type=number]:focus,input[type=text]:focus,select:focus,textarea:focus{outl
       <input type="number" id="cp-contador" value="300" min="0" step="10">
 
       <label for="cp-inss-prolabore">INSS do pró-labore por mês (R$)</label>
-      <input type="number" id="cp-inss-prolabore" value="178.31" min="0" step="10">
+      <input type="number" id="cp-inss-prolabore" value="191.73" min="0" step="10">
 
       <button type="button" class="primary" id="cp-calc">Comparar CLT e PJ</button>
     </div>
@@ -166,7 +166,7 @@ input[type=number]:focus,input[type=text]:focus,select:focus,textarea:focus{outl
     <p><strong>Benefícios CLT por mês.</strong> Some o valor mensal estimado do que a empresa paga além do salário: vale-alimentação ou refeição, vale-transporte líquido de desconto, plano de saúde e odontológico, auxílio home office, previdência privada e similares. Esse campo muda o jogo em muitas comparações, porque um pacote de R$ 1.000,00 mensais de benefícios vale R$ 12.000,00 no ano, e o PJ teria que comprar esses itens por conta própria, geralmente mais caro no varejo. Se não houver benefícios, deixe zero.</p>
     <p><strong>Valor mensal da nota fiscal PJ.</strong> É o faturamento mensal esperado da empresa, o valor cheio da nota antes de qualquer imposto. Se o contrato PJ paga por hora ou por projeto com meses desiguais, informe uma média mensal realista, já considerando meses fracos, porque a anualização multiplica esse valor por 12.</p>
     <p><strong>Imposto estimado sobre a nota.</strong> Este é o campo mais sensível do lado PJ e o que mais varia. No Simples Nacional, empresas de serviços podem cair no Anexo III, cuja alíquota inicial é de 6% sobre o faturamento, ou no Anexo V, que começa em 15,5%, dependendo da atividade e do fator R, a relação entre folha de pagamento e faturamento. No lucro presumido, a soma de IRPJ, CSLL, PIS, Cofins e ISS costuma ficar numa faixa bem mais alta que o Anexo III. A calculadora começa com 11% apenas como ponto de partida editável, entre os dois anexos; não é uma alíquota prometida para o seu caso. Peça a um contador a alíquota efetiva esperada para a sua atividade e faturamento e informe esse número, porque dois pontos percentuais de diferença mudam milhares de reais no ano.</p>
-    <p><strong>Contador e custos fixos.</strong> Informe a mensalidade do contador somada a outros custos fixos da empresa, como certificado digital rateado, conta bancária PJ, software de emissão de nota e endereço fiscal, se houver. <strong>INSS do pró-labore.</strong> O sócio que trabalha na empresa deve retirar pró-labore e contribuir ao INSS sobre ele; o campo já vem com R$ 178,31, que são 11% do salário mínimo de 2026, R$ 1.621,00, a contribuição mínima comum de quem define pró-labore de um salário mínimo no Simples Nacional. Se o seu pró-labore for maior, informe 11% dele, respeitado o teto. Zerar esse campo só faz sentido se você já contribui pelo teto em outro vínculo, e mesmo assim a obrigação do pró-labore deve ser confirmada com o contador.</p>
+    <p><strong>Contador e custos fixos.</strong> Informe a mensalidade do contador somada a outros custos fixos da empresa, como certificado digital rateado, conta bancária PJ, software de emissão de nota e endereço fiscal, se houver. <strong>INSS do pró-labore.</strong> O sócio que trabalha na empresa deve retirar pró-labore e contribuir ao INSS sobre ele; o campo já vem com R$ 191,73, que são 11% do salário mínimo de 2027, R$ 1.743,00, a contribuição mínima comum de quem define pró-labore de um salário mínimo no Simples Nacional. Se o seu pró-labore for maior, informe 11% dele, respeitado o teto. Zerar esse campo só faz sentido se você já contribui pelo teto em outro vínculo, e mesmo assim a obrigação do pró-labore deve ser confirmada com o contador.</p>
 
     <h2>As fórmulas usadas, passo a passo</h2>
     <p><strong>Lado CLT, líquido mensal.</strong> O INSS de 2026 é progressivo: 7,5% até R$ 1.621,00, 9% de R$ 1.621,01 a R$ 2.902,84, 12% de R$ 2.902,85 a R$ 4.354,27 e 14% de R$ 4.354,28 até o teto de R$ 8.475,55, com desconto máximo de R$ 988,09. O IRRF usa a tabela mensal de 2026, com isenção até R$ 2.428,80 de base, alíquotas de 7,5% a 27,5%, dedução de R$ 189,59 por dependente, comparação com o desconto simplificado de R$ 607,20 usando o menor imposto e a redução da Lei 15.270/2025, que zera o imposto para rendimento de até R$ 5.000,00 e reduz parcialmente até R$ 7.350,00. Líquido mensal é salário menos INSS menos IRRF, o mesmo critério da nossa <a href="salario-liquido.html">calculadora de salário líquido</a>.</p>
